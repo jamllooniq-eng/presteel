@@ -1,0 +1,75 @@
+import React from 'react';
+import { RolemallCategory } from '../../types';
+import { LayoutGrid, Sparkles } from 'lucide-react';
+import { getCategoryIcon } from '../home/CategoryList';
+
+interface NavbarProps {
+  categories: RolemallCategory[];
+  selectedCategory: string;
+  onSelectCategory: (categoryId: string) => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({
+  categories,
+  selectedCategory,
+  onSelectCategory,
+}) => {
+  return (
+    <nav id="categories-navbar" className="bg-surface border-b border-warm-border/80 sticky top-[65px] z-30 shadow-2xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2.5 no-scrollbar">
+          {/* All Products button */}
+          <button
+            id="nav-all-products-btn"
+            onClick={() => onSelectCategory('')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 border ${
+              selectedCategory === ''
+                ? 'bg-[#8B5E3C] text-white border-[#8B5E3C] shadow-2xs'
+                : 'bg-bone-light/80 text-[#4A3624] hover:bg-warm-border-light border-warm-border/80'
+            }`}
+          >
+            <LayoutGrid className="w-3.5 h-3.5" />
+            <span>جميع المنتجات</span>
+          </button>
+
+          {/* Dynamic Categories from Rolemall with consistent icons */}
+          {categories.map((cat) => {
+            const isSelected = selectedCategory === String(cat.id) || selectedCategory === cat.slug;
+            const IconComponent = getCategoryIcon(cat.name);
+
+            return (
+              <button
+                key={String(cat.id)}
+                id={`nav-cat-${cat.id}`}
+                onClick={() => onSelectCategory(String(cat.id))}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer shrink-0 border ${
+                  isSelected
+                    ? 'bg-[#8B5E3C] text-white font-bold border-[#8B5E3C] shadow-2xs'
+                    : 'bg-bone-light/80 text-[#4A3624] hover:bg-warm-border-light border-warm-border/80'
+                }`}
+              >
+                <IconComponent className={`w-3.5 h-3.5 ${isSelected ? 'text-white' : 'text-[#8B5E3C]'}`} />
+                <span>{cat.name}</span>
+                {cat.count && cat.count > 0 && (
+                  <span
+                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                      isSelected ? 'bg-surface/20 text-white' : 'bg-gray-200 text-[#6B5744]'
+                    }`}
+                  >
+                    {cat.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+
+          {/* Special Deals badge */}
+          <div className="mr-auto hidden md:flex items-center gap-1.5 text-xs text-[#8B5E3C] font-bold pr-2 shrink-0 bg-[#8B5E3C]/5 px-3 py-1 rounded-full border border-[#8B5E3C]/20">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>طلب فوري وشحن مجاني 100%</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+};

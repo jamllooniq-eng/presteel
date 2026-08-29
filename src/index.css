@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  --color-ink: #2B1B12;
+  --color-bone: #F3E9D8;
+  --color-bone-light: #F8F1E4;
+  --color-surface: #FFFDF9;
+  --color-walnut: #6B4226;
+  --color-walnut-light: #8B5E3C;
+  --color-brass: #A67C3D;
+  --color-warm-border: #E4D6BE;
+  --color-warm-border-light: #EEE3CC;
+}
+
+@layer base {
+  :root {
+    /* ============================================
+       نظام ألوان برستيل — بني جوزي دافئ + بيج رملي
+       مستوحى من: النقش على المعدن، الخشب الجوزي،
+       واللمسة النحاسية العتيقة (Brass)
+       ============================================ */
+    --ink: #2B1B12;           /* نص أساسي دافئ بدل الأسود الصرف */
+    --bone: #F3E9D8;          /* خلفية الموقع العامة (رملي دافئ) */
+    --surface: #FFFDF9;       /* خلفية البطاقات (عاجي فاتح) */
+    --walnut: #6B4226;        /* اللون الأساسي (أزرار، عناصر تفاعلية) */
+    --walnut-light: #8B5E3C;  /* درجة أفتح (حالات hover، تمييز ثانوي) */
+    --brass: #A67C3D;         /* لمسة نحاسية للتمييز والفواصل الزخرفية */
+    --border: #E4D6BE;        /* حدود دافئة متناسقة */
+
+    /* أسماء متوافقة مع الكود القديم (اختصارًا) */
+    --primary: var(--walnut);
+    --primary-dark: #52321C;
+    --secondary: var(--ink);
+    --background: var(--bone);
+    --background-light: #EFE2CB;
+  }
+
+  body {
+    font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--background);
+    color: var(--secondary);
+  }
+
+  /* الخط العريض المميز للعناوين — خط عربي كلاسيكي يستحضر
+     طابع النقش والحفر اليدوي، يُستخدم بحرص للعناوين فقط */
+  .font-display {
+    font-family: 'Amiri', 'Cairo', serif;
+  }
+}
+
+/* ============================================
+   العنصر المميز لهوية برستيل: فاصل "اللوحة المحفورة"
+   خطان رفيعان يحاكيان حافة لوحة نحاسية منقوشة،
+   يُستخدم تحت العناوين الرئيسية بدل الخطوط العادية
+   ============================================ */
+.engraved-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.engraved-divider::before,
+.engraved-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--brass) 50%, transparent);
+  opacity: 0.6;
+}
+.engraved-divider-line {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--brass);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8C6A6;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--walnut);
+}
+
+/* Hide scrollbar for Chrome, Safari, Opera and Firefox */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 20px -3px rgba(107, 66, 38, 0.28), 0 4px 6px -4px rgba(107, 66, 38, 0.2);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 16px 28px -3px rgba(107, 66, 38, 0.45), 0 8px 12px -4px rgba(107, 66, 38, 0.3);
+  }
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 2.2s infinite ease-in-out;
+}
+
+@keyframes gentle-nudge-right {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+}
+
+@keyframes gentle-nudge-left {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateX(-3px);
+    opacity: 1;
+  }
+}
+
+.animate-nudge-right {
+  animation: gentle-nudge-right 1.4s infinite ease-in-out;
+}
+
+.animate-nudge-left {
+  animation: gentle-nudge-left 1.4s infinite ease-in-out;
+}

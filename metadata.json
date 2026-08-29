@@ -1,0 +1,8 @@
+{
+  "name": "برستيل - PRESTEEL",
+  "description": "متجر إلكتروني عراقي لإكسسوارات الحفر والنقش المخصصة، يُضيف المالك المنتجات يدويًا عبر لوحة تحكم خاصة مع حقول طلب مخصصة لكل منتج (نص للنقش أو قوائم اختيار)",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

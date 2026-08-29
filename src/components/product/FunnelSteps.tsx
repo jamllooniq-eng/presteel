@@ -1,0 +1,62 @@
+import React from 'react';
+import { ClipboardEdit, PhoneCall, PackageCheck } from 'lucide-react';
+
+export const FunnelSteps: React.FC = () => {
+  const steps = [
+    {
+      num: '1',
+      icon: ClipboardEdit,
+      title: 'املأ استمارة الطلب',
+      desc: 'أدخل اسمك، رقم هاتفك العراقي، وعنوانك في الاستمارة أدناه بدون أي دفع مسبق.',
+    },
+    {
+      num: '2',
+      icon: PhoneCall,
+      title: 'تأكيد هاتفي سريع',
+      desc: 'بعد تثبيت الطلب سيتم التواصل معك من خلال رسائل واتساب الرجاء الرد على الرسالة بكلمة تم.',
+    },
+    {
+      num: '3',
+      icon: PackageCheck,
+      title: 'استلم وافحص وادفع',
+      desc: 'يصلك المندوب لباب بيتك، تفتح الشحنة وتفحص المنتج ثم تدفع المبلغ للمندوب بكل راحة.',
+    },
+  ];
+
+  return (
+    <div className="py-6 sm:py-8 bg-surface">
+      <div className="text-center max-w-xl mx-auto mb-6">
+        <h2 className="text-lg sm:text-xl font-extrabold text-ink mb-1">
+          كيفية الطلب بخطوات سهلة وبسيطة
+        </h2>
+        <p className="text-xs text-[#8A7560]">
+          لا حاجة لأي بطاقة بنكية أو دفع مسبق — الدفع عند الاستلام بعد المعاينة
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 relative">
+        {steps.map((s, idx) => {
+          const Icon = s.icon;
+          return (
+            <div
+              key={idx}
+              className="relative p-5 rounded-2xl bg-[#F8F1E4] border border-[#E4D6BE] flex flex-col items-center text-center group hover:bg-surface hover:border-[#8B5E3C] transition-all"
+            >
+              {/* Step Number Badge */}
+              <div className="absolute -top-3 right-5 w-7 h-7 rounded-full bg-[#8B5E3C] text-white text-xs font-black flex items-center justify-center border-2 border-white shadow-2xs">
+                {s.num}
+              </div>
+
+              <div className="w-12 h-12 rounded-xl bg-surface text-[#8B5E3C] flex items-center justify-center mb-3 shadow-2xs group-hover:scale-110 transition-transform">
+                <Icon className="w-6 h-6" />
+              </div>
+
+              <h3 className="font-extrabold text-sm text-ink mb-1.5">{s.title}</h3>
+              <p className="text-xs text-[#6B5744] leading-relaxed">{s.desc}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
