@@ -314,6 +314,74 @@ export const OrderForm: React.FC<OrderFormProps> = ({
 
       {/* Form Fields */}
       <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
+        {customFields.length > 0 && (
+          <>
+            <div className="flex items-center gap-2 pb-1">
+              <span className="h-5 w-1 shrink-0 rounded-full bg-[#A67C3D]" />
+              <h4 className="text-sm font-black text-ink">اختر تفاصيل الطلب</h4>
+            </div>
+
+            {customFields.map((field) => (
+              <div key={field.id} className="group">
+                <label
+                  htmlFor={`custom-field-${field.id}`}
+                  className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-[#8B5E3C]"
+                >
+                  {field.field_name}
+                  {field.required && <span className="text-[#8B5E3C] font-black"> *</span>}
+                </label>
+
+                {field.field_type === 'select' ? (
+                  <div className="relative">
+                    <select
+                      id={`custom-field-${field.id}`}
+                      required={field.required}
+                      value={customFieldValues[field.id] || ''}
+                      onFocus={handleInputFocus}
+                      onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
+                      className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-4 pl-10 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs appearance-none cursor-pointer`}
+                    >
+                      <option value="" disabled>
+                        {field.placeholder || `اختر ${field.field_name}`}
+                      </option>
+                      {(field.options || '')
+                        .split(/[,،]/)
+                        .map((opt) => opt.trim())
+                        .filter(Boolean)
+                        .map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                    </select>
+                    <ChevronDown className="w-5 h-5 text-[#8A7560] group-focus-within:text-[#8B5E3C] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  </div>
+                ) : (
+                  <input
+                    id={`custom-field-${field.id}`}
+                    type="text"
+                    required={field.required}
+                    value={customFieldValues[field.id] || ''}
+                    onFocus={handleInputFocus}
+                    onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
+                    placeholder={field.placeholder || ''}
+                    className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl px-4 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs placeholder:text-[#B4A48C] placeholder:font-normal`}
+                  />
+                )}
+              </div>
+            ))}
+
+            <div className="h-px w-full bg-gradient-to-l from-[#D8C6A6] via-[#D8C6A6] to-transparent" />
+          </>
+        )}
+
+        {customFields.length > 0 && (
+          <div className="flex items-center gap-2 pb-1">
+            <span className="h-5 w-1 shrink-0 rounded-full bg-[#8B5E3C]" />
+            <h4 className="text-sm font-black text-ink">معلومات التوصيل</h4>
+          </div>
+        )}
+
         {/* Full Name */}
         <div className="group">
           <label htmlFor="cus_name" className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-[#8B5E3C]">
@@ -429,57 +497,6 @@ export const OrderForm: React.FC<OrderFormProps> = ({
           </div>
         </div>
 
-        {/* Dynamic Custom Fields (النقش، الألوان، المقاسات... حسب ما يضيفه صاحب المتجر لكل منتج) */}
-        {customFields.map((field) => (
-          <div key={field.id} className="group">
-            <label
-              htmlFor={`custom-field-${field.id}`}
-              className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-[#8B5E3C]"
-            >
-              {field.field_name}
-              {field.required && <span className="text-[#8B5E3C] font-black"> *</span>}
-            </label>
-
-            {field.field_type === 'select' ? (
-              <div className="relative">
-                <select
-                  id={`custom-field-${field.id}`}
-                  required={field.required}
-                  value={customFieldValues[field.id] || ''}
-                  onFocus={handleInputFocus}
-                  onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
-                  className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-4 pl-10 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs appearance-none cursor-pointer`}
-                >
-                  <option value="" disabled>
-                    {field.placeholder || `اختر ${field.field_name}`}
-                  </option>
-                  {(field.options || '')
-                    .split(',')
-                    .map((opt) => opt.trim())
-                    .filter(Boolean)
-                    .map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                </select>
-                <ChevronDown className="w-5 h-5 text-[#8A7560] group-focus-within:text-[#8B5E3C] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
-            ) : (
-              <input
-                id={`custom-field-${field.id}`}
-                type="text"
-                required={field.required}
-                value={customFieldValues[field.id] || ''}
-                onFocus={handleInputFocus}
-                onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
-                placeholder={field.placeholder || ''}
-                className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl px-4 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs placeholder:text-[#B4A48C] placeholder:font-normal`}
-              />
-            )}
-          </div>
-        ))}
-
         {/* Big CTA Submit Button */}
         <div className="pt-2.5 sm:pt-3 space-y-2.5">
           <button
@@ -510,7 +527,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
             <div className="flex items-baseline gap-1 text-ink shrink-0">
               <span className="text-[#8A7560] text-xs font-semibold">المبلغ:</span>
               <span className="text-[#6B4226] font-black text-xs sm:text-sm md:text-base">
-                {(product.price * quantity).toLocaleString('en-US')}
+                {totalPrice.toLocaleString('en-US')}
               </span>
               <span className="text-[10px] sm:text-xs font-bold text-[#6B5744]">د.ع</span>
             </div>
