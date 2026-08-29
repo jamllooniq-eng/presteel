@@ -104,7 +104,7 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
                     )}
                     <div className="inline-flex items-center gap-1.5 bg-[#8B5E3C]/15 border border-[#8B5E3C]/30 text-[#6B4226] text-xs sm:text-sm font-black px-3 py-1.5 rounded-xl shadow-2xs">
                       <Truck className="w-4 h-4 text-[#8B5E3C] shrink-0" />
-                      <span>توصيل مجاني</span>
+                      <span>شامل التوصيل</span>
                     </div>
                   </div>
                 </div>
