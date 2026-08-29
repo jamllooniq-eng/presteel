@@ -9,10 +9,10 @@ export const Hero: React.FC<HeroProps> = () => {
   return (
     <section
       id="hero-section"
-      className="bg-gradient-to-b from-[#EFE2CB]/60 to-[#F3E9D8] border-b border-[#E4D6BE] py-4 sm:py-5"
+      className="bg-gradient-to-b from-[#F2EFEA]/60 to-[#FFFFFF] border-b border-[#E8E2DA] py-4 sm:py-5"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 bg-[#FFFDF9] border border-[#E4D6BE] rounded-2xl p-3.5 sm:p-4 shadow-xs">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 bg-[#FFFDF9] border border-[#E8E2DA] rounded-2xl p-3.5 sm:p-4 shadow-xs">
           {/* Main Title & Notice */}
           <div className="flex items-center gap-3 text-right">
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#8B5E3C]/10 flex items-center justify-center text-[#8B5E3C] shrink-0">
@@ -29,16 +29,16 @@ export const Hero: React.FC<HeroProps> = () => {
           </div>
 
           {/* Quick Trust Highlights in one compact row */}
-          <div className="flex items-center gap-2 sm:gap-4 text-xs font-semibold text-[#2B1B12] w-full md:w-auto justify-between md:justify-end pt-2 md:pt-0 border-t md:border-t-0 border-[#E4D6BE]">
-            <div className="flex items-center gap-1.5 bg-[#F3E9D8] px-2.5 py-1.5 rounded-lg border border-[#E4D6BE]">
+          <div className="flex items-center gap-2 sm:gap-4 text-xs font-semibold text-[#2B1B12] w-full md:w-auto justify-between md:justify-end pt-2 md:pt-0 border-t md:border-t-0 border-[#E8E2DA]">
+            <div className="flex items-center gap-1.5 bg-[#FFFFFF] px-2.5 py-1.5 rounded-lg border border-[#E8E2DA]">
               <Truck className="w-3.5 h-3.5 text-[#8B5E3C]" />
               <span className="text-[11px] sm:text-xs">توصيل مجاني 100%</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-[#F3E9D8] px-2.5 py-1.5 rounded-lg border border-[#E4D6BE]">
+            <div className="flex items-center gap-1.5 bg-[#FFFFFF] px-2.5 py-1.5 rounded-lg border border-[#E8E2DA]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#8B5E3C]" />
               <span className="text-[11px] sm:text-xs">فحص قبل الاستلام</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-[#F3E9D8] px-2.5 py-1.5 rounded-lg border border-[#E4D6BE]">
+            <div className="flex items-center gap-1.5 bg-[#FFFFFF] px-2.5 py-1.5 rounded-lg border border-[#E8E2DA]">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#8B5E3C]" />
               <span className="text-[11px] sm:text-xs">دفع عند الباب</span>
             </div>

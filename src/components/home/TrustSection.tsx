@@ -26,12 +26,12 @@ export const TrustSection: React.FC = () => {
   ];
 
   return (
-    <section id="trust-section" className="py-12 bg-[#F8F1E4] border-t border-b border-[#E4D6BE]">
+    <section id="trust-section" className="py-12 bg-[#FAF9F7] border-t border-b border-[#E8E2DA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="engraved-divider max-w-[180px] mx-auto mb-3">
             <span className="engraved-divider-line"></span>
-            <span className="text-[10px] tracking-[0.25em] text-[#A67C3D] font-bold uppercase shrink-0">Presteel</span>
+            <span className="text-[10px] tracking-[0.25em] text-[#6B4226] font-bold uppercase shrink-0">Presteel</span>
             <span className="engraved-divider-line"></span>
           </div>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">
@@ -48,7 +48,7 @@ export const TrustSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="bg-surface p-6 rounded-xl border border-[#E4D6BE] flex flex-col items-start text-right hover:border-[#8B5E3C]/50 transition-colors"
+                className="bg-surface p-6 rounded-xl border border-[#E8E2DA] flex flex-col items-start text-right hover:border-[#8B5E3C]/50 transition-colors"
               >
                 <div className="w-10 h-10 rounded-lg bg-[#8B5E3C]/10 text-[#8B5E3C] flex items-center justify-center mb-4">
                   <Icon className="w-5 h-5" />

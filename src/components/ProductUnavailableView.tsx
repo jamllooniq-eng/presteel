@@ -71,7 +71,7 @@ export const ProductUnavailableView: React.FC<ProductUnavailableViewProps> = ({
             <button
               type="button"
               onClick={onBackToHome}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F8F1E4] hover:bg-gray-200 border border-[#E4D6BE] text-ink font-bold text-sm transition-colors cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#FAF9F7] hover:bg-gray-200 border border-[#E8E2DA] text-ink font-bold text-sm transition-colors cursor-pointer"
             >
               <Home className="w-4 h-4 text-[#8A7560]" />
               <span>العودة للرئيسية</span>

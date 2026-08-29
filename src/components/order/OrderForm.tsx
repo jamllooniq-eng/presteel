@@ -214,7 +214,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
       className="scroll-mt-4 bg-surface border border-[#8B5E3C]/40 sm:border-2 sm:border-[#8B5E3C]/60 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xl shadow-[#8B5E3C]/5 relative overflow-hidden ring-2 sm:ring-4 ring-[#8B5E3C]/10"
     >
       {/* Accent Top Gradient Header Bar */}
-      <div className="absolute top-0 right-0 left-0 h-2 bg-gradient-to-r from-[#8B5E3C] via-[#A67C3D] to-[#6B4226]"></div>
+      <div className="absolute top-0 right-0 left-0 h-2 bg-gradient-to-r from-[#8B5E3C] via-[#6B4226] to-[#6B4226]"></div>
 
       <div className="pt-2">
         {/* Quantity / Bundle Selection */}
@@ -285,7 +285,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
               </>
             )}
 
-            <div className="h-px w-full bg-gradient-to-l from-[#D8C6A6] via-[#D8C6A6] to-transparent" />
+            <div className="h-px w-full bg-gradient-to-l from-[#DAD3C8] via-[#DAD3C8] to-transparent" />
           </div>
         )}
       </div>
@@ -306,8 +306,8 @@ export const OrderForm: React.FC<OrderFormProps> = ({
         {customFields.length > 0 && (
           <>
             <div className="flex items-center gap-2 pb-1">
-              <span className="h-5 w-1 shrink-0 rounded-full bg-[#A67C3D]" />
-              <h4 className="text-sm font-black text-ink">أكمل تفاصيل الطلب</h4>
+              <span className="h-5 w-1 shrink-0 rounded-full bg-[#6B4226]" />
+              <h4 className="text-sm font-black text-ink">اختر تفاصيل الطلب</h4>
             </div>
 
             {customFields.map((field) => (
@@ -328,7 +328,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
                       value={customFieldValues[field.id] || ''}
                       onFocus={handleInputFocus}
                       onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
-                      className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-4 pl-10 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs appearance-none cursor-pointer`}
+                      className={`w-full h-12 sm:h-13 bg-[#FAFAF9] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-4 pl-10 border-2 border-[#DAD3C8]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs appearance-none cursor-pointer`}
                     >
                       <option value="" disabled>
                         {field.placeholder || `اختر ${field.field_name}`}
@@ -354,17 +354,17 @@ export const OrderForm: React.FC<OrderFormProps> = ({
                     onFocus={handleInputFocus}
                     onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
                     placeholder={field.placeholder || ''}
-                    className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl px-4 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs placeholder:text-[#B4A48C] placeholder:font-normal`}
+                    className={`w-full h-12 sm:h-13 bg-[#FAFAF9] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl px-4 border-2 border-[#DAD3C8]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs placeholder:text-[#B4A48C] placeholder:font-normal`}
                   />
                 )}
               </div>
             ))}
 
-            <div className="h-px w-full bg-gradient-to-l from-[#D8C6A6] via-[#D8C6A6] to-transparent" />
+            <div className="h-px w-full bg-gradient-to-l from-[#DAD3C8] via-[#DAD3C8] to-transparent" />
           </>
         )}
 
-                {customFields.length > 0 ? (
+        {customFields.length > 0 ? (
           <div className="flex items-center gap-2 pb-1">
             <span className="h-5 w-1 shrink-0 rounded-full bg-[#8B5E3C]" />
             <h4 className="text-sm font-black text-ink">معلومات التوصيل</h4>
@@ -392,7 +392,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
               onFocus={handleInputFocus}
               onChange={(e) => setName(e.target.value)}
               placeholder="اكتب اسمك هنا"
-              className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-4 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs placeholder:text-[#B4A48C] placeholder:font-normal`}
+              className={`w-full h-12 sm:h-13 bg-[#FAFAF9] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-4 border-2 border-[#DAD3C8]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs placeholder:text-[#B4A48C] placeholder:font-normal`}
             />
             <User className="w-5 h-5 text-[#8B5E3C] group-focus-within:text-[#6B4226] transition-colors absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
@@ -424,7 +424,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
               className={`w-full h-12 sm:h-13 text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pl-11 pr-4 border-2 transition-all outline-none font-mono shadow-xs placeholder:text-[#B4A48C] placeholder:font-sans ${
                 phoneError
                   ? 'bg-red-50/50 border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-100'
-                  : 'bg-[#FBF6EC] hover:bg-surface border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15'
+                  : 'bg-[#FAFAF9] hover:bg-surface border-[#DAD3C8]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15'
               }`}
             />
             <Phone className={`w-5 h-5 transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${phoneError ? 'text-red-500' : 'text-[#8B5E3C] group-focus-within:text-[#6B4226]'}`} />
@@ -451,8 +451,8 @@ export const OrderForm: React.FC<OrderFormProps> = ({
               value={governorate}
               onFocus={handleInputFocus}
               onChange={(e) => setGovernorate(e.target.value)}
-              className={`w-full h-12 sm:h-13 ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-11 border-2 border-[#D8C6A6]/90 hover:bg-surface focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none appearance-none cursor-pointer shadow-xs ${
-                governorate ? 'bg-surface text-ink' : 'bg-[#FBF6EC] text-[#8A7560]'
+              className={`w-full h-12 sm:h-13 ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-11 border-2 border-[#DAD3C8]/90 hover:bg-surface focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none appearance-none cursor-pointer shadow-xs ${
+                governorate ? 'bg-surface text-ink' : 'bg-[#FAFAF9] text-[#8A7560]'
               }`}
             >
               <option value="" disabled className="text-[#B4A48C]">
@@ -485,7 +485,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
               onFocus={handleInputFocus}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="المدينة / المنطقة / أقرب نقطة دالة"
-              className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-4 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs placeholder:text-[#B4A48C] placeholder:font-normal`}
+              className={`w-full h-12 sm:h-13 bg-[#FAFAF9] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-4 border-2 border-[#DAD3C8]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs placeholder:text-[#B4A48C] placeholder:font-normal`}
             />
             <MapPin className="w-5 h-5 text-[#8B5E3C] group-focus-within:text-[#6B4226] transition-colors absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>

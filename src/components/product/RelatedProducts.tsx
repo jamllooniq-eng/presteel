@@ -21,7 +21,7 @@ export const RelatedProducts: React.FC<RelatedProductsProps> = ({
   if (filtered.length === 0) return null;
 
   return (
-    <div id="related-products-section" className="mt-14 pt-10 border-t border-[#E4D6BE]">
+    <div id="related-products-section" className="mt-14 pt-10 border-t border-[#E8E2DA]">
       <div className="flex items-center gap-2 mb-6">
         <Sparkles className="w-5 h-5 text-[#8B5E3C]" />
         <h3 className="text-lg sm:text-xl font-bold text-ink">

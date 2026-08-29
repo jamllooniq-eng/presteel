@@ -40,7 +40,7 @@ export const FunnelSteps: React.FC = () => {
           return (
             <div
               key={idx}
-              className="relative p-5 rounded-2xl bg-[#F8F1E4] border border-[#E4D6BE] flex flex-col items-center text-center group hover:bg-surface hover:border-[#8B5E3C] transition-all"
+              className="relative p-5 rounded-2xl bg-[#FAF9F7] border border-[#E8E2DA] flex flex-col items-center text-center group hover:bg-surface hover:border-[#8B5E3C] transition-all"
             >
               {/* Step Number Badge */}
               <div className="absolute -top-3 right-5 w-7 h-7 rounded-full bg-[#8B5E3C] text-white text-xs font-black flex items-center justify-center border-2 border-white shadow-2xs">

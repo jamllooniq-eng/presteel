@@ -104,18 +104,18 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
     >
       <div
         id="policy-modal-card"
-        className="bg-surface rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 border border-[#E4D6BE] shadow-xl text-right relative"
+        className="bg-surface rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 border border-[#E8E2DA] shadow-xl text-right relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute left-4 top-4 w-8 h-8 rounded-full bg-[#F8F1E4] hover:bg-gray-200 text-[#6B5744] hover:text-ink flex items-center justify-center cursor-pointer transition-colors"
+          className="absolute left-4 top-4 w-8 h-8 rounded-full bg-[#FAF9F7] hover:bg-gray-200 text-[#6B5744] hover:text-ink flex items-center justify-center cursor-pointer transition-colors"
           aria-label="إغلاق"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-[#E4D6BE]">
+        <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-[#E8E2DA]">
           <div className="w-9 h-9 rounded-xl bg-[#8B5E3C]/10 text-[#8B5E3C] flex items-center justify-center">
             <Icon className="w-5 h-5" />
           </div>
@@ -126,7 +126,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
 
         {item.body}
 
-        <div className="mt-6 pt-4 border-t border-[#E4D6BE] text-left">
+        <div className="mt-6 pt-4 border-t border-[#E8E2DA] text-left">
           <button
             onClick={onClose}
             className="px-5 py-2 rounded-xl bg-[#8B5E3C] hover:bg-[#6B4226] text-white text-xs font-bold transition-colors cursor-pointer"

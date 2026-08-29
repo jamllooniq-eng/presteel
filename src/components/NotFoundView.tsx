@@ -34,7 +34,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
       <main className="flex-1 flex items-center justify-center px-4 py-16 sm:py-24">
         <div className="max-w-md w-full text-center space-y-6">
           {/* Icon Badge */}
-          <div className="w-24 h-24 mx-auto rounded-3xl bg-[#F8F1E4] border border-[#E4D6BE] flex items-center justify-center text-[#8B5E3C] shadow-xs">
+          <div className="w-24 h-24 mx-auto rounded-3xl bg-[#FAF9F7] border border-[#E8E2DA] flex items-center justify-center text-[#8B5E3C] shadow-xs">
             {isProduct ? (
               <PackageX className="w-12 h-12 stroke-[1.5]" />
             ) : (
@@ -74,7 +74,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
             <button
               type="button"
               onClick={onBackToHome}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F8F1E4] hover:bg-gray-200 border border-[#E4D6BE] text-ink font-bold text-sm transition-colors cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#FAF9F7] hover:bg-gray-200 border border-[#E8E2DA] text-ink font-bold text-sm transition-colors cursor-pointer"
             >
               <Home className="w-4 h-4 text-[#8A7560]" />
               <span>تصفح جميع المنتجات</span>
