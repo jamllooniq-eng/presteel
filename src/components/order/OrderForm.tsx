@@ -216,89 +216,78 @@ export const OrderForm: React.FC<OrderFormProps> = ({
       {/* Accent Top Gradient Header Bar */}
       <div className="absolute top-0 right-0 left-0 h-2 bg-gradient-to-r from-[#8B5E3C] via-[#A67C3D] to-[#6B4226]"></div>
 
-      {/* Header section inside card — side accent bar + two-tone heading (agreed final design) */}
-      <div className="mb-4 sm:mb-5 text-right min-w-0">
-        <div className="flex items-center justify-start gap-3">
-          <span className="h-7 w-1 shrink-0 rounded-full bg-[#8B5E3C]" />
-          <h3 className="text-base sm:text-lg font-extrabold leading-tight tracking-tight text-[#172033]">
-            يرجى إدخال <span className="text-[#8B5E3C]">معلوماتك</span> لإكمال الطلب
-          </h3>
-        </div>
-        <div className="mt-3 h-px w-full bg-gradient-to-l from-gray-100 via-gray-100 to-transparent" />
-      </div>
+      <div className="pt-2">
+        {/* Quantity / Bundle Selection */}
+        {quantityMode !== 'none' && (
+          <div className="space-y-2.5 mb-4 sm:mb-5 min-w-0">
+            {/* الوضع العادي: عداد +/- تقليدي */}
+            {quantityMode === 'simple' && (
+              <>
+                <div className="flex items-center gap-2 pb-1">
+                  <span className="h-5 w-1 shrink-0 rounded-full bg-[#8B5E3C]" />
+                  <h4 className="text-sm font-black text-ink">الكمية</h4>
+                </div>
+                <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-bone-light/90 hover:bg-bone-light border-2 border-warm-border/90 flex items-center justify-between shadow-2xs transition-colors gap-2 min-w-0">
+                  <span className="text-sm sm:text-base font-extrabold text-ink select-none pr-1">
+                    عدد القطع
+                  </span>
+                  <QuantitySelector
+                    quantity={quantity}
+                    onChange={(newQty) => setQuantity(newQty)}
+                  />
+                </div>
+              </>
+            )}
 
-      {/* Quantity Selector & Order Total Price Rows (Quantity first, Total underneath) */}
-      <div className="space-y-2.5 mb-4 sm:mb-5 min-w-0">
-        {/* الوضع العادي: عداد +/- تقليدي */}
-        {quantityMode === 'simple' && (
-          <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-bone-light/90 hover:bg-bone-light border-2 border-warm-border/90 flex items-center justify-between shadow-2xs transition-colors gap-2 min-w-0">
-            <span className="text-sm sm:text-base font-extrabold text-ink select-none pr-1">
-              عدد القطع
-            </span>
-            <QuantitySelector
-              quantity={quantity}
-              onChange={(newQty) => setQuantity(newQty)}
-            />
+            {/* وضع عروض الباندل: بطاقات اختيار بدل العداد */}
+            {quantityMode === 'bundle' && bundles.length > 0 && (
+              <>
+                <div className="flex items-center gap-2 pb-1">
+                  <span className="h-5 w-1 shrink-0 rounded-full bg-[#8B5E3C]" />
+                  <h4 className="text-sm font-black text-ink">اختر العرض المناسب</h4>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {bundles.map((tier) => {
+                    const isSelected = selectedBundle?.id === tier.id;
+                    const perUnit = Math.round(tier.price / tier.quantity);
+                    return (
+                      <button
+                        key={tier.id}
+                        type="button"
+                        onClick={() => setSelectedBundleId(tier.id)}
+                        className={`text-right p-3 rounded-xl border-2 transition-all ${
+                          isSelected
+                            ? 'bg-[#8B5E3C]/10 border-[#8B5E3C] shadow-sm'
+                            : 'bg-surface border-warm-border hover:border-[#8B5E3C]/50'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-black text-ink">
+                            {tier.quantity} {tier.quantity === 1 ? 'قطعة' : 'قطع'}
+                          </span>
+                          {isSelected && (
+                            <span className="w-2 h-2 rounded-full bg-[#8B5E3C]" />
+                          )}
+                        </div>
+                        <div className="flex items-baseline gap-1 mt-1">
+                          <span className="text-base font-black text-[#6B4226]">
+                            {tier.price.toLocaleString('en-US')}
+                          </span>
+                          <span className="text-[11px] text-[#8A7560] font-bold">د.ع</span>
+                        </div>
+                        <span className="text-[10px] text-[#B4A48C]">
+                          ({perUnit.toLocaleString('en-US')} د.ع للقطعة)
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+
+            <div className="h-px w-full bg-gradient-to-l from-[#D8C6A6] via-[#D8C6A6] to-transparent" />
           </div>
         )}
-
-        {/* وضع عروض الباندل: بطاقات اختيار بدل العداد */}
-        {quantityMode === 'bundle' && bundles.length > 0 && (
-          <div className="space-y-2">
-            <span className="text-sm sm:text-base font-extrabold text-ink select-none block mb-1">
-              اختر العرض المناسب
-            </span>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {bundles.map((tier) => {
-                const isSelected = selectedBundle?.id === tier.id;
-                const perUnit = Math.round(tier.price / tier.quantity);
-                return (
-                  <button
-                    key={tier.id}
-                    type="button"
-                    onClick={() => setSelectedBundleId(tier.id)}
-                    className={`text-right p-3 rounded-xl border-2 transition-all ${
-                      isSelected
-                        ? 'bg-[#8B5E3C]/10 border-[#8B5E3C] shadow-sm'
-                        : 'bg-surface border-warm-border hover:border-[#8B5E3C]/50'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-black text-ink">
-                        {tier.quantity} {tier.quantity === 1 ? 'قطعة' : 'قطع'}
-                      </span>
-                      {isSelected && (
-                        <span className="w-2 h-2 rounded-full bg-[#8B5E3C]" />
-                      )}
-                    </div>
-                    <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-base font-black text-[#6B4226]">
-                        {tier.price.toLocaleString('en-US')}
-                      </span>
-                      <span className="text-[11px] text-[#8A7560] font-bold">د.ع</span>
-                    </div>
-                    <span className="text-[10px] text-[#B4A48C]">
-                      ({perUnit.toLocaleString('en-US')} د.ع للقطعة)
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* Order Total Price Card (Underneath Quantity) */}
-        <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#8B5E3C]/8 border-2 border-[#8B5E3C]/30 flex items-center justify-between shadow-2xs gap-2 min-w-0">
-          <span className="text-sm sm:text-base font-extrabold text-ink select-none pr-1">
-            إجمالي الطلب
-          </span>
-          <div className="flex items-baseline gap-1.5 text-[#6B4226] font-black shrink-0">
-            <span className="text-base sm:text-xl md:text-2xl tracking-tight font-black">
-              {totalPrice.toLocaleString('en-US')}
-            </span>
-            <span className="text-xs sm:text-sm font-bold">د.ع</span>
-          </div>
-        </div>
       </div>
 
       {/* Submit Error Notification */}
@@ -318,7 +307,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
           <>
             <div className="flex items-center gap-2 pb-1">
               <span className="h-5 w-1 shrink-0 rounded-full bg-[#A67C3D]" />
-              <h4 className="text-sm font-black text-ink">اختر تفاصيل الطلب</h4>
+              <h4 className="text-sm font-black text-ink">أكمل تفاصيل الطلب</h4>
             </div>
 
             {customFields.map((field) => (
@@ -375,10 +364,15 @@ export const OrderForm: React.FC<OrderFormProps> = ({
           </>
         )}
 
-        {customFields.length > 0 && (
+                {customFields.length > 0 ? (
           <div className="flex items-center gap-2 pb-1">
             <span className="h-5 w-1 shrink-0 rounded-full bg-[#8B5E3C]" />
             <h4 className="text-sm font-black text-ink">معلومات التوصيل</h4>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2 pb-1">
+            <span className="h-5 w-1 shrink-0 rounded-full bg-[#8B5E3C]" />
+            <h4 className="text-sm font-black text-ink">يرجى إدخال معلوماتك لإكمال الطلب</h4>
           </div>
         )}
 
