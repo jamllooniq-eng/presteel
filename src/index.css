@@ -1,39 +1,42 @@
+```css
 @import "tailwindcss";
 @import "./fonts.css";
 
 @theme {
-  --color-ink: #2B1B12;
-  --color-bone: #F3E9D8;
-  --color-bone-light: #F8F1E4;
-  --color-surface: #FFFDF9;
-  --color-walnut: #6B4226;
-  --color-walnut-light: #8B5E3C;
-  --color-brass: #A67C3D;
-  --color-warm-border: #E4D6BE;
-  --color-warm-border-light: #EEE3CC;
+  --color-ink: #3A2A20;
+  --color-bone: #F7F1E7;
+  --color-bone-light: #FBF8F3;
+  --color-surface: #FFFFFF;
+  --color-walnut: #7A5538;
+  --color-walnut-light: #9A7556;
+  --color-brass: #B08A57;
+  --color-warm-border: #E8DDCE;
+  --color-warm-border-light: #F1EAE1;
 }
 
 @layer base {
   :root {
     /* ============================================
-       نظام ألوان برستيل — بني جوزي دافئ + بيج رملي
-       مستوحى من: النقش على المعدن، الخشب الجوزي،
-       واللمسة النحاسية العتيقة (Brass)
+       نظام ألوان برستيل — جوزي فاخر + أبيض + بيج فاتح
+       هوية دافئة ونظيفة مع مظهر أكثر إشراقًا وفخامة
        ============================================ */
-    --ink: #2B1B12;           /* نص أساسي دافئ بدل الأسود الصرف */
-    --bone: #F3E9D8;          /* خلفية الموقع العامة (رملي دافئ) */
-    --surface: #FFFDF9;       /* خلفية البطاقات (عاجي فاتح) */
-    --walnut: #6B4226;        /* اللون الأساسي (أزرار، عناصر تفاعلية) */
-    --walnut-light: #8B5E3C;  /* درجة أفتح (حالات hover، تمييز ثانوي) */
-    --brass: #A67C3D;         /* لمسة نحاسية للتمييز والفواصل الزخرفية */
-    --border: #E4D6BE;        /* حدود دافئة متناسقة */
 
-    /* أسماء متوافقة مع الكود القديم (اختصارًا) */
+    --ink: #3A2A20;              /* نص أساسي بني دافئ */
+    --bone: #F7F1E7;             /* خلفية الموقع — بيج فاتح جدًا */
+    --surface: #FFFFFF;          /* خلفية البطاقات — أبيض نقي */
+
+    --walnut: #7A5538;           /* اللون الأساسي — جوزي متوسط */
+    --walnut-light: #9A7556;     /* درجة أفتح للـ hover والعناصر الثانوية */
+    --brass: #B08A57;            /* لمسة نحاسية هادئة */
+
+    --border: #E8DDCE;           /* حدود بيج دافئة */
+
+    /* أسماء متوافقة مع الكود القديم */
     --primary: var(--walnut);
-    --primary-dark: #52321C;
+    --primary-dark: #60422D;
     --secondary: var(--ink);
     --background: var(--bone);
-    --background-light: #EFE2CB;
+    --background-light: #FBF8F3;
   }
 
   body {
@@ -42,8 +45,7 @@
     color: var(--secondary);
   }
 
-  /* الخط العريض المميز للعناوين — خط عربي كلاسيكي يستحضر
-     طابع النقش والحفر اليدوي، يُستخدم بحرص للعناوين فقط */
+  /* الخط العريض المميز للعناوين — خط عربي كلاسيكي */
   .font-display {
     font-family: 'Amiri', 'Cairo', serif;
   }
@@ -59,14 +61,21 @@
   align-items: center;
   gap: 0.5rem;
 }
+
 .engraved-divider::before,
 .engraved-divider::after {
   content: '';
   height: 1px;
   flex: 1;
-  background: linear-gradient(90deg, transparent, var(--brass) 50%, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--brass) 50%,
+    transparent
+  );
   opacity: 0.6;
 }
+
 .engraved-divider-line {
   width: 4px;
   height: 4px;
@@ -85,7 +94,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D8C6A6;
+  background: #DCCDB9;
   border-radius: 9999px;
 }
 
@@ -97,19 +106,28 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
+/* ============================================
+   Gentle Pulse Animation
+   ============================================ */
 @keyframes gentle-pulse {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 10px 20px -3px rgba(107, 66, 38, 0.28), 0 4px 6px -4px rgba(107, 66, 38, 0.2);
+    box-shadow:
+      0 10px 20px -3px rgba(122, 85, 56, 0.22),
+      0 4px 6px -4px rgba(122, 85, 56, 0.16);
   }
+
   50% {
     transform: scale(1.02);
-    box-shadow: 0 16px 28px -3px rgba(107, 66, 38, 0.45), 0 8px 12px -4px rgba(107, 66, 38, 0.3);
+    box-shadow:
+      0 16px 28px -3px rgba(122, 85, 56, 0.34),
+      0 8px 12px -4px rgba(122, 85, 56, 0.22);
   }
 }
 
@@ -117,11 +135,15 @@
   animation: gentle-pulse 2.2s infinite ease-in-out;
 }
 
+/* ============================================
+   Gentle Nudge Animations
+   ============================================ */
 @keyframes gentle-nudge-right {
   0%, 100% {
     transform: translateX(0);
     opacity: 0.65;
   }
+
   50% {
     transform: translateX(3px);
     opacity: 1;
@@ -133,6 +155,7 @@
     transform: translateX(0);
     opacity: 0.65;
   }
+
   50% {
     transform: translateX(-3px);
     opacity: 1;
@@ -146,3 +169,4 @@
 .animate-nudge-left {
   animation: gentle-nudge-left 1.4s infinite ease-in-out;
 }
+```
