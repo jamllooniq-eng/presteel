@@ -190,6 +190,7 @@ function rowToProduct(row: any): RolemallProduct {
     features: splitList(row.features),
     available: row.available !== false, // افتراضي متاح ما لم يُحدَّد صراحة false
     stock: row.stock != null ? Number(row.stock) : undefined,
+    themeColor: (row.theme_color as any) === 'ocean-blue' ? 'ocean-blue' : 'walnut',
   };
 }
 

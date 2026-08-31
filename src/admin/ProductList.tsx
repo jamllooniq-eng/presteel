@@ -111,6 +111,12 @@ export const ProductList: React.FC<ProductListProps> = ({ onAddNew, onEdit }) =>
                     غير متاح
                   </span>
                 )}
+                {p.theme_color === 'ocean-blue' && (
+                  <span className="absolute top-2 left-2 bg-[#1E5F8C] text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-xs">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#7FC1DE]" />
+                    ثيم أزرق
+                  </span>
+                )}
               </div>
               <div className="p-3.5 space-y-2">
                 <h3 className="text-sm font-bold text-gray-900 line-clamp-2 min-h-[2.5rem]">{p.title}</h3>

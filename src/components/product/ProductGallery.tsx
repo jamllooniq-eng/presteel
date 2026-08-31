@@ -1,18 +1,20 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
-import { ShoppingBag } from 'lucide-react';
+import { ShoppingBag, Truck } from 'lucide-react';
 import { getOptimizedImageUrl } from '../../lib/image';
 
 interface ProductGalleryProps {
   images?: string[];
   mainImage: string;
   title: string;
+  price?: number;
 }
 
 export const ProductGallery: React.FC<ProductGalleryProps> = ({
   images = [],
   mainImage,
   title,
+  price,
 }) => {
   // Deduplicate and filter non-empty images
   const allImages = Array.from(new Set([mainImage, ...images].filter(Boolean)));
@@ -87,6 +89,33 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
           <div className="w-full h-full flex flex-col items-center justify-center text-ink-muted bg-bone-light">
             <ShoppingBag className="w-16 h-16 mb-2 opacity-30 text-walnut" />
             <span className="text-xs font-semibold">صورة المنتج غير متوفرة</span>
+          </div>
+        )}
+
+        {/* Ultra-Soft & Translucent Frosted Floating Badge on Image */}
+        {price !== undefined && price > 0 && (
+          <div
+            id="product-image-price-badge"
+            className="absolute top-3 right-3 z-10 pointer-events-none inline-flex items-center gap-2 bg-white/75 backdrop-blur-md border border-white/60 text-ink shadow-[0_2px_10px_rgba(0,0,0,0.04)] px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full transition-all duration-300"
+          >
+            {/* Price section */}
+            <div className="flex items-baseline gap-1">
+              <span className="text-xs sm:text-sm font-bold text-ink tracking-tight font-display">
+                {price.toLocaleString('en-US')}
+              </span>
+              <span className="text-[10px] sm:text-xs font-semibold text-ink-muted">
+                د.ع
+              </span>
+            </div>
+
+            {/* Subtle Vertical Hairline Divider */}
+            <span className="w-px h-3 bg-ink/15 shrink-0" />
+
+            {/* Soft Shipping text */}
+            <div className="flex items-center gap-1 text-[11px] sm:text-xs font-medium text-ink-muted shrink-0">
+              <Truck className="w-3.5 h-3.5 text-walnut/70 shrink-0" />
+              <span>شامل التوصيل</span>
+            </div>
           </div>
         )}
 

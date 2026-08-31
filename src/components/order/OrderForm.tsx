@@ -4,7 +4,7 @@ import { IRAQ_GOVERNORATES } from '../../lib/governorates';
 import { normalizeDigits, normalizeIraqiPhone } from '../../lib/phone';
 import { QuantitySelector } from './QuantitySelector';
 import { trackInitiateCheckout, trackPurchase, getMetaCookies } from '../../lib/meta-pixel.client';
-import { User, Phone, MapPin, AlertCircle, Loader2, Send, Truck, ChevronDown, Sparkles, Layers } from 'lucide-react';
+import { User, Phone, MapPin, AlertCircle, Loader2, Truck, ChevronDown, Sparkles, Layers, CheckCircle2 } from 'lucide-react';
 
 interface OrderFormProps {
   product: RolemallProduct;
@@ -560,8 +560,8 @@ export const OrderForm: React.FC<OrderFormProps> = ({
               </>
             ) : (
               <>
+                <CheckCircle2 className="w-5 h-5 text-emerald-300 shrink-0" />
                 <span>تثبيت الطلب</span>
-                <Send className="w-5 h-5 -scale-x-100" />
               </>
             )}
           </button>

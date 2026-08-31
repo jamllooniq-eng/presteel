@@ -29,6 +29,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({ productId, onDone, onC
   const [available, setAvailable] = useState(true);
   const [stock, setStock] = useState('');
   const [quantityMode, setQuantityMode] = useState<QuantityMode>('simple');
+  const [themeColor, setThemeColor] = useState<'walnut' | 'ocean-blue'>('walnut');
   const [bundles, setBundles] = useState<AdminProductBundleDraft[]>([]);
 
   const [mainImage, setMainImage] = useState<string>('');
@@ -66,6 +67,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({ productId, onDone, onC
       setAvailable(p.available !== false);
       setStock(p.stock != null ? String(p.stock) : '');
       setQuantityMode((p.quantity_mode as any) || 'simple');
+      setThemeColor((p.theme_color as any) === 'ocean-blue' ? 'ocean-blue' : 'walnut');
       setMainImage(p.image || '');
       setGalleryImages(
         p.images ? p.images.split(',').map((s) => s.trim()).filter(Boolean) : []
@@ -191,6 +193,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({ productId, onDone, onC
       available,
       stock: stock ? Number(stock) : null,
       quantity_mode: quantityMode,
+      theme_color: themeColor,
     };
 
     let savedProductId = productId;
@@ -494,6 +497,81 @@ export const ProductForm: React.FC<ProductFormProps> = ({ productId, onDone, onC
         {quantityMode === 'bundle' && (
           <BundleBuilder bundles={bundles} onChange={setBundles} />
         )}
+
+        <hr className="border-gray-200" />
+
+        {/* لون صفحة المنتج (الثيم) */}
+        <div>
+          <label className="block text-sm font-semibold text-gray-700 mb-2">
+            لون صفحة المنتج (الثيم)
+          </label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* بطاقة ثيم جوزي فاخر */}
+            <button
+              type="button"
+              onClick={() => setThemeColor('walnut')}
+              className={`flex items-center gap-3 p-3.5 rounded-xl border-2 text-right transition-all cursor-pointer ${
+                themeColor === 'walnut'
+                  ? 'border-[#62422B] bg-[#62422B]/5 ring-2 ring-[#62422B]/20'
+                  : 'border-gray-200 hover:border-gray-300 bg-white'
+              }`}
+            >
+              <div
+                className="w-10 h-10 rounded-lg shrink-0 border border-black/10 shadow-xs flex items-center justify-center relative overflow-hidden"
+                style={{ backgroundColor: '#62422B' }}
+              >
+                <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#A68252] border border-white" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-sm font-bold text-gray-900">جوزي فاخر (الافتراضي)</span>
+                  {themeColor === 'walnut' && (
+                    <span className="text-xs font-bold text-[#62422B] bg-[#62422B]/10 px-2 py-0.5 rounded-full">
+                      مفعّل
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  جوزي إيطالي ملكي مع لمسات برونزية وكشمير
+                </p>
+              </div>
+            </button>
+
+            {/* بطاقة ثيم تدرج أزرق */}
+            <button
+              type="button"
+              onClick={() => setThemeColor('ocean-blue')}
+              className={`flex items-center gap-3 p-3.5 rounded-xl border-2 text-right transition-all cursor-pointer ${
+                themeColor === 'ocean-blue'
+                  ? 'border-[#1E5F8C] bg-[#1E5F8C]/5 ring-2 ring-[#1E5F8C]/20'
+                  : 'border-gray-200 hover:border-gray-300 bg-white'
+              }`}
+            >
+              <div
+                className="w-10 h-10 rounded-lg shrink-0 border border-black/10 shadow-xs flex items-center justify-center relative overflow-hidden"
+                style={{ backgroundColor: '#1E5F8C' }}
+              >
+                <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#4FA3C7] border border-white" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-sm font-bold text-gray-900">تدرج أزرق (Ocean Blue)</span>
+                  {themeColor === 'ocean-blue' && (
+                    <span className="text-xs font-bold text-[#1E5F8C] bg-[#1E5F8C]/10 px-2 py-0.5 rounded-full">
+                      مفعّل
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  ألوان محيط متدرجة راقية مع لمسات سماوية
+                </p>
+              </div>
+            </button>
+          </div>
+          <p className="text-xs text-gray-400 mt-1.5">
+            يُطبَّق هذا الثيم على صفحة هذا المنتج (Funnel Landing Page) فقط دون التأثير على باقي المتجر.
+          </p>
+        </div>
 
         <hr className="border-gray-200" />
 

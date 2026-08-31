@@ -35,6 +35,7 @@ function cleanProductDetails(prod: RolemallProduct | null): RolemallProduct | nu
   if (prod.quantityMode) clean.quantityMode = prod.quantityMode;
   if (prod.customFields && prod.customFields.length > 0) clean.customFields = prod.customFields;
   if (prod.bundles && prod.bundles.length > 0) clean.bundles = prod.bundles;
+  if (prod.themeColor) clean.themeColor = prod.themeColor;
 
   return clean;
 }

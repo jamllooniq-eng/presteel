@@ -17,6 +17,7 @@ export interface ProductBundleTier {
 }
 
 export type ProductQuantityMode = 'simple' | 'bundle' | 'none';
+export type ProductThemeColor = 'walnut' | 'ocean-blue';
 
 export interface RolemallProduct {
   id: string | number;
@@ -37,6 +38,7 @@ export interface RolemallProduct {
   quantityMode?: ProductQuantityMode;
   customFields?: ProductCustomField[];
   bundles?: ProductBundleTier[];
+  themeColor?: ProductThemeColor;
 }
 
 export interface RolemallCategory {

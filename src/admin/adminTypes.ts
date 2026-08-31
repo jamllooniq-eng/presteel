@@ -13,6 +13,7 @@ export interface AdminProduct {
   available: boolean;
   stock: number | null;
   quantity_mode: QuantityMode;
+  theme_color?: 'walnut' | 'ocean-blue';
   created_at?: string;
 }
 

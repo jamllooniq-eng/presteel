@@ -2,25 +2,25 @@
 @import "./fonts.css";
 
 @theme {
-  --color-ink: #1C1613;
-  --color-ink-muted: #5E5045;
-  --color-bone: #FBF9F6;
-  --color-bone-light: #F8F5F0;
-  --color-surface: #FFFFFF;
-  --color-walnut: #62422B;
-  --color-walnut-dark: #482E1C;
-  --color-walnut-light: #7E573C;
-  --color-brass: #A68252;
-  --color-brass-light: #C4A478;
-  --color-warm-border: #EAE3D9;
-  --color-warm-border-light: #F3EEE6;
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-bone: var(--bone);
+  --color-bone-light: var(--bone-light);
+  --color-surface: var(--surface);
+  --color-walnut: var(--walnut);
+  --color-walnut-dark: var(--walnut-dark);
+  --color-walnut-light: var(--walnut-light);
+  --color-brass: var(--brass);
+  --color-brass-light: var(--brass-light);
+  --color-warm-border: var(--warm-border);
+  --color-warm-border-light: var(--warm-border-light);
 }
 
 @layer base {
   :root {
     /* ============================================
+       الثيم 1 (الافتراضي): جوزي فاخر (Walnut Luxury)
        نظام ألوان برستيل اللكجري — جوزي إيطالي فاخر + لمسات برونزية + بيج كشميري مشرق
-       هوية راقية، نظيفة، واحترافية بمقاييس المتاجر العالمية الفاخرة
        ============================================ */
 
     --ink: #1C1613;              /* نص أساسي أسود دافئ فاحم وعالي التباين */
@@ -35,10 +35,42 @@
     --brass: #A68252;            /* لمسة برونزية وذهبية معتقة هادئة */
     --brass-light: #C4A478;      /* ذهبي شمبانيا فاتح */
 
-    --border: #EAE3D9;           /* حدود ناعمة ومدروسة بدقة */
-    --border-light: #F3EEE6;
+    --warm-border: #EAE3D9;      /* حدود دافئة ناعمة ومدروسة بدقة */
+    --warm-border-light: #F3EEE6;
+    --border: var(--warm-border);
+    --border-light: var(--warm-border-light);
 
     /* أسماء متوافقة مع الكود */
+    --primary: var(--walnut);
+    --primary-dark: var(--walnut-dark);
+    --secondary: var(--ink);
+    --background: var(--bone);
+    --background-light: var(--bone-light);
+  }
+
+  /* ============================================
+     الثيم 2: تدرج أزرق (Ocean Blue)
+     لوحة ألوان زرقاء متدرجة ملكية بنفس الفخامة والتباين
+     تُفعّل فقط لصفحة المنتج المحدد عبر [data-theme="ocean-blue"]
+     ============================================ */
+  [data-theme="ocean-blue"] {
+    --ink: #0F1B2B;
+    --ink-muted: #4A5D75;
+    --bone: #F5F9FC;
+    --bone-light: #EEF4F9;
+    --surface: #FFFFFF;
+
+    --walnut: #1E5F8C;           /* اللون الأساسي — أزرق ملكي متدرج */
+    --walnut-dark: #123F5C;      /* درجة أعمق للـ hover والتأكيد */
+    --walnut-light: #3D82AD;     /* درجة ناعمة للعناصر الثانوية */
+    --brass: #4FA3C7;            /* لون ثانوي سماوي معتق */
+    --brass-light: #7FC1DE;      /* سماوي فاتح مشرق */
+
+    --warm-border: #DCE8F0;      /* حدود ناعمة بلون بارد متناسق */
+    --warm-border-light: #EEF4F9;
+    --border: var(--warm-border);
+    --border-light: var(--warm-border-light);
+
     --primary: var(--walnut);
     --primary-dark: var(--walnut-dark);
     --secondary: var(--ink);
@@ -174,4 +206,35 @@
 
 .animate-nudge-left {
   animation: gentle-nudge-left 1.4s infinite ease-in-out;
+}
+
+/* ============================================
+   Luxury Shimmer & Soft Pulse Animations
+   ============================================ */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(150%) skewX(-20deg);
+  }
+  50%, 100% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 3.5s infinite ease-in-out;
+}
+
+@keyframes price-pulse-glow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.02);
+  }
+}
+
+.animate-price-glow {
+  animation: price-pulse-glow 2.8s infinite ease-in-out;
 }

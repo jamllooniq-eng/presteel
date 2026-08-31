@@ -95,7 +95,10 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
     : null;
 
   return (
-    <div className="min-h-screen bg-surface text-ink font-['Cairo',sans-serif] flex flex-col selection:bg-walnut selection:text-white">
+    <div
+      data-theme={product.themeColor === 'ocean-blue' ? 'ocean-blue' : 'walnut'}
+      className="min-h-screen bg-surface text-ink font-['Cairo',sans-serif] flex flex-col selection:bg-walnut selection:text-white"
+    >
       {/* 1. High-Converting Funnel Minimal Header */}
       <FunnelHeader onScrollToOrder={scrollToOrder} onBackToHome={onBackToHome} />
 
@@ -113,6 +116,7 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
                 images={product.images}
                 mainImage={product.image}
                 title={product.title}
+                price={totalPrice}
               />
 
               {/* 3. Product Title Directly Under Image */}
@@ -125,27 +129,34 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
                 </h1>
               </div>
 
-              {/* 4. Elegant Single-Line Luxury Price & Shipping Card (Directly Under Image & Title) */}
+              {/* 4. Luxury Borderless Price & Shipping Card with Shimmer & High Clarity */}
               <div
                 id="product-price-card"
-                className="bg-white border border-[#E8DFD5] rounded-2xl p-3 sm:px-5 sm:py-3.5 min-w-0 shadow-xs transition-all hover:border-walnut/30"
+                className="relative overflow-hidden bg-white/95 backdrop-blur-xs rounded-2xl p-4 sm:px-6 sm:py-4.5 min-w-0 shadow-xs transition-all duration-300"
               >
-                <div className="flex items-center justify-between gap-3">
-                  {/* Clear & Prominent Price Block with "السعر:" Label */}
-                  <div className="flex items-baseline gap-2 shrink-0">
-                    <span className="text-sm sm:text-base font-extrabold text-walnut">
+                {/* Subtle Luxury Shimmer Sweep Light */}
+                <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl">
+                  <div className="w-1/2 h-full bg-gradient-to-r from-transparent via-walnut/[0.07] to-transparent animate-shimmer-sweep" />
+                </div>
+
+                <div className="flex items-center justify-between gap-4 min-w-0 relative z-10">
+                  {/* High-Clarity Price Block with subtle glow */}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="text-xs sm:text-sm font-extrabold text-ink-muted shrink-0">
                       السعر:
                     </span>
-                    <span className="text-2xl sm:text-3xl font-black text-walnut-dark tracking-tight font-display">
-                      {totalPrice.toLocaleString('en-US')}
-                    </span>
-                    <span className="text-xs sm:text-sm font-bold text-ink-muted">
-                      د.ع
-                    </span>
+                    <div className="flex items-baseline gap-1.5 min-w-0 animate-price-glow">
+                      <span className="text-3xl sm:text-4xl lg:text-4xl font-black text-ink tracking-tight font-display drop-shadow-2xs">
+                        {totalPrice.toLocaleString('en-US')}
+                      </span>
+                      <span className="text-sm sm:text-base font-black text-walnut">
+                        د.ع
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Elegant & Harmonious Shipping Badge */}
-                  <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-walnut-dark bg-[#F7F1EB] border border-[#E5D7C8] px-3.5 py-1.5 rounded-xl shadow-2xs shrink-0">
+                  {/* High-Trust Shipping Badge */}
+                  <div className="inline-flex items-center gap-2 bg-[#F6EFE6] text-walnut-dark px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black shrink-0 shadow-2xs">
                     <Truck className="w-4 h-4 text-walnut shrink-0" />
                     <span>شامل التوصيل</span>
                   </div>

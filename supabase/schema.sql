@@ -142,6 +142,14 @@ create policy "admin_delete_product_bundles"
   using (true);
 
 -- ============================================================
+-- 6) ميزة ثيم لون صفحة المنتج (جوزي فاخر / تدرج أزرق)
+-- نفّذ هذا الاستعلام لإضافة العمود للمشاريع القائمة:
+-- ============================================================
+alter table public.products
+  add column if not exists theme_color text not null default 'walnut'
+  check (theme_color in ('walnut', 'ocean-blue'));
+
+-- ============================================================
 -- تم! بعد تنفيذ هذا الملف، لازم تسوي أيضًا:
 -- 1) Authentication → Users → Add user (إيميلك وكلمة سر) لتسجيل الدخول للوحة /admin
 -- 2) Storage → تأكد Bucket اسمه product-images وخياره Public مفعّل
