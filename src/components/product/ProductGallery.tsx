@@ -57,7 +57,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
   return (
     <div id="product-gallery" className="w-full max-w-[480px] mx-auto select-none">
       {/* 1. Square 1:1 Image Box — Embla-powered sliding track */}
-      <div className="relative w-full aspect-square bg-warm-border-light rounded-[18px] border border-[#E8E2DA] shadow-xs overflow-hidden">
+      <div className="relative w-full aspect-square bg-warm-border-light rounded-[18px] border border-[#E4D6BE] shadow-xs overflow-hidden">
         {allImages.length > 0 ? (
           <div className="overflow-hidden h-full" ref={emblaRef} style={{ touchAction: 'pan-y' }}>
             <div className="flex h-full">

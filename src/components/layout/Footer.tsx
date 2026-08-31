@@ -14,7 +14,7 @@ export const Footer: React.FC<FooterProps> = ({
   onResetToHome,
 }) => {
   return (
-    <footer id="main-footer" className="bg-surface border-t border-[#E8E2DA] pt-12 pb-24 md:pb-8 mt-16 text-ink">
+    <footer id="main-footer" className="bg-surface border-t border-[#E4D6BE] pt-12 pb-24 md:pb-8 mt-16 text-ink">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* Store Info */}
@@ -146,7 +146,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom copyright */}
-        <div className="border-t border-[#E8E2DA] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A7560]">
+        <div className="border-t border-[#E4D6BE] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A7560]">
           <p>
             © {new Date().getFullYear()}{' '}
             <button

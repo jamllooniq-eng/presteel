@@ -35,7 +35,7 @@ export const StickyBottomBar: React.FC<StickyBottomBarProps> = ({
   return (
     <div
       id="sticky-mobile-order-bar"
-      className={`md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md border-t border-[#E8E2DA] px-4 py-2.5 shadow-lg flex items-center justify-center transition-all duration-300 transform ${
+      className={`md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md border-t border-[#E4D6BE] px-4 py-2.5 shadow-lg flex items-center justify-center transition-all duration-300 transform ${
         isOrderFormVisible
           ? 'translate-y-full opacity-0 pointer-events-none'
           : 'translate-y-0 opacity-100'

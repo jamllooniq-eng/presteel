@@ -26,7 +26,7 @@ export const FunnelTrustBadges: React.FC = () => {
   ];
 
   return (
-    <div className="py-8 border-y border-[#E8E2DA] bg-[#FAF9F7] rounded-2xl p-6">
+    <div className="py-8 border-y border-[#E4D6BE] bg-[#F8F1E4] rounded-2xl p-6">
       <div className="text-center max-w-xl mx-auto mb-6">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8B5E3C]/10 text-[#8B5E3C] font-bold text-xs mb-2">
           <CheckCircle2 className="w-3.5 h-3.5" />
@@ -43,9 +43,9 @@ export const FunnelTrustBadges: React.FC = () => {
           return (
             <div
               key={idx}
-              className="bg-surface p-5 rounded-xl border border-[#E8E2DA] shadow-2xs hover:border-[#8B5E3C] transition-all text-center flex flex-col items-center"
+              className="bg-surface p-5 rounded-xl border border-[#E4D6BE] shadow-2xs hover:border-[#8B5E3C] transition-all text-center flex flex-col items-center"
             >
-              <div className="w-12 h-12 rounded-xl bg-[#FAF9F7] text-[#8B5E3C] flex items-center justify-center mb-3">
+              <div className="w-12 h-12 rounded-xl bg-[#F8F1E4] text-[#8B5E3C] flex items-center justify-center mb-3">
                 <Icon className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-sm text-ink mb-1.5">{g.title}</h3>

@@ -105,7 +105,7 @@ export const CategoryList: React.FC<CategoryListProps> = ({
               className={`w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
                 selectedCategory === ''
                   ? 'bg-surface/20 text-white'
-                  : 'bg-[#FFFFFF] text-[#8B5E3C] group-hover:bg-[#8B5E3C] group-hover:text-white'
+                  : 'bg-[#F3E9D8] text-[#8B5E3C] group-hover:bg-[#8B5E3C] group-hover:text-white'
               }`}
             >
               <LayoutGrid className="w-4 h-4 shrink-0" />
@@ -135,7 +135,7 @@ export const CategoryList: React.FC<CategoryListProps> = ({
                   className={`w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
                     isSelected
                       ? 'bg-surface/20 text-white'
-                      : 'bg-[#FFFFFF] text-[#8B5E3C] group-hover:bg-[#8B5E3C] group-hover:text-white'
+                      : 'bg-[#F3E9D8] text-[#8B5E3C] group-hover:bg-[#8B5E3C] group-hover:text-white'
                   }`}
                 >
                   <IconComponent className="w-4 h-4 shrink-0" />

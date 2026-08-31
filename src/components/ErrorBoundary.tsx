@@ -84,7 +84,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               <button
                 type="button"
                 onClick={this.handleGoHome}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#FAF9F7] hover:bg-gray-200 border border-[#E8E2DA] text-gray-800 font-bold text-sm transition-colors cursor-pointer active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F8F1E4] hover:bg-gray-200 border border-[#E4D6BE] text-gray-800 font-bold text-sm transition-colors cursor-pointer active:scale-95"
               >
                 <Home className="w-4 h-4 text-gray-500" />
                 <span>العودة للرئيسية</span>

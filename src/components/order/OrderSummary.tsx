@@ -18,8 +18,8 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
     : '';
 
   return (
-    <div id="order-summary-box" className="bg-[#FAF9F7] border border-[#E8E2DA] rounded-xl p-4 sm:p-5 space-y-4">
-      <div className="flex items-center justify-between pb-3 border-b border-[#E8E2DA]">
+    <div id="order-summary-box" className="bg-[#F8F1E4] border border-[#E4D6BE] rounded-xl p-4 sm:p-5 space-y-4">
+      <div className="flex items-center justify-between pb-3 border-b border-[#E4D6BE]">
         <h4 className="text-sm font-bold text-ink flex items-center gap-1.5">
           <CheckCircle2 className="w-4 h-4 text-[#8B5E3C]" />
           <span>ملخص الطلب</span>
@@ -31,7 +31,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
 
       {/* Product Mini Row */}
       <div className="flex items-center gap-3 min-w-0">
-        <div className="w-14 h-14 rounded-lg bg-surface border border-[#E8E2DA] p-1 shrink-0 overflow-hidden flex items-center justify-center">
+        <div className="w-14 h-14 rounded-lg bg-surface border border-[#E4D6BE] p-1 shrink-0 overflow-hidden flex items-center justify-center">
           {imageUrl ? (
             <img
               src={imageUrl}
@@ -62,7 +62,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
       </div>
 
       {/* Financial Details */}
-      <div className="space-y-2 pt-2 border-t border-[#E8E2DA] text-xs min-w-0">
+      <div className="space-y-2 pt-2 border-t border-[#E4D6BE] text-xs min-w-0">
         <div className="flex justify-between text-[#6B5744] gap-2 min-w-0">
           <span className="min-w-0">المجموع الفرعي:</span>
           <span className="font-semibold text-ink shrink-0">
@@ -73,14 +73,14 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
         <div className="flex justify-between text-[#6B5744] items-center gap-2 min-w-0">
           <span className="flex items-center gap-1 min-w-0 truncate">
             <Truck className="w-3.5 h-3.5 text-[#8B5E3C] shrink-0" />
-            <span className="truncate">رسوم الشحن:</span>
+            <span className="truncate">رسوم التوصيل:</span>
           </span>
           <span className="text-[#8B5E3C] font-bold shrink-0">
-            مجاني (0 د.ع)
+            شامل التوصيل (مجاناً)
           </span>
         </div>
 
-        <div className="flex justify-between items-baseline pt-2 border-t border-[#E8E2DA] gap-2 min-w-0">
+        <div className="flex justify-between items-baseline pt-2 border-t border-[#E4D6BE] gap-2 min-w-0">
           <span className="text-xs sm:text-sm font-bold text-ink min-w-0">المبلغ الإجمالي:</span>
           <div className="text-left shrink-0">
             <span className="text-base sm:text-xl font-extrabold text-[#8B5E3C]">

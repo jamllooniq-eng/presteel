@@ -35,7 +35,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
           <div>
             <div className="engraved-divider mb-1.5 max-w-[220px] sm:max-w-[260px]">
               <span className="engraved-divider-line"></span>
-              <span className="text-[10px] tracking-[0.25em] text-[#6B4226] font-bold uppercase shrink-0">Presteel</span>
+              <span className="text-[10px] tracking-[0.25em] text-[#A67C3D] font-bold uppercase shrink-0">Presteel</span>
               <span className="engraved-divider-line"></span>
             </div>
             <div className="flex items-center gap-2">
@@ -55,7 +55,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
           {(searchQuery || selectedCategoryName) && (
             <button
               onClick={onResetFilters}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF9F7] border border-[#E8E2DA] text-xs font-semibold text-[#4A3624] hover:bg-warm-border-light transition-colors cursor-pointer self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F8F1E4] border border-[#E4D6BE] text-xs font-semibold text-[#4A3624] hover:bg-warm-border-light transition-colors cursor-pointer self-start sm:self-auto"
             >
               <FilterX className="w-3.5 h-3.5" />
               <span>إلغاء الفلاتر والبحث</span>
@@ -69,9 +69,9 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
-                className="bg-surface border border-[#E8E2DA] rounded-xl overflow-hidden animate-pulse flex flex-col justify-between"
+                className="bg-surface border border-[#E4D6BE] rounded-xl overflow-hidden animate-pulse flex flex-col justify-between"
               >
-                <div className="aspect-square bg-[#FAF9F7]"></div>
+                <div className="aspect-square bg-[#F8F1E4]"></div>
                 <div className="p-4 space-y-3">
                   <div className="h-3 bg-gray-200 rounded-sm w-1/3"></div>
                   <div className="h-4 bg-gray-200 rounded-sm w-full"></div>
@@ -99,7 +99,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
             </div>
 
             {/* Pagination Controls */}
-            <div className="mt-12 flex items-center justify-center gap-3 pt-6 border-t border-[#E8E2DA]">
+            <div className="mt-12 flex items-center justify-center gap-3 pt-6 border-t border-[#E4D6BE]">
               <button
                 id="pagination-prev-btn"
                 disabled={page <= 1}
@@ -107,13 +107,13 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
                   onPageChange(page - 1);
                   document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="px-4 py-2 rounded-lg border border-[#E8E2DA] text-xs font-bold text-[#4A3624] bg-surface hover:bg-[#FAF9F7] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-lg border border-[#E4D6BE] text-xs font-bold text-[#4A3624] bg-surface hover:bg-[#F8F1E4] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
                 <span>السابق</span>
               </button>
 
-              <div className="px-4 py-2 rounded-lg bg-[#FAF9F7] text-xs font-bold text-ink border border-[#E8E2DA]">
+              <div className="px-4 py-2 rounded-lg bg-[#F8F1E4] text-xs font-bold text-ink border border-[#E4D6BE]">
                 الصفحة {page}
               </div>
 
@@ -124,7 +124,7 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
                   onPageChange(page + 1);
                   document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="px-4 py-2 rounded-lg border border-[#E8E2DA] text-xs font-bold text-[#4A3624] bg-surface hover:bg-[#FAF9F7] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-lg border border-[#E4D6BE] text-xs font-bold text-[#4A3624] bg-surface hover:bg-[#F8F1E4] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <span>التالي</span>
                 <ChevronLeft className="w-4 h-4" />
@@ -133,8 +133,8 @@ export const ProductGrid: React.FC<ProductGridProps> = ({
           </>
         ) : (
           /* Empty Search / Filter State */
-          <div className="py-16 text-center bg-[#FAF9F7] rounded-2xl border border-[#E8E2DA] p-8">
-            <div className="w-14 h-14 rounded-full bg-surface border border-[#E8E2DA] flex items-center justify-center text-[#B4A48C] mx-auto mb-4">
+          <div className="py-16 text-center bg-[#F8F1E4] rounded-2xl border border-[#E4D6BE] p-8">
+            <div className="w-14 h-14 rounded-full bg-surface border border-[#E4D6BE] flex items-center justify-center text-[#B4A48C] mx-auto mb-4">
               <Search className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-bold text-ink mb-2">

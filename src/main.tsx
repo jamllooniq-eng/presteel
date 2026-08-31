@@ -5,6 +5,26 @@ import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import './index.css';
 import { SSRData } from './types';
 
+// Ensure window.fetch is writable and configurable for third-party scripts (e.g. Meta Pixel)
+if (typeof window !== 'undefined' && window.fetch) {
+  try {
+    const origFetch = window.fetch.bind(window);
+    let curFetch = origFetch;
+    Object.defineProperty(window, 'fetch', {
+      get() {
+        return curFetch;
+      },
+      set(fn) {
+        curFetch = typeof fn === 'function' ? fn : origFetch;
+      },
+      configurable: true,
+      enumerable: true,
+    });
+  } catch {
+    // Ignore if already configured
+  }
+}
+
 // Disable browser auto-scroll restoration for reliable navigation
 if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual';

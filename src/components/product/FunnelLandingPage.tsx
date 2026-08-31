@@ -7,10 +7,10 @@ import { ProductDetailsBox } from './ProductDetailsBox';
 import { ProductFAQ } from './ProductFAQ';
 import { StickyBottomBar } from './StickyBottomBar';
 import { OrderForm } from '../order/OrderForm';
-import {
-  Truck,
-  ShieldCheck,
-  Sparkles,
+import { 
+  Truck, 
+  ShieldCheck, 
+  Sparkles, 
   ShoppingBag,
   RefreshCw,
   Banknote,
@@ -64,97 +64,99 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
 
   return (
     <div className="min-h-screen bg-surface text-ink font-['Cairo',sans-serif] flex flex-col selection:bg-[#8B5E3C] selection:text-white">
-      {/* 1. الشريط العلوي الثابت */}
+      {/* 1. High-Converting Funnel Minimal Header */}
       <FunnelHeader onScrollToOrder={scrollToOrder} />
 
-      {/* Main Funnel Landing Content — تسلسل واحد بنفس الترتيب على كل الشاشات */}
+      {/* Main Funnel Landing Content */}
       <main className="flex-1 min-w-0">
-        <div className="max-w-2xl mx-auto px-3 sm:px-6 pt-4 pb-6 sm:pt-5 sm:pb-8 space-y-4 sm:space-y-5 min-w-0">
+        <div className="max-w-4xl lg:max-w-6xl mx-auto px-3 sm:px-6 pt-4 pb-6 sm:pt-5 sm:pb-8 space-y-6 sm:space-y-8 min-w-0">
+          
+          {/* Two-Column Section on Desktop (lg:), Sequential on Mobile/Tablet */}
+          <div className="flex flex-col lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start min-w-0">
+            
+            {/* Column 1 (Gallery, Title, Price & Delivery, and Description Box on desktop / below form) */}
+            <div className="lg:col-span-7 space-y-3.5 sm:space-y-4 min-w-0">
+              {/* 1. Product Image / Gallery */}
+              <ProductGallery
+                images={product.images}
+                mainImage={product.image}
+                title={product.title}
+              />
 
-          {/* 2. صورة المنتج */}
-          <ProductGallery
-            images={product.images}
-            mainImage={product.image}
-            title={product.title}
-          />
-
-          {/* 3. اسم المنتج + شارات الثقة */}
-          <div className="space-y-3 min-w-0">
-            <h1
-              id="product-title-heading"
-              className="text-lg sm:text-xl md:text-2xl font-black text-ink leading-snug tracking-tight break-words"
-            >
-              {product.title}
-            </h1>
-            <div className="grid grid-cols-2 gap-2">
-              <div className="flex items-center justify-center gap-1.5 sm:gap-2 bg-[#8B5E3C]/[0.05] border border-[#8B5E3C]/15 rounded-xl py-2 px-2 sm:px-3 text-center min-w-0">
-                <ShieldCheck className="w-4 h-4 text-[#8B5E3C] shrink-0" />
-                <span className="text-[11px] sm:text-xs md:text-sm font-bold text-ink truncate">
-                  منتج أصلي 100%
-                </span>
+              {/* 2. Product Title Directly Under Image */}
+              <div className="pt-1 min-w-0">
+                <h1
+                  id="product-title-heading"
+                  className="text-lg sm:text-2xl md:text-3xl font-black text-ink leading-snug tracking-tight break-words"
+                >
+                  {product.title}
+                </h1>
               </div>
-              <div className="flex items-center justify-center gap-1.5 sm:gap-2 bg-[#8B5E3C]/[0.05] border border-[#8B5E3C]/15 rounded-xl py-2 px-2 sm:px-3 text-center min-w-0">
-                <CheckCircle2 className="w-4 h-4 text-[#8B5E3C] shrink-0" />
-                <span className="text-[11px] sm:text-xs md:text-sm font-bold text-ink truncate">
-                  فحص قبل الاستلام
-                </span>
-              </div>
-            </div>
-          </div>
 
-          {/* 4. سعر المنتج — بنر أنيق مرتب */}
-          <div className="rounded-2xl bg-gradient-to-l from-[#8B5E3C]/[0.07] via-white to-[#8B5E3C]/[0.07] border-2 border-[#8B5E3C]/30 p-3.5 sm:p-4 shadow-xs">
-            <div className="flex items-center justify-between gap-3 flex-wrap min-w-0">
-              <div className="flex items-baseline gap-1.5 sm:gap-2 shrink-0">
-                <span className="text-xs sm:text-sm font-extrabold text-[#4A3624]">السعر:</span>
-                <span className="text-xl sm:text-2xl md:text-3xl font-black text-[#6B4226] tracking-tight drop-shadow-2xs">
-                  {product.price.toLocaleString('en-US')}
-                </span>
-                <span className="text-xs sm:text-sm font-bold text-[#6B5744] mr-0.5">
-                  د.ع
-                </span>
-                {product.old_price && product.old_price > product.price && (
-                  <span className="text-xs sm:text-sm text-[#B4A48C] line-through mr-1.5 font-medium">
-                    {product.old_price.toLocaleString('en-US')}
+              {/* 3. Soft, Clear Price & Delivery Row Directly Under Title */}
+              <div
+                id="product-price-banner"
+                className="py-1 px-0.5 flex items-center justify-start gap-2.5 sm:gap-3.5 flex-wrap min-w-0"
+              >
+                {/* Price Display */}
+                <div className="flex items-baseline gap-1.5 shrink-0">
+                  <span className="text-sm sm:text-base font-bold text-[#6B5744]">
+                    السعر:
                   </span>
-                )}
-              </div>
-
-              <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-                {discountPercentage && (
-                  <span className="inline-flex items-center bg-[#8B5E3C] text-white text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-xl shadow-2xs">
-                    خصم {discountPercentage}%
+                  <span className="text-2xl sm:text-3xl font-black text-[#5C381E] tracking-tight font-display">
+                    {product.price.toLocaleString('en-US')}
                   </span>
-                )}
-                <div className="inline-flex items-center gap-1.5 bg-[#8B5E3C]/15 border border-[#8B5E3C]/30 text-[#6B4226] text-xs sm:text-sm font-black px-3 py-1.5 rounded-xl shadow-2xs">
-                  <Truck className="w-4 h-4 text-[#8B5E3C] shrink-0" />
+                  <span className="text-sm sm:text-base font-bold text-[#7A5538]">
+                    د.ع
+                  </span>
+                </div>
+
+                {/* Delivery Badge */}
+                <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#5C381E] bg-[#7A5538]/10 px-2.5 py-1 rounded-lg shrink-0">
+                  <Truck className="w-4 h-4 text-[#7A5538] shrink-0" />
                   <span>شامل التوصيل</span>
                 </div>
               </div>
+
+              {/* Description Box (Hidden on mobile here, placed below order form for clean sequential order) */}
+              <div className="hidden lg:block">
+                <ProductDetailsBox
+                  title=""
+                  description={product.description}
+                  features={product.features}
+                />
+              </div>
             </div>
+
+            {/* Column 2: DIRECT 1-STEP ORDER FORM (Sticky on desktop, directly under price on mobile) */}
+            <div id="order-form-container" className="lg:col-span-5 scroll-mt-4 mt-4 lg:mt-0 lg:sticky lg:top-4 min-w-0 space-y-4">
+              <div className="w-full min-w-0">
+                {/* Order Form Card */}
+                <OrderForm
+                  product={product}
+                  onOrderSuccess={onOrderSuccess}
+                />
+              </div>
+
+              {/* On mobile: Description Box is placed directly under the order form */}
+              <div className="block lg:hidden">
+                <ProductDetailsBox
+                  title=""
+                  description={product.description}
+                  features={product.features}
+                />
+              </div>
+            </div>
+
           </div>
 
-          {/* 5. نموذج الشراء */}
-          <div id="order-form-container" className="scroll-mt-4 min-w-0">
-            <OrderForm
-              product={product}
-              onOrderSuccess={onOrderSuccess}
-            />
-          </div>
-
-          {/* 6. وصف المنتج (تحت نموذج الشراء) */}
-          <ProductDetailsBox
-            description={product.description}
-            features={product.features}
-          />
-
-          {/* Section 3: 3-Steps Order Guide */}
+          {/* Section 3: 3-Steps Order Guide (Full Width Below Columns) */}
           <div className="min-w-0">
             <FunnelSteps />
           </div>
 
-          {/* Section 4: FAQ Accordion */}
-          <div className="min-w-0">
+          {/* Section 4: FAQ Accordion (Full Width Below Columns) */}
+          <div className="max-w-3xl mx-auto min-w-0">
             <div className="text-center mb-6 min-w-0">
               <h2 className="text-lg sm:text-2xl font-extrabold text-ink break-words">
                 الأسئلة الشائعة حول الطلب والتوصيل

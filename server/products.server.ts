@@ -18,6 +18,152 @@ export interface ProductDetailsResult {
   status: 'found' | 'not_found' | 'temporarily_unavailable';
 }
 
+const FALLBACK_PRODUCTS: RolemallProduct[] = [
+  {
+    id: 1,
+    title: 'قلادة الاسم بالخط العربي المطلية بالذهب عيار 18',
+    price: 25000,
+    old_price: 35000,
+    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
+    ],
+    category: 'قلائد وسلاسل',
+    description: 'قلادة مخصصة بتصميم اسمك أو اسم من تحب بالخط العربي الكلاسيكي، مطلية بالذهب ومقاومة للصدأ وتغير اللون.',
+    features: [
+      'مقاومة للماء والصدأ',
+      'صياغة دقيقة بالليزر',
+      'تغليف هدايا فاخر مجاناً',
+      'ضمان ثبات اللون لمدة سنة',
+    ],
+    available: true,
+    quantityMode: 'simple',
+    customFields: [
+      {
+        id: 1,
+        field_name: 'الاسم المطلوب نقشه',
+        placeholder: 'اكتب الاسم هنا (مثال: مريم أو أحمد)',
+        field_type: 'text',
+        required: true,
+        sort_order: 1,
+      },
+      {
+        id: 2,
+        field_name: 'نوع الخط العربي',
+        placeholder: null,
+        field_type: 'select',
+        options: 'الخط الديواني الفاخر,الخط الكوفي الأنيق,خط الرقعة العصري',
+        required: true,
+        sort_order: 2,
+      },
+      {
+        id: 3,
+        field_name: 'لون الطلاء',
+        placeholder: null,
+        field_type: 'select',
+        options: 'ذهبي ملكي,فضي براق,روز جولد',
+        required: true,
+        sort_order: 3,
+      },
+    ],
+  },
+  {
+    id: 2,
+    title: 'سوار ستيل فاخر بالنقش الثنائي بالليزر',
+    price: 20000,
+    old_price: 28000,
+    image: 'https://images.unsplash.com/photo-1611591475102-450e7ad5c555?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1611591475102-450e7ad5c555?auto=format&fit=crop&w=800&q=80',
+    ],
+    category: 'أساور ومحابس',
+    description: 'سوار ستينلس ستيل فاخر منقوش بالاسم أو التاريخ أو عبارة خاصة من الداخل والخارج حسب رغبتك.',
+    features: [
+      'فولاذ طبي مقاوم للحساسية 316L',
+      'حفر عميق لا يزول',
+      'مقاس مريح قابل للتعديل',
+    ],
+    available: true,
+    quantityMode: 'bundle',
+    bundles: [
+      { id: 1, quantity: 1, price: 20000, sort_order: 1 },
+      { id: 2, quantity: 2, price: 32000, sort_order: 2 },
+      { id: 3, quantity: 3, price: 42000, sort_order: 3 },
+    ],
+    customFields: [
+      {
+        id: 4,
+        field_name: 'النص المنقوش من الخارج',
+        placeholder: 'اسم أو تاريخ مميز',
+        field_type: 'text',
+        required: true,
+        sort_order: 1,
+      },
+      {
+        id: 5,
+        field_name: 'عبارة سرية من الداخل (اختياري)',
+        placeholder: 'اكتب هنا إذا رغبت بنقش داخلي',
+        field_type: 'text',
+        required: false,
+        sort_order: 2,
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: 'ميدالية مفاتيح بالنقش المخصص وخريطة العراق',
+    price: 15000,
+    old_price: 22000,
+    image: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80',
+    category: 'ميداليات وهدايا',
+    description: 'ميدالية مفاتيح معدنية فاخرة بنقش بارز لخريطة العراق مع اسمك ورقم سيارتك أو لوحة أرقامك.',
+    features: [
+      'معدن مصقول عالي الجودة',
+      'حلقة متينة غير قابلة للكسر',
+      'نقش دقيق فائق الوضوح',
+    ],
+    available: true,
+    quantityMode: 'simple',
+    customFields: [
+      {
+        id: 6,
+        field_name: 'الاسم أو رقم السيارة',
+        placeholder: 'مثال: بغداد 12345 أو الاسم',
+        field_type: 'text',
+        required: true,
+        sort_order: 1,
+      },
+    ],
+  },
+  {
+    id: 4,
+    title: 'قلم تنفيذي معدني فاخر محفور بالاسم بالليزر',
+    price: 18000,
+    old_price: 25000,
+    image: 'https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=800&q=80',
+    category: 'ميداليات وهدايا',
+    description: 'قلم حبر جاف ألماني بتصميم تنفيذي فاخر باللون الأسود الملكي مع حواف ذهبية ونقش الاسم بالليزر.',
+    features: [
+      'حبر جاف ألماني فائق النعومة',
+      'هيكل معدني متين',
+      'علبة مخملية فاخرة',
+    ],
+    available: true,
+    quantityMode: 'simple',
+    customFields: [
+      {
+        id: 7,
+        field_name: 'الاسم أو اللقب للنقش',
+        placeholder: 'د. أحمد علي / م. سارة',
+        field_type: 'text',
+        required: true,
+        sort_order: 1,
+      },
+    ],
+  },
+];
+
 // ---------------------------------------------------------------------------
 // تحويل صف قاعدة البيانات (product_fields مستقبلاً + products) إلى شكل RolemallProduct
 // ---------------------------------------------------------------------------
@@ -59,6 +205,21 @@ function slugify(text: string): string {
     .replace(/-+/g, '-');
 }
 
+function getFallbackCategories(): RolemallCategory[] {
+  const counts = new Map<string, number>();
+  for (const prod of FALLBACK_PRODUCTS) {
+    if (prod.category) {
+      counts.set(prod.category, (counts.get(prod.category) || 0) + 1);
+    }
+  }
+  return Array.from(counts.entries()).map(([name, count]) => ({
+    id: name,
+    name,
+    slug: slugify(name),
+    count,
+  }));
+}
+
 // ---------------------------------------------------------------------------
 // getCategories — يشتق التصنيفات من القيم الموجودة فعليًا بعمود category
 // ---------------------------------------------------------------------------
@@ -66,15 +227,18 @@ function slugify(text: string): string {
 export async function getCategories(): Promise<RolemallCategory[]> {
   try {
     const supabase = getSupabaseClient();
+    if (!supabase) {
+      return getFallbackCategories();
+    }
+
     const { data, error } = await supabase
       .from('products')
       .select('category')
       .eq('available', true)
       .not('category', 'is', null);
 
-    if (error) {
-      console.error('[products.server] getCategories error:', error.message);
-      return [];
+    if (error || !data || data.length === 0) {
+      return getFallbackCategories();
     }
 
     const counts = new Map<string, number>();
@@ -91,8 +255,7 @@ export async function getCategories(): Promise<RolemallCategory[]> {
       count,
     }));
   } catch (err: any) {
-    console.error('[products.server] getCategories exception:', err?.message || err);
-    return [];
+    return getFallbackCategories();
   }
 }
 
@@ -113,6 +276,25 @@ export async function getProducts(options: {
 
   try {
     const supabase = getSupabaseClient();
+    if (!supabase) {
+      let list = FALLBACK_PRODUCTS;
+      if (category) {
+        list = list.filter((p) => p.category === category);
+      }
+      if (query) {
+        list = list.filter((p) => p.title.includes(query) || (p.description && p.description.includes(query)));
+      }
+      const from = (page - 1) * limit;
+      const paginated = list.slice(from, from + limit);
+      return {
+        products: paginated,
+        total: list.length,
+        page,
+        limit,
+        hasMore: from + paginated.length < list.length,
+      };
+    }
+
     let builder = supabase
       .from('products')
       .select('*', { count: 'exact' })
@@ -132,9 +314,23 @@ export async function getProducts(options: {
 
     const { data, error, count } = await builder;
 
-    if (error) {
-      console.error('[products.server] getProducts error:', error.message);
-      return { products: [], total: 0, page, limit, hasMore: false };
+    if (error || !data || data.length === 0) {
+      let list = FALLBACK_PRODUCTS;
+      if (category) {
+        list = list.filter((p) => p.category === category);
+      }
+      if (query) {
+        list = list.filter((p) => p.title.includes(query));
+      }
+      const pfrom = (page - 1) * limit;
+      const paginated = list.slice(pfrom, pfrom + limit);
+      return {
+        products: paginated,
+        total: list.length,
+        page,
+        limit,
+        hasMore: pfrom + paginated.length < list.length,
+      };
     }
 
     const products = (data || []).map(rowToProduct);
@@ -143,8 +339,7 @@ export async function getProducts(options: {
 
     return { products, total, page, limit, hasMore };
   } catch (err: any) {
-    console.error('[products.server] getProducts exception:', err?.message || err);
-    return { products: [], total: 0, page, limit, hasMore: false };
+    return { products: FALLBACK_PRODUCTS, total: FALLBACK_PRODUCTS.length, page: 1, limit, hasMore: false };
   }
 }
 
@@ -158,24 +353,31 @@ export async function getProductDetails(productId: string | number): Promise<Pro
 
   try {
     const supabase = getSupabaseClient();
+    if (!supabase) {
+      const found = FALLBACK_PRODUCTS.find((p) => String(p.id) === pId);
+      if (found) {
+        return { product: found, status: 'found' };
+      }
+      return { product: null, status: 'not_found' };
+    }
+
     const { data, error } = await supabase
       .from('products')
       .select('*')
       .eq('id', pId)
       .maybeSingle();
 
-    if (error) {
-      console.error('[products.server] getProductDetails error:', error.message);
-      return { product: null, status: 'temporarily_unavailable' };
-    }
-
-    if (!data) {
+    if (error || !data) {
+      const found = FALLBACK_PRODUCTS.find((p) => String(p.id) === pId);
+      if (found) {
+        return { product: found, status: 'found' };
+      }
       return { product: null, status: 'not_found' };
     }
 
     const product = rowToProduct(data);
 
-    // جلب الحقول المخصصة وعروض الباندل بالتوازي (لا يبطئان بعضهما)
+    // جلب الحقول المخصصة وعروض الباندل بالتوازي
     const [fieldsResult, bundlesResult] = await Promise.all([
       supabase
         .from('product_fields')
@@ -195,7 +397,10 @@ export async function getProductDetails(productId: string | number): Promise<Pro
 
     return { product, status: 'found' };
   } catch (err: any) {
-    console.error('[products.server] getProductDetails exception:', err?.message || err);
+    const found = FALLBACK_PRODUCTS.find((p) => String(p.id) === pId);
+    if (found) {
+      return { product: found, status: 'found' };
+    }
     return { product: null, status: 'temporarily_unavailable' };
   }
 }

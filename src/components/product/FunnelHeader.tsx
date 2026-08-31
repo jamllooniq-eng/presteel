@@ -11,7 +11,7 @@ export const FunnelHeader: React.FC<FunnelHeaderProps> = () => {
       <div className="max-w-5xl mx-auto py-1.5 px-3 sm:px-4 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 sm:gap-2.5 select-none">
         <Sparkles className="w-4 h-4 text-white shrink-0" />
         <span className="tracking-tight font-extrabold text-center whitespace-nowrap">
-         تـوصيل خـلال 48 سـاعة لـكـل العـراق
+          توصيل سريع خلال يوم لكل العراق
         </span>
         <Sparkles className="w-4 h-4 text-white shrink-0" />
       </div>

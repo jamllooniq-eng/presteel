@@ -7,23 +7,6 @@ interface FieldBuilderProps {
   onChange: (fields: AdminProductFieldDraft[]) => void;
 }
 
-// تفصل الخيارات المخزّنة (تدعم الفاصلة العربية "،" والإنجليزية "," معًا،
-// حتى تبقى متوافقة مع أي بيانات قديمة أُدخلت بأي منهما).
-// دايمًا ترجع خيار فاضي واحد على الأقل حتى يظهر أول صندوق فارغ للحقل الجديد.
-function splitOptions(raw: string | null | undefined): string[] {
-  if (!raw || !raw.trim()) return [''];
-  const parts = raw
-    .split(/[,،]/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0);
-  return parts.length > 0 ? parts : [''];
-}
-
-// تجمع الخيارات دائمًا بفاصلة إنجليزية موحّدة، بعيدًا عن أي التباس مستقبلي
-function joinOptions(opts: string[]): string {
-  return opts.map((o) => o.trim()).filter(Boolean).join(',');
-}
-
 function emptyField(sortOrder: number): AdminProductFieldDraft {
   return {
     field_name: '',
@@ -168,50 +151,16 @@ export const FieldBuilder: React.FC<FieldBuilderProps> = ({ fields, onChange }) 
 
           {field.field_type === 'select' && (
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1.5">
-                الخيارات
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                الخيارات (افصل بينها بفاصلة ،)
               </label>
-              <div className="space-y-2">
-                {splitOptions(field.options).map((opt, optIndex) => (
-                  <div key={optIndex} className="flex items-center gap-2">
-                    <input
-                      type="text"
-                      value={opt}
-                      onChange={(e) => {
-                        const opts = splitOptions(field.options);
-                        opts[optIndex] = e.target.value;
-                        updateField(index, { options: joinOptions(opts) });
-                      }}
-                      placeholder={`الخيار ${optIndex + 1} (مثال: أحمر)`}
-                      className="flex-1 px-2.5 py-2 rounded-lg border border-gray-300 text-sm focus:border-[#8B5E3C] outline-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const opts = splitOptions(field.options).filter((_, i) => i !== optIndex);
-                        updateField(index, { options: joinOptions(opts) });
-                      }}
-                      className="text-red-500 hover:text-red-700 shrink-0"
-                      title="حذف هذا الخيار"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-                ))}
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    const opts = splitOptions(field.options);
-                    opts.push('');
-                    updateField(index, { options: joinOptions(opts) });
-                  }}
-                  className="flex items-center gap-1.5 text-xs font-bold text-[#8B5E3C] hover:text-[#6B4226] transition-colors mt-1"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  إضافة خيار
-                </button>
-              </div>
+              <input
+                type="text"
+                value={field.options || ''}
+                onChange={(e) => updateField(index, { options: e.target.value })}
+                placeholder="أحمر، أزرق، أسود"
+                className="w-full px-2.5 py-2 rounded-lg border border-gray-300 text-sm focus:border-[#8B5E3C] outline-none"
+              />
             </div>
           )}
         </div>

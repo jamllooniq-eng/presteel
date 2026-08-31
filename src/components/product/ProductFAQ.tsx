@@ -39,7 +39,7 @@ export const ProductFAQ: React.FC = () => {
               className={`rounded-2xl border transition-all duration-200 overflow-hidden bg-surface ${
                 isOpen
                   ? 'border-[#8B5E3C] shadow-sm shadow-[#8B5E3C]/5'
-                  : 'border-warm-border/90 hover:border-[#DAD3C8] shadow-2xs'
+                  : 'border-warm-border/90 hover:border-[#D8C6A6] shadow-2xs'
               }`}
             >
               <button
@@ -53,7 +53,7 @@ export const ProductFAQ: React.FC = () => {
                     className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                       isOpen
                         ? 'bg-[#8B5E3C] text-white shadow-2xs'
-                        : 'bg-[#FFFFFF] text-[#8B5E3C] group-hover:bg-[#8B5E3C]/15'
+                        : 'bg-[#F3E9D8] text-[#8B5E3C] group-hover:bg-[#8B5E3C]/15'
                     }`}
                   >
                     <HelpCircle className="w-4.5 h-4.5" />
@@ -80,7 +80,7 @@ export const ProductFAQ: React.FC = () => {
 
               {isOpen && (
                 <div className="px-4 sm:px-5 pb-4 pt-0">
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-[#FAFAF9] border border-warm-border/90 text-xs sm:text-sm text-[#4A3624] leading-relaxed font-normal">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-[#FBF6EC] border border-warm-border/90 text-xs sm:text-sm text-[#4A3624] leading-relaxed font-normal">
                     {faq.a}
                   </div>
                 </div>
