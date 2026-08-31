@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from './supabaseClient';
 import { AdminProduct } from './adminTypes';
-import { Plus, Search, Pencil, Trash2, LoaderCircle, PackageX } from 'lucide-react';
+import { Plus, Search, Pencil, Trash2, LoaderCircle, PackageX, ExternalLink } from 'lucide-react';
 
 interface ProductListProps {
   onAddNew: () => void;
@@ -130,6 +130,15 @@ export const ProductList: React.FC<ProductListProps> = ({ onAddNew, onEdit }) =>
                   ) : null}
                 </div>
                 <div className="flex gap-2 pt-1">
+                  <a
+                    href={`${window.location.origin}/product/${p.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold text-gray-700 border border-gray-300 rounded-lg py-2 hover:bg-gray-50 transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    معاينة
+                  </a>
                   <button
                     onClick={() => onEdit(p.id)}
                     className="flex-1 flex items-center justify-center gap-1.5 text-xs font-bold text-gray-700 border border-gray-300 rounded-lg py-2 hover:bg-gray-50 transition-colors"

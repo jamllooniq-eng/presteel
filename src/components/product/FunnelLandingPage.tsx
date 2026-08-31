@@ -120,45 +120,48 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
               />
 
               {/* 3. Product Title Directly Under Image */}
-              <div className="pt-0.5 min-w-0">
+              <div className="pt-1 px-1 min-w-0">
                 <h1
                   id="product-title-heading"
-                  className="text-xl sm:text-2xl md:text-3xl font-black text-ink leading-snug tracking-tight break-words text-right"
+                  className="text-xl sm:text-2xl lg:text-2.5xl font-black text-ink leading-snug tracking-tight break-words text-right"
                 >
                   {product.title}
                 </h1>
               </div>
 
-              {/* 4. Luxury Borderless Price & Shipping Card with Shimmer & High Clarity */}
+              {/* 4. Luxury Borderless Price & Shipping Banner (Single Line, Harmonious) */}
               <div
                 id="product-price-card"
-                className="relative overflow-hidden bg-white/95 backdrop-blur-xs rounded-2xl p-4 sm:px-6 sm:py-4.5 min-w-0 shadow-xs transition-all duration-300"
+                className="relative overflow-hidden bg-bone-light/85 backdrop-blur-xs rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 shadow-2xs transition-all min-w-0"
               >
-                {/* Subtle Luxury Shimmer Sweep Light */}
+                {/* Subtle Ambient Shimmer Light */}
                 <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl">
-                  <div className="w-1/2 h-full bg-gradient-to-r from-transparent via-walnut/[0.07] to-transparent animate-shimmer-sweep" />
+                  <div className="w-1/2 h-full bg-gradient-to-r from-transparent via-walnut/[0.06] to-transparent animate-shimmer-sweep" />
                 </div>
 
-                <div className="flex items-center justify-between gap-4 min-w-0 relative z-10">
-                  {/* High-Clarity Price Block with subtle glow */}
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-xs sm:text-sm font-extrabold text-ink-muted shrink-0">
+                <div className="relative z-10 flex items-center justify-center w-full gap-3 sm:gap-4 min-w-0 flex-nowrap text-center">
+                  {/* Price Label & Value */}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="text-sm font-bold text-ink-muted shrink-0">
                       السعر:
                     </span>
-                    <div className="flex items-baseline gap-1.5 min-w-0 animate-price-glow">
-                      <span className="text-3xl sm:text-4xl lg:text-4xl font-black text-ink tracking-tight font-display drop-shadow-2xs">
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-xl sm:text-2xl font-black text-walnut-dark tracking-tight font-display animate-price-glow">
                         {totalPrice.toLocaleString('en-US')}
                       </span>
-                      <span className="text-sm sm:text-base font-black text-walnut">
+                      <span className="text-xs sm:text-sm font-bold text-walnut">
                         د.ع
                       </span>
                     </div>
                   </div>
 
-                  {/* High-Trust Shipping Badge */}
-                  <div className="inline-flex items-center gap-2 bg-bone-light/90 border border-warm-border/60 text-walnut-dark px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black shrink-0 shadow-2xs">
+                  {/* Soft Dot Separator */}
+                  <span className="w-1.5 h-1.5 rounded-full bg-walnut/30 shrink-0" />
+
+                  {/* Shipping Tag */}
+                  <div className="inline-flex items-center gap-1.5 text-sm font-bold text-walnut-dark shrink-0">
                     <Truck className="w-4 h-4 text-walnut shrink-0" />
-                    <span>شامل التوصيل</span>
+                    <span className="whitespace-nowrap">شامل التوصيل</span>
                   </div>
                 </div>
               </div>

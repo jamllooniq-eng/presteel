@@ -339,7 +339,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
             {quantityMode === 'simple' && (
               <div className="space-y-2.5 pt-1">
                 {/* صف الكمية بتصميم بسيط ومدمج متناسق مع الحقول */}
-                <div className="h-12 sm:h-13 pr-3.5 pl-1.5 sm:pr-4 sm:pl-2 bg-white rounded-xl border-2 border-warm-border/80 flex items-center justify-between shadow-2xs gap-2 min-w-0">
+                <div className="h-12 sm:h-13 pr-3.5 pl-1 sm:pr-4 sm:pl-1.5 bg-white rounded-xl border-2 border-warm-border/80 flex items-center justify-between shadow-2xs gap-2 min-w-0">
                   <div className="flex items-center gap-2 min-w-0">
                     <div className="w-6 h-6 rounded-lg bg-brass/20 text-walnut flex items-center justify-center shrink-0">
                       <Layers className="w-3.5 h-3.5 text-walnut" />

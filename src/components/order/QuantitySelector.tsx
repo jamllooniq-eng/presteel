@@ -29,7 +29,7 @@ export const QuantitySelector: React.FC<QuantitySelectorProps> = ({
   return (
     <div
       dir="ltr"
-      className="inline-flex items-center gap-1.5 sm:gap-2 p-1 rounded-xl bg-warm-border-light/90 border border-warm-border/90 shadow-inner shrink-0"
+      className="inline-flex items-center gap-1 sm:gap-1.5 p-0.5 sm:p-1 rounded-xl bg-warm-border-light/90 border border-warm-border/90 shadow-inner shrink-0"
     >
       <button
         type="button"
@@ -37,12 +37,12 @@ export const QuantitySelector: React.FC<QuantitySelectorProps> = ({
         onClick={handleIncrement}
         disabled={quantity >= max}
         aria-label="زيادة العدد"
-        className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg bg-surface text-ink font-bold shadow-xs hover:bg-bone-light active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer border border-warm-border/60"
+        className="w-7.5 h-7.5 sm:w-8.5 sm:h-8.5 flex items-center justify-center rounded-lg bg-surface text-ink font-bold shadow-xs hover:bg-bone-light active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer border border-warm-border/60"
       >
-        <Plus className="w-4 h-4 stroke-[2.5]" />
+        <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
       </button>
 
-      <span className="w-7 sm:w-8 text-center text-sm sm:text-base font-black text-ink select-none">
+      <span className="w-6 sm:w-7 text-center text-sm sm:text-base font-black text-ink select-none">
         {quantity}
       </span>
 
@@ -52,9 +52,9 @@ export const QuantitySelector: React.FC<QuantitySelectorProps> = ({
         onClick={handleDecrement}
         disabled={quantity <= min}
         aria-label="تقليل العدد"
-        className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg bg-surface text-ink font-bold shadow-xs hover:bg-bone-light active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer border border-warm-border/60"
+        className="w-7.5 h-7.5 sm:w-8.5 sm:h-8.5 flex items-center justify-center rounded-lg bg-surface text-ink font-bold shadow-xs hover:bg-bone-light active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer border border-warm-border/60"
       >
-        <Minus className="w-4 h-4 stroke-[2.5]" />
+        <Minus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
       </button>
     </div>
   );
