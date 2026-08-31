@@ -18,20 +18,20 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
     : '';
 
   return (
-    <div id="order-summary-box" className="bg-[#F8F1E4] border border-[#E4D6BE] rounded-xl p-4 sm:p-5 space-y-4">
-      <div className="flex items-center justify-between pb-3 border-b border-[#E4D6BE]">
+    <div id="order-summary-box" className="bg-bone-light/80 border border-warm-border rounded-xl p-4 sm:p-5 space-y-4">
+      <div className="flex items-center justify-between pb-3 border-b border-warm-border">
         <h4 className="text-sm font-bold text-ink flex items-center gap-1.5">
-          <CheckCircle2 className="w-4 h-4 text-[#8B5E3C]" />
+          <CheckCircle2 className="w-4 h-4 text-walnut" />
           <span>ملخص الطلب</span>
         </h4>
-        <span className="text-[11px] text-[#8B5E3C] font-bold bg-[#8B5E3C]/10 px-2 py-0.5 rounded-full">
+        <span className="text-[11px] text-walnut font-bold bg-walnut/10 px-2 py-0.5 rounded-full">
           الدفع عند الاستلام
         </span>
       </div>
 
       {/* Product Mini Row */}
       <div className="flex items-center gap-3 min-w-0">
-        <div className="w-14 h-14 rounded-lg bg-surface border border-[#E4D6BE] p-1 shrink-0 overflow-hidden flex items-center justify-center">
+        <div className="w-14 h-14 rounded-lg bg-surface border border-warm-border p-1 shrink-0 overflow-hidden flex items-center justify-center">
           {imageUrl ? (
             <img
               src={imageUrl}
@@ -45,7 +45,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
               }}
             />
           ) : (
-            <div className="text-[10px] text-[#B4A48C]">برستيل</div>
+            <div className="text-[10px] text-ink-muted">برستيل</div>
           )}
         </div>
 
@@ -53,7 +53,7 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
           <h5 className="text-xs font-bold text-ink line-clamp-2 break-words mb-1">
             {product.title}
           </h5>
-          <div className="text-[11px] text-[#6B5744] flex items-center gap-2 flex-wrap">
+          <div className="text-[11px] text-ink-muted flex items-center gap-2 flex-wrap">
             <span>الكمية: <strong>{quantity}</strong></span>
             <span>•</span>
             <span>سعر الوحدة: <strong>{product.price.toLocaleString('en-US')} د.ع</strong></span>
@@ -62,31 +62,31 @@ export const OrderSummary: React.FC<OrderSummaryProps> = ({
       </div>
 
       {/* Financial Details */}
-      <div className="space-y-2 pt-2 border-t border-[#E4D6BE] text-xs min-w-0">
-        <div className="flex justify-between text-[#6B5744] gap-2 min-w-0">
+      <div className="space-y-2 pt-2 border-t border-warm-border text-xs min-w-0">
+        <div className="flex justify-between text-ink-muted gap-2 min-w-0">
           <span className="min-w-0">المجموع الفرعي:</span>
           <span className="font-semibold text-ink shrink-0">
             {totalPrice.toLocaleString('en-US')} د.ع
           </span>
         </div>
 
-        <div className="flex justify-between text-[#6B5744] items-center gap-2 min-w-0">
+        <div className="flex justify-between text-ink-muted items-center gap-2 min-w-0">
           <span className="flex items-center gap-1 min-w-0 truncate">
-            <Truck className="w-3.5 h-3.5 text-[#8B5E3C] shrink-0" />
+            <Truck className="w-3.5 h-3.5 text-walnut shrink-0" />
             <span className="truncate">رسوم التوصيل:</span>
           </span>
-          <span className="text-[#8B5E3C] font-bold shrink-0">
+          <span className="text-walnut font-bold shrink-0">
             شامل التوصيل (مجاناً)
           </span>
         </div>
 
-        <div className="flex justify-between items-baseline pt-2 border-t border-[#E4D6BE] gap-2 min-w-0">
+        <div className="flex justify-between items-baseline pt-2 border-t border-warm-border gap-2 min-w-0">
           <span className="text-xs sm:text-sm font-bold text-ink min-w-0">المبلغ الإجمالي:</span>
           <div className="text-left shrink-0">
-            <span className="text-base sm:text-xl font-extrabold text-[#8B5E3C]">
+            <span className="text-base sm:text-xl font-extrabold text-walnut">
               {totalPrice.toLocaleString('en-US')}
             </span>
-            <span className="text-xs font-bold text-[#4A3624] mr-1">د.ع</span>
+            <span className="text-xs font-bold text-walnut-dark mr-1">د.ع</span>
           </div>
         </div>
       </div>

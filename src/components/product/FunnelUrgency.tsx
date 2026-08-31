@@ -12,7 +12,7 @@ export const FunnelUrgency: React.FC<FunnelUrgencyProps> = ({ stock, available =
   return (
     <div className="space-y-2">
       {/* Real Stock / Availability Bar */}
-      <div className="flex items-center justify-between gap-2 text-xs text-[#6B5744] px-1">
+      <div className="flex items-center justify-between gap-2 text-xs text-ink-muted px-1">
         {isOutOfStock ? (
           <div className="flex items-center gap-1.5 font-bold text-red-600">
             <AlertCircle className="w-3.5 h-3.5 text-red-600 shrink-0" />
@@ -35,7 +35,7 @@ export const FunnelUrgency: React.FC<FunnelUrgencyProps> = ({ stock, available =
       <div className="w-full bg-warm-border-light h-1.5 rounded-full overflow-hidden">
         <div
           className={`h-full rounded-full ${
-            isOutOfStock ? 'bg-red-400 w-full' : 'bg-[#8B5E3C] w-full'
+            isOutOfStock ? 'bg-red-400 w-full' : 'bg-walnut w-full'
           }`}
         />
       </div>

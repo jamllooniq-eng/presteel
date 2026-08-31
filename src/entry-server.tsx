@@ -49,7 +49,16 @@ function cleanProductCard(prod: RolemallProduct): RolemallProduct {
   };
 
   if (prod.old_price != null && prod.old_price > 0) clean.old_price = prod.old_price;
+  if (prod.images && prod.images.length > 0) clean.images = prod.images;
   if (prod.category) clean.category = prod.category;
+  if (prod.category_id) clean.category_id = prod.category_id;
+  if (prod.description) clean.description = prod.description;
+  if (prod.features && prod.features.length > 0) clean.features = prod.features;
+  if (prod.available !== undefined) clean.available = prod.available;
+  if (prod.quantityMode) clean.quantityMode = prod.quantityMode;
+  if (prod.customFields && prod.customFields.length > 0) clean.customFields = prod.customFields;
+  if (prod.bundles && prod.bundles.length > 0) clean.bundles = prod.bundles;
+  if (prod.themeColor) clean.themeColor = prod.themeColor;
 
   return clean;
 }

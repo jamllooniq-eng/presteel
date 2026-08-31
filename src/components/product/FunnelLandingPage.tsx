@@ -156,7 +156,7 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
                   </div>
 
                   {/* High-Trust Shipping Badge */}
-                  <div className="inline-flex items-center gap-2 bg-[#F6EFE6] text-walnut-dark px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black shrink-0 shadow-2xs">
+                  <div className="inline-flex items-center gap-2 bg-bone-light/90 border border-warm-border/60 text-walnut-dark px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black shrink-0 shadow-2xs">
                     <Truck className="w-4 h-4 text-walnut shrink-0" />
                     <span>شامل التوصيل</span>
                   </div>

@@ -266,22 +266,6 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
       title: product.title,
       price: product.price,
     });
-
-    // Always fetch fresh full details (custom fields, bundles, quantityMode)
-    fetch(`/api/product-details?id=${encodeURIComponent(String(product.id))}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((fullProd) => {
-        if (fullProd && fullProd.id) {
-          setSelectedProduct((current) =>
-            current && String(current.id) === String(fullProd.id)
-              ? { ...current, ...fullProd }
-              : current
-          );
-        }
-      })
-      .catch((err) => {
-        console.error('Failed to load full product details:', err);
-      });
   };
 
   const handleBackToHome = () => {

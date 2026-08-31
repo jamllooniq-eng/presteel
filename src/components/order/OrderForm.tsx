@@ -252,83 +252,59 @@ export const OrderForm: React.FC<OrderFormProps> = ({
       <div className="absolute top-0 right-0 left-0 h-1.5 bg-gradient-to-r from-walnut via-brass to-walnut-dark"></div>
 
       <div className="pt-1.5">
-        {/* Quantity / Bundle Selection */}
-        {quantityMode !== 'none' && (
+        {/* وضع عروض الباندل: بطاقات اختيار بدل العداد */}
+        {quantityMode === 'bundle' && bundles.length > 0 && (
           <div className="space-y-3 mb-5 min-w-0">
-            {/* الوضع العادي: عداد +/- تقليدي */}
-            {quantityMode === 'simple' && (
-              <>
-                <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-bone-light/80 border border-warm-border/60">
-                  <span className="w-2 h-2 rounded-full bg-walnut shrink-0" />
-                  <h4 className="text-sm font-black text-ink">الكمية</h4>
-                </div>
-                <div className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white border border-warm-border/80 flex items-center justify-between shadow-2xs transition-colors gap-2 min-w-0">
-                  <span className="text-sm sm:text-base font-extrabold text-ink select-none pr-1">
-                    عدد القطع
-                  </span>
-                  <QuantitySelector
-                    quantity={quantity}
-                    onChange={(newQty) => setQuantity(newQty)}
-                  />
-                </div>
-              </>
-            )}
-
-            {/* وضع عروض الباندل: بطاقات اختيار بدل العداد */}
-            {quantityMode === 'bundle' && bundles.length > 0 && (
-              <>
-                <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-bone-light/80 border border-warm-border/60">
-                  <span className="w-2 h-2 rounded-full bg-walnut shrink-0" />
-                  <h4 className="text-sm font-black text-ink">اختر العرض المناسب</h4>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {bundles.map((tier) => {
-                    const isSelected = selectedBundle?.id === tier.id;
-                    return (
-                      <button
-                        key={tier.id}
-                        type="button"
-                        onClick={() => setSelectedBundleId(tier.id)}
-                        className={`text-right p-3.5 rounded-xl border-2 transition-all cursor-pointer relative overflow-hidden ${
-                          isSelected
-                            ? 'bg-walnut/10 border-walnut shadow-xs ring-1 ring-walnut/30'
-                            : 'bg-white border-warm-border/80 hover:border-walnut/40 hover:bg-bone-light/50'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-black text-ink">
-                            {tier.quantity} {tier.quantity === 1 ? 'قطعة' : 'قطع'}
+            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-bone-light/80 border border-warm-border/60">
+              <span className="w-2 h-2 rounded-full bg-walnut shrink-0" />
+              <h4 className="text-sm font-black text-ink">اختر العرض المناسب</h4>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {bundles.map((tier) => {
+                const isSelected = selectedBundle?.id === tier.id;
+                return (
+                  <button
+                    key={tier.id}
+                    type="button"
+                    onClick={() => setSelectedBundleId(tier.id)}
+                    className={`text-right p-3.5 rounded-xl border-2 transition-all cursor-pointer relative overflow-hidden ${
+                      isSelected
+                        ? 'bg-walnut/10 border-walnut shadow-xs ring-1 ring-walnut/30'
+                        : 'bg-white border-warm-border/80 hover:border-walnut/40 hover:bg-bone-light/50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-black text-ink">
+                        {tier.quantity} {tier.quantity === 1 ? 'قطعة' : 'قطع'}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {tier.title && (
+                          <span className="text-[10px] font-black bg-brass/20 text-walnut px-2 py-0.5 rounded-md border border-brass/30">
+                            {tier.title}
                           </span>
-                          <div className="flex items-center gap-1.5">
-                            {tier.title && (
-                              <span className="text-[10px] font-black bg-brass/20 text-walnut px-2 py-0.5 rounded-md border border-brass/30">
-                                {tier.title}
-                              </span>
-                            )}
-                            <span
-                              className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center transition-all ${
-                                isSelected
-                                  ? 'border-walnut bg-walnut'
-                                  : 'border-warm-border bg-transparent'
-                              }`}
-                            >
-                              {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
-                            </span>
-                          </div>
-                        </div>
+                        )}
+                        <span
+                          className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center transition-all ${
+                            isSelected
+                              ? 'border-walnut bg-walnut'
+                              : 'border-warm-border bg-transparent'
+                          }`}
+                        >
+                          {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                        </span>
+                      </div>
+                    </div>
 
-                        <div className="flex items-baseline gap-1 mt-1.5">
-                          <span className="text-lg font-black text-walnut-dark">
-                            {tier.price.toLocaleString('en-US')}
-                          </span>
-                          <span className="text-xs text-ink-muted font-bold">د.ع</span>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </>
-            )}
+                    <div className="flex items-baseline gap-1 mt-1.5">
+                      <span className="text-lg font-black text-walnut-dark">
+                        {tier.price.toLocaleString('en-US')}
+                      </span>
+                      <span className="text-xs text-ink-muted font-bold">د.ع</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
 
             <div className="h-px w-full bg-warm-border/60 my-2" />
           </div>
@@ -348,8 +324,8 @@ export const OrderForm: React.FC<OrderFormProps> = ({
 
       {/* Form Fields */}
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-        {/* SECTION 1: Custom Fields (if available) */}
-        {customFields.length > 0 && (
+        {/* SECTION 1: Order Details (Quantity if simple, and Custom Fields if available) */}
+        {(quantityMode === 'simple' || customFields.length > 0) && (
           <div className="space-y-3 p-3.5 sm:p-4 rounded-2xl bg-bone-light/60 border border-warm-border/70">
             {/* Header: Clear & Prominent */}
             <div className="flex items-center gap-2 pb-1 border-b border-warm-border/50">
@@ -359,57 +335,92 @@ export const OrderForm: React.FC<OrderFormProps> = ({
               <h4 className="text-sm sm:text-base font-black text-ink">أكمل تفاصيل الطلب</h4>
             </div>
 
-            <div className="space-y-3 pt-1">
-              {customFields.map((field) => (
-                <div key={field.id} className="group">
-                  <label
-                    htmlFor={`custom-field-${field.id}`}
-                    className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-walnut"
-                  >
-                    {field.field_name}
-                    {field.required && <span className="text-walnut font-black"> *</span>}
-                  </label>
+            {/* Simple Quantity Row & Soft Total Price Bar */}
+            {quantityMode === 'simple' && (
+              <div className="space-y-2.5 pt-1">
+                {/* صف الكمية بتصميم بسيط ومدمج متناسق مع الحقول */}
+                <div className="h-12 sm:h-13 pr-3.5 pl-1.5 sm:pr-4 sm:pl-2 bg-white rounded-xl border-2 border-warm-border/80 flex items-center justify-between shadow-2xs gap-2 min-w-0">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-6 h-6 rounded-lg bg-brass/20 text-walnut flex items-center justify-center shrink-0">
+                      <Layers className="w-3.5 h-3.5 text-walnut" />
+                    </div>
+                    <span className="text-xs sm:text-sm font-black text-ink select-none truncate">
+                      عدد القطع
+                    </span>
+                  </div>
+                  <QuantitySelector
+                    quantity={quantity}
+                    onChange={(newQty) => setQuantity(newQty)}
+                  />
+                </div>
 
-                  {field.field_type === 'select' ? (
-                    <div className="relative">
-                      <select
+                {/* شريط المبلغ الإجمالي الناعم */}
+                <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-bone-light/80 border border-warm-border/60 text-xs sm:text-sm">
+                  <span className="text-ink-muted font-bold">المبلغ الإجمالي:</span>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-walnut-dark font-black text-sm sm:text-base">
+                      {totalPrice.toLocaleString('en-US')}
+                    </span>
+                    <span className="text-xs font-bold text-ink-muted">د.ع</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* الحقول المخصصة إن وجدت */}
+            {customFields.length > 0 && (
+              <div className="space-y-3 pt-1">
+                {customFields.map((field) => (
+                  <div key={field.id} className="group">
+                    <label
+                      htmlFor={`custom-field-${field.id}`}
+                      className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-walnut"
+                    >
+                      {field.field_name}
+                      {field.required && <span className="text-walnut font-black"> *</span>}
+                    </label>
+
+                    {field.field_type === 'select' ? (
+                      <div className="relative">
+                        <select
+                          id={`custom-field-${field.id}`}
+                          required={field.required}
+                          value={customFieldValues[field.id] || ''}
+                          onFocus={handleInputFocus}
+                          onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
+                          className={`w-full h-12 sm:h-13 bg-white hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-4 pl-10 border-2 border-warm-border/80 focus:bg-white focus:border-walnut focus:ring-4 focus:ring-walnut/15 transition-all outline-none shadow-2xs appearance-none cursor-pointer`}
+                        >
+                          <option value="" disabled>
+                            {field.placeholder || `اختر ${field.field_name}`}
+                          </option>
+                          {(field.options || '')
+                            .split(/[,،]/)
+                            .map((opt) => opt.trim())
+                            .filter(Boolean)
+                            .map((opt) => (
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
+                            ))}
+                        </select>
+                        <ChevronDown className="w-5 h-5 text-ink-muted group-focus-within:text-walnut transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      </div>
+                    ) : (
+                      <input
                         id={`custom-field-${field.id}`}
+                        type="text"
                         required={field.required}
                         value={customFieldValues[field.id] || ''}
                         onFocus={handleInputFocus}
                         onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
-                        className={`w-full h-12 sm:h-13 bg-white hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-4 pl-10 border-2 border-warm-border/80 focus:bg-white focus:border-walnut focus:ring-4 focus:ring-walnut/15 transition-all outline-none shadow-2xs appearance-none cursor-pointer`}
-                      >
-                        <option value="" disabled>
-                          {field.placeholder || `اختر ${field.field_name}`}
-                        </option>
-                        {(field.options || '')
-                          .split(/[,،]/)
-                          .map((opt) => opt.trim())
-                          .filter(Boolean)
-                          .map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                      </select>
-                      <ChevronDown className="w-5 h-5 text-ink-muted group-focus-within:text-walnut transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    </div>
-                  ) : (
-                    <input
-                      id={`custom-field-${field.id}`}
-                      type="text"
-                      required={field.required}
-                      value={customFieldValues[field.id] || ''}
-                      onFocus={handleInputFocus}
-                      onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
-                      placeholder={field.placeholder || ''}
-                      className={`w-full h-12 sm:h-13 bg-white hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl px-4 border-2 border-warm-border/80 focus:bg-white focus:border-walnut focus:ring-4 focus:ring-walnut/15 transition-all outline-none shadow-2xs placeholder:text-ink-muted/70 placeholder:font-normal`}
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
+                        placeholder={field.placeholder || ''}
+                        className={`w-full h-12 sm:h-13 bg-white hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl px-4 border-2 border-warm-border/80 focus:bg-white focus:border-walnut focus:ring-4 focus:ring-walnut/15 transition-all outline-none shadow-2xs placeholder:text-ink-muted/70 placeholder:font-normal`}
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -420,7 +431,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
             <div className="w-6 h-6 rounded-lg bg-walnut/15 text-walnut flex items-center justify-center shrink-0">
               <Truck className="w-3.5 h-3.5 text-walnut" />
             </div>
-            {customFields.length > 0 ? (
+            {customFields.length > 0 || quantityMode === 'simple' ? (
               <h4 className="text-sm sm:text-base font-black text-ink">معلومات التوصيل</h4>
             ) : (
               <h4 className="text-sm sm:text-base font-black text-ink">يرجى إدخال معلوماتك لإكمال الطلب</h4>

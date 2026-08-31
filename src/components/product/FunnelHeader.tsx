@@ -11,19 +11,19 @@ const MESSAGES = [
     id: 1,
     text: 'المنتج الأكثر مبيعاً في العراق',
     icon: Flame,
-    iconColor: 'text-[#E5A962]',
+    iconColor: 'text-brass-light',
   },
   {
     id: 2,
     text: 'توصيل سريع لكل محافظات العراق',
     icon: Truck,
-    iconColor: 'text-[#CDB08E]',
+    iconColor: 'text-brass-light',
   },
   {
     id: 3,
     text: 'دفع بعد الاستلام والفحص',
     icon: ShieldCheck,
-    iconColor: 'text-[#9BCB9B]',
+    iconColor: 'text-emerald-400',
   },
 ];
 
@@ -70,7 +70,7 @@ export const FunnelHeader: React.FC<FunnelHeaderProps> = () => {
   return (
     <div
       id="funnel-top-header"
-      className="w-full bg-[#38271D] border-b border-[#4E372A]/70 text-[#F5EDE4] select-none shadow-2xs"
+      className="w-full bg-walnut-dark border-b border-warm-border/20 text-bone select-none shadow-2xs"
     >
       <div className="max-w-4xl mx-auto px-3 py-2 sm:py-2.5 flex items-center justify-between min-h-[38px] sm:min-h-[40px]">
         {/* Subtle Prev Arrow */}
@@ -78,7 +78,7 @@ export const FunnelHeader: React.FC<FunnelHeaderProps> = () => {
           type="button"
           onClick={handlePrev}
           aria-label="الرسالة السابقة"
-          className="text-[#D3C0AF]/60 hover:text-[#F5EDE4] transition-colors p-1 rounded-md cursor-pointer focus:outline-none"
+          className="text-bone/60 hover:text-bone transition-colors p-1 rounded-md cursor-pointer focus:outline-none"
         >
           <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </button>
@@ -93,7 +93,7 @@ export const FunnelHeader: React.FC<FunnelHeaderProps> = () => {
             }`}
           >
             <IconComponent className={`w-4 h-4 shrink-0 ${activeMsg.iconColor}`} />
-            <span className="text-[#F5EDE4] font-medium drop-shadow-2xs">
+            <span className="text-bone font-medium drop-shadow-2xs">
               {activeMsg.text}
             </span>
           </div>
@@ -104,7 +104,7 @@ export const FunnelHeader: React.FC<FunnelHeaderProps> = () => {
           type="button"
           onClick={handleNext}
           aria-label="الرسالة التالية"
-          className="text-[#D3C0AF]/60 hover:text-[#F5EDE4] transition-colors p-1 rounded-md cursor-pointer focus:outline-none"
+          className="text-bone/60 hover:text-bone transition-colors p-1 rounded-md cursor-pointer focus:outline-none"
         >
           <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </button>

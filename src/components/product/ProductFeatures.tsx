@@ -16,7 +16,7 @@ export const ProductFeatures: React.FC<ProductFeaturesProps> = ({ features }) =>
             key={idx} 
             className="flex items-center gap-2.5 text-xs sm:text-sm text-ink bg-bone-light/70 border border-warm-border/80 px-3.5 py-2.5 rounded-xl font-medium"
           >
-            <div className="w-5 h-5 rounded-full bg-[#8B5E3C]/10 flex items-center justify-center text-[#8B5E3C] shrink-0">
+            <div className="w-5 h-5 rounded-full bg-walnut/10 flex items-center justify-center text-walnut shrink-0">
               <Check className="w-3 h-3 stroke-[2.5]" />
             </div>
             <span className="leading-snug">{feature}</span>
