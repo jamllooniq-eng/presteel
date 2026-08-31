@@ -76,6 +76,24 @@
     --secondary: var(--ink);
     --background: var(--bone);
     --background-light: var(--bone-light);
+
+    /* ============================================
+       إعادة تعريف مباشرة لمتغيرات --color-* داخل هذا النطاق
+       ضرورية لأن @theme يحسب --color-* مرة واحدة فقط عند :root
+       ولا يعيد حسابها تلقائياً عند تغيير المتغيرات الخام هنا
+       ============================================ */
+    --color-ink: #0F1B2B;
+    --color-ink-muted: #4A5D75;
+    --color-bone: #F5F9FC;
+    --color-bone-light: #EEF4F9;
+    --color-surface: #FFFFFF;
+    --color-walnut: #1E5F8C;
+    --color-walnut-dark: #123F5C;
+    --color-walnut-light: #3D82AD;
+    --color-brass: #4FA3C7;
+    --color-brass-light: #7FC1DE;
+    --color-warm-border: #DCE8F0;
+    --color-warm-border-light: #EEF4F9;
   }
 
   body {
