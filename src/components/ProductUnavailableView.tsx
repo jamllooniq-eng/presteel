@@ -45,7 +45,7 @@ export const ProductUnavailableView: React.FC<ProductUnavailableViewProps> = ({
             <h1 className="text-2xl sm:text-3xl font-black text-ink tracking-tight">
               تعذّر تحميل هذا المنتج حالياً
             </h1>
-            <p className="text-sm sm:text-base text-[#6B5744] font-medium leading-relaxed max-w-sm mx-auto">
+            <p className="text-sm sm:text-base text-ink-muted font-medium leading-relaxed max-w-sm mx-auto">
               قد يكون هناك ضغط مؤقت على الخادم. يرجى تحديث الصفحة خلال لحظات.
             </p>
           </div>
@@ -63,7 +63,7 @@ export const ProductUnavailableView: React.FC<ProductUnavailableViewProps> = ({
             <button
               type="button"
               onClick={handleReload}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#8B5E3C] hover:bg-[#6B4226] text-white font-extrabold text-sm shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-walnut hover:bg-walnut-dark text-white font-extrabold text-sm shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-95"
             >
               <RotateCw className="w-4 h-4" />
               <span>إعادة تحميل الصفحة</span>
@@ -71,9 +71,9 @@ export const ProductUnavailableView: React.FC<ProductUnavailableViewProps> = ({
             <button
               type="button"
               onClick={onBackToHome}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F8F1E4] hover:bg-gray-200 border border-[#E4D6BE] text-ink font-bold text-sm transition-colors cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-bone-light hover:bg-warm-border-light border border-warm-border text-ink font-bold text-sm transition-colors cursor-pointer"
             >
-              <Home className="w-4 h-4 text-[#8A7560]" />
+              <Home className="w-4 h-4 text-ink-muted" />
               <span>العودة للرئيسية</span>
             </button>
           </div>

@@ -55,14 +55,14 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
   );
 
   return (
-    <div id="product-gallery" className="w-full max-w-[480px] mx-auto select-none">
+    <div id="product-gallery" className="w-full max-w-[480px] mx-auto select-none space-y-3">
       {/* 1. Square 1:1 Image Box — Embla-powered sliding track */}
-      <div className="relative w-full aspect-square bg-warm-border-light rounded-[18px] border border-[#E4D6BE] shadow-xs overflow-hidden">
+      <div className="relative w-full aspect-square bg-bone-light rounded-2xl border border-warm-border shadow-xs overflow-hidden group">
         {allImages.length > 0 ? (
           <div className="overflow-hidden h-full" ref={emblaRef} style={{ touchAction: 'pan-y' }}>
             <div className="flex h-full">
               {allImages.map((img, idx) => (
-                <div key={img + idx} className="relative h-full shrink-0 grow-0 basis-full">
+                <div key={img + idx} className="relative h-full shrink-0 grow-0 basis-full bg-bone-light/50">
                   <img
                     src={proxiedUrls[idx]}
                     alt={`${title} - صورة ${idx + 1}`}
@@ -71,7 +71,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
                     referrerPolicy="no-referrer"
                     decoding="async"
                     draggable={false}
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-center transition-transform duration-300"
                     onError={(e) => {
                       const target = e.currentTarget;
                       if (img && target.src !== img) {
@@ -84,16 +84,16 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
             </div>
           </div>
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center text-[#B4A48C] bg-bone-light">
-            <ShoppingBag className="w-16 h-16 mb-2 opacity-30" />
+          <div className="w-full h-full flex flex-col items-center justify-center text-ink-muted bg-bone-light">
+            <ShoppingBag className="w-16 h-16 mb-2 opacity-30 text-walnut" />
             <span className="text-xs font-semibold">صورة المنتج غير متوفرة</span>
           </div>
         )}
 
-        {/* Clear & Prominent White Dots Indicator */}
+        {/* Clear & Prominent Dots Indicator */}
         {total > 1 && (
           <div
-            className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center justify-center gap-1.5 z-10 pointer-events-auto"
+            className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center justify-center gap-1.5 z-10 pointer-events-auto bg-ink/30 backdrop-blur-md px-3 py-1.5 rounded-full"
             role="tablist"
             aria-label="صور المنتج"
           >
@@ -110,10 +110,10 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
                     e.stopPropagation();
                     goToIndex(idx);
                   }}
-                  className={`transition-all duration-300 cursor-pointer rounded-full p-0 border-none outline-none shadow-sm ${
+                  className={`transition-all duration-300 cursor-pointer rounded-full p-0 border-none outline-none ${
                     isActive
-                      ? 'w-6 h-2 bg-surface ring-1 ring-black/20 shadow-md'
-                      : 'w-2 h-2 bg-surface/70 hover:bg-surface ring-1 ring-black/10'
+                      ? 'w-5 h-1.5 bg-surface shadow-xs'
+                      : 'w-1.5 h-1.5 bg-surface/60 hover:bg-surface'
                   }`}
                 />
               );
@@ -121,6 +121,35 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({
           </div>
         )}
       </div>
+
+      {/* 2. Optional Thumbnail Preview Row for products with multiple images */}
+      {total > 1 && (
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none justify-center">
+          {allImages.map((img, idx) => {
+            const isSelected = selectedIndex === idx;
+            return (
+              <button
+                key={`thumb-${idx}`}
+                type="button"
+                onClick={() => goToIndex(idx)}
+                className={`relative w-13 h-13 sm:w-15 sm:h-15 rounded-xl overflow-hidden border transition-all cursor-pointer shrink-0 ${
+                  isSelected
+                    ? 'border-walnut ring-2 ring-walnut/25 shadow-xs scale-102'
+                    : 'border-warm-border/70 opacity-70 hover:opacity-100 hover:border-walnut/40'
+                }`}
+                aria-label={`انتقل للصورة ${idx + 1}`}
+              >
+                <img
+                  src={proxiedUrls[idx]}
+                  alt={`مصغرة ${idx + 1}`}
+                  className="w-full h-full object-cover object-center"
+                  loading="lazy"
+                />
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };

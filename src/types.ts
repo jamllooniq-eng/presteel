@@ -12,6 +12,7 @@ export interface ProductBundleTier {
   id: number;
   quantity: number;
   price: number;
+  title?: string | null; // نص العرض المخصص أو النص المساعد (مثال: الأكثر طلباً، وفر 5000، قطعة + هدية)
   sort_order: number;
 }
 

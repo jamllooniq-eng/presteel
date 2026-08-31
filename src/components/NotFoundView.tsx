@@ -34,7 +34,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
       <main className="flex-1 flex items-center justify-center px-4 py-16 sm:py-24">
         <div className="max-w-md w-full text-center space-y-6">
           {/* Icon Badge */}
-          <div className="w-24 h-24 mx-auto rounded-3xl bg-[#F8F1E4] border border-[#E4D6BE] flex items-center justify-center text-[#8B5E3C] shadow-xs">
+          <div className="w-24 h-24 mx-auto rounded-3xl bg-bone-light border border-warm-border flex items-center justify-center text-walnut shadow-xs">
             {isProduct ? (
               <PackageX className="w-12 h-12 stroke-[1.5]" />
             ) : (
@@ -47,7 +47,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
             <h1 className="text-2xl sm:text-3xl font-black text-ink tracking-tight">
               {isProduct ? 'المنتج غير موجود' : 'الصفحة غير موجودة'}
             </h1>
-            <p className="text-sm sm:text-base text-[#6B5744] font-medium leading-relaxed max-w-sm mx-auto">
+            <p className="text-sm sm:text-base text-ink-muted font-medium leading-relaxed max-w-sm mx-auto">
               {isProduct
                 ? 'عذراً، المنتج الذي تبحث عنه غير متوفر حالياً، قد يكون نفد من المخزون أو تم تغيير رابطه.'
                 : 'عذراً، الرابط الذي تحاول الوصول إليه غير صحيح أو تم نقله.'}
@@ -55,7 +55,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
           </div>
 
           {/* Status code pill */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm-border-light border border-warm-border text-xs font-bold text-[#8A7560]">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bone-light border border-warm-border text-xs font-bold text-ink-muted">
             <span>خطأ 404</span>
             <span>•</span>
             <span>{isProduct ? 'Product Not Found' : 'Page Not Found'}</span>
@@ -66,7 +66,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
             <button
               type="button"
               onClick={onBackToHome}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#8B5E3C] hover:bg-[#6B4226] text-white font-extrabold text-sm shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-walnut hover:bg-walnut-dark text-white font-extrabold text-sm shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-95"
             >
               <ArrowRight className="w-4 h-4" />
               <span>العودة للمتجر</span>
@@ -74,9 +74,9 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
             <button
               type="button"
               onClick={onBackToHome}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F8F1E4] hover:bg-gray-200 border border-[#E4D6BE] text-ink font-bold text-sm transition-colors cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-bone-light hover:bg-warm-border-light border border-warm-border text-ink font-bold text-sm transition-colors cursor-pointer"
             >
-              <Home className="w-4 h-4 text-[#8A7560]" />
+              <Home className="w-4 h-4 text-ink-muted" />
               <span>تصفح جميع المنتجات</span>
             </button>
           </div>

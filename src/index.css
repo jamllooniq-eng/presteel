@@ -2,40 +2,48 @@
 @import "./fonts.css";
 
 @theme {
-  --color-ink: #3A2A20;
-  --color-bone: #F7F1E7;
-  --color-bone-light: #FBF8F3;
+  --color-ink: #1C1613;
+  --color-ink-muted: #5E5045;
+  --color-bone: #FBF9F6;
+  --color-bone-light: #F8F5F0;
   --color-surface: #FFFFFF;
-  --color-walnut: #7A5538;
-  --color-walnut-light: #9A7556;
-  --color-brass: #B08A57;
-  --color-warm-border: #E8DDCE;
-  --color-warm-border-light: #F1EAE1;
+  --color-walnut: #62422B;
+  --color-walnut-dark: #482E1C;
+  --color-walnut-light: #7E573C;
+  --color-brass: #A68252;
+  --color-brass-light: #C4A478;
+  --color-warm-border: #EAE3D9;
+  --color-warm-border-light: #F3EEE6;
 }
 
 @layer base {
   :root {
     /* ============================================
-       نظام ألوان برستيل — جوزي فاخر + أبيض + بيج فاتح
-       هوية دافئة ونظيفة مع مظهر أكثر إشراقًا وفخامة
+       نظام ألوان برستيل اللكجري — جوزي إيطالي فاخر + لمسات برونزية + بيج كشميري مشرق
+       هوية راقية، نظيفة، واحترافية بمقاييس المتاجر العالمية الفاخرة
        ============================================ */
 
-    --ink: #3A2A20;              /* نص أساسي بني دافئ */
-    --bone: #F7F1E7;             /* خلفية الموقع — بيج فاتح جدًا */
+    --ink: #1C1613;              /* نص أساسي أسود دافئ فاحم وعالي التباين */
+    --ink-muted: #5E5045;        /* نصوص ثانوية بلون الحجر الدافئ */
+    --bone: #FBF9F6;             /* خلفية الموقع — كشمير عاجي مشرق وفاخر */
+    --bone-light: #F8F5F0;       /* خلفيات العناصر المدمجة */
     --surface: #FFFFFF;          /* خلفية البطاقات — أبيض نقي */
 
-    --walnut: #7A5538;           /* اللون الأساسي — جوزي متوسط */
-    --walnut-light: #9A7556;     /* درجة أفتح للـ hover والعناصر الثانوية */
-    --brass: #B08A57;            /* لمسة نحاسية هادئة */
+    --walnut: #62422B;           /* اللون الأساسي — جوزي إيطالي ملكي فاخر */
+    --walnut-dark: #482E1C;      /* درجة أعمق للـ hover والتأكيد */
+    --walnut-light: #7E573C;     /* درجة ناعمة للعناصر الثانوية */
+    --brass: #A68252;            /* لمسة برونزية وذهبية معتقة هادئة */
+    --brass-light: #C4A478;      /* ذهبي شمبانيا فاتح */
 
-    --border: #E8DDCE;           /* حدود بيج دافئة */
+    --border: #EAE3D9;           /* حدود ناعمة ومدروسة بدقة */
+    --border-light: #F3EEE6;
 
-    /* أسماء متوافقة مع الكود القديم */
+    /* أسماء متوافقة مع الكود */
     --primary: var(--walnut);
-    --primary-dark: #60422D;
+    --primary-dark: var(--walnut-dark);
     --secondary: var(--ink);
     --background: var(--bone);
-    --background-light: #FBF8F3;
+    --background-light: var(--bone-light);
   }
 
   body {
@@ -52,8 +60,7 @@
 
 /* ============================================
    العنصر المميز لهوية برستيل: فاصل "اللوحة المحفورة"
-   خطان رفيعان يحاكيان حافة لوحة نحاسية منقوشة،
-   يُستخدم تحت العناوين الرئيسية بدل الخطوط العادية
+   خطان رفيعان يحاكيان حافة لوحة نحاسية منقوشة
    ============================================ */
 .engraved-divider {
   display: flex;
@@ -93,7 +100,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #DCCDB9;
+  background: #D8CCC0;
   border-radius: 9999px;
 }
 
@@ -118,20 +125,20 @@
   0%, 100% {
     transform: scale(1);
     box-shadow:
-      0 10px 20px -3px rgba(122, 85, 56, 0.22),
-      0 4px 6px -4px rgba(122, 85, 56, 0.16);
+      0 10px 20px -3px rgba(98, 66, 43, 0.20),
+      0 4px 6px -4px rgba(98, 66, 43, 0.14);
   }
 
   50% {
-    transform: scale(1.02);
+    transform: scale(1.018);
     box-shadow:
-      0 16px 28px -3px rgba(122, 85, 56, 0.34),
-      0 8px 12px -4px rgba(122, 85, 56, 0.22);
+      0 16px 28px -3px rgba(98, 66, 43, 0.28),
+      0 8px 12px -4px rgba(98, 66, 43, 0.18);
   }
 }
 
 .animate-gentle-pulse {
-  animation: gentle-pulse 2.2s infinite ease-in-out;
+  animation: gentle-pulse 2.4s infinite ease-in-out;
 }
 
 /* ============================================

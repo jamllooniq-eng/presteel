@@ -87,9 +87,9 @@ const FALLBACK_PRODUCTS: RolemallProduct[] = [
     available: true,
     quantityMode: 'bundle',
     bundles: [
-      { id: 1, quantity: 1, price: 20000, sort_order: 1 },
-      { id: 2, quantity: 2, price: 32000, sort_order: 2 },
-      { id: 3, quantity: 3, price: 42000, sort_order: 3 },
+      { id: 1, quantity: 1, price: 20000, title: 'قطعة واحدة', sort_order: 1 },
+      { id: 2, quantity: 2, price: 32000, title: 'الأكثر طلباً (وفر 8,000)', sort_order: 2 },
+      { id: 3, quantity: 3, price: 42000, title: 'عرض العائلة (وفر 18,000)', sort_order: 3 },
     ],
     customFields: [
       {

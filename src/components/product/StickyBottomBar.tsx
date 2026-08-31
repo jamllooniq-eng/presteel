@@ -35,7 +35,7 @@ export const StickyBottomBar: React.FC<StickyBottomBarProps> = ({
   return (
     <div
       id="sticky-mobile-order-bar"
-      className={`md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md border-t border-[#E4D6BE] px-4 py-2.5 shadow-lg flex items-center justify-center transition-all duration-300 transform ${
+      className={`md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md border-t border-warm-border px-4 py-2.5 shadow-lg flex items-center justify-center transition-all duration-300 transform ${
         isOrderFormVisible
           ? 'translate-y-full opacity-0 pointer-events-none'
           : 'translate-y-0 opacity-100'
@@ -44,7 +44,7 @@ export const StickyBottomBar: React.FC<StickyBottomBarProps> = ({
       <button
         id="sticky-order-btn"
         onClick={onScrollToOrder}
-        className="w-full max-w-sm py-3 rounded-xl bg-[#8B5E3C] hover:bg-[#6B4226] active:scale-[0.99] text-white text-base font-extrabold flex items-center justify-center shadow-md cursor-pointer transition-all"
+        className="w-full max-w-sm py-3 rounded-xl bg-walnut hover:bg-walnut-dark active:scale-[0.99] text-white text-base font-extrabold flex items-center justify-center shadow-md cursor-pointer transition-all"
       >
         <span>اطلب الآن</span>
       </button>

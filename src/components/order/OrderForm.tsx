@@ -4,7 +4,7 @@ import { IRAQ_GOVERNORATES } from '../../lib/governorates';
 import { normalizeDigits, normalizeIraqiPhone } from '../../lib/phone';
 import { QuantitySelector } from './QuantitySelector';
 import { trackInitiateCheckout, trackPurchase, getMetaCookies } from '../../lib/meta-pixel.client';
-import { User, Phone, MapPin, AlertCircle, Loader2, Send, Truck, ChevronDown, ShieldCheck } from 'lucide-react';
+import { User, Phone, MapPin, AlertCircle, Loader2, Send, Truck, ChevronDown, Sparkles, Layers } from 'lucide-react';
 
 interface OrderFormProps {
   product: RolemallProduct;
@@ -211,23 +211,23 @@ export const OrderForm: React.FC<OrderFormProps> = ({
   return (
     <div
       id="order-form-card"
-      className="scroll-mt-4 bg-surface border border-[#8B5E3C]/40 sm:border-2 sm:border-[#8B5E3C]/60 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xl shadow-[#8B5E3C]/5 relative overflow-hidden ring-2 sm:ring-4 ring-[#8B5E3C]/10"
+      className="scroll-mt-4 bg-surface border border-warm-border/80 sm:border-2 sm:border-walnut/40 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xl shadow-walnut/5 relative overflow-hidden ring-1 sm:ring-2 ring-walnut/10"
     >
       {/* Accent Top Gradient Header Bar */}
-      <div className="absolute top-0 right-0 left-0 h-2 bg-gradient-to-r from-[#8B5E3C] via-[#A67C3D] to-[#6B4226]"></div>
+      <div className="absolute top-0 right-0 left-0 h-1.5 bg-gradient-to-r from-walnut via-brass to-walnut-dark"></div>
 
-      <div className="pt-2">
+      <div className="pt-1.5">
         {/* Quantity / Bundle Selection */}
         {quantityMode !== 'none' && (
-          <div className="space-y-2.5 mb-4 sm:mb-5 min-w-0">
+          <div className="space-y-3 mb-5 min-w-0">
             {/* الوضع العادي: عداد +/- تقليدي */}
             {quantityMode === 'simple' && (
               <>
-                <div className="flex items-center gap-2 pb-1">
-                  <span className="h-5 w-1 shrink-0 rounded-full bg-[#8B5E3C]" />
+                <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-bone-light/80 border border-warm-border/60">
+                  <span className="w-2 h-2 rounded-full bg-walnut shrink-0" />
                   <h4 className="text-sm font-black text-ink">الكمية</h4>
                 </div>
-                <div className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-bone-light/90 hover:bg-bone-light border-2 border-warm-border/90 flex items-center justify-between shadow-2xs transition-colors gap-2 min-w-0">
+                <div className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white border border-warm-border/80 flex items-center justify-between shadow-2xs transition-colors gap-2 min-w-0">
                   <span className="text-sm sm:text-base font-extrabold text-ink select-none pr-1">
                     عدد القطع
                   </span>
@@ -242,42 +242,52 @@ export const OrderForm: React.FC<OrderFormProps> = ({
             {/* وضع عروض الباندل: بطاقات اختيار بدل العداد */}
             {quantityMode === 'bundle' && bundles.length > 0 && (
               <>
-                <div className="flex items-center gap-2 pb-1">
-                  <span className="h-5 w-1 shrink-0 rounded-full bg-[#8B5E3C]" />
+                <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-bone-light/80 border border-warm-border/60">
+                  <span className="w-2 h-2 rounded-full bg-walnut shrink-0" />
                   <h4 className="text-sm font-black text-ink">اختر العرض المناسب</h4>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {bundles.map((tier) => {
                     const isSelected = selectedBundle?.id === tier.id;
-                    const perUnit = Math.round(tier.price / tier.quantity);
                     return (
                       <button
                         key={tier.id}
                         type="button"
                         onClick={() => setSelectedBundleId(tier.id)}
-                        className={`text-right p-3 rounded-xl border-2 transition-all ${
+                        className={`text-right p-3.5 rounded-xl border-2 transition-all cursor-pointer relative overflow-hidden ${
                           isSelected
-                            ? 'bg-[#8B5E3C]/10 border-[#8B5E3C] shadow-sm'
-                            : 'bg-surface border-warm-border hover:border-[#8B5E3C]/50'
+                            ? 'bg-walnut/10 border-walnut shadow-xs ring-1 ring-walnut/30'
+                            : 'bg-white border-warm-border/80 hover:border-walnut/40 hover:bg-bone-light/50'
                         }`}
                       >
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-2">
                           <span className="text-sm font-black text-ink">
                             {tier.quantity} {tier.quantity === 1 ? 'قطعة' : 'قطع'}
                           </span>
-                          {isSelected && (
-                            <span className="w-2 h-2 rounded-full bg-[#8B5E3C]" />
-                          )}
+                          <div className="flex items-center gap-1.5">
+                            {tier.title && (
+                              <span className="text-[10px] font-black bg-brass/20 text-walnut px-2 py-0.5 rounded-md border border-brass/30">
+                                {tier.title}
+                              </span>
+                            )}
+                            <span
+                              className={`w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center transition-all ${
+                                isSelected
+                                  ? 'border-walnut bg-walnut'
+                                  : 'border-warm-border bg-transparent'
+                              }`}
+                            >
+                              {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                            </span>
+                          </div>
                         </div>
-                        <div className="flex items-baseline gap-1 mt-1">
-                          <span className="text-base font-black text-[#6B4226]">
+
+                        <div className="flex items-baseline gap-1 mt-1.5">
+                          <span className="text-lg font-black text-walnut-dark">
                             {tier.price.toLocaleString('en-US')}
                           </span>
-                          <span className="text-[11px] text-[#8A7560] font-bold">د.ع</span>
+                          <span className="text-xs text-ink-muted font-bold">د.ع</span>
                         </div>
-                        <span className="text-[10px] text-[#B4A48C]">
-                          ({perUnit.toLocaleString('en-US')} د.ع للقطعة)
-                        </span>
                       </button>
                     );
                   })}
@@ -285,7 +295,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
               </>
             )}
 
-            <div className="h-px w-full bg-gradient-to-l from-[#D8C6A6] via-[#D8C6A6] to-transparent" />
+            <div className="h-px w-full bg-warm-border/60 my-2" />
           </div>
         )}
       </div>
@@ -294,7 +304,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
       {submitError && (
         <div
           id="checkout-error-banner"
-          className="mb-3.5 p-3.5 rounded-xl bg-red-50 border-2 border-red-200 text-red-800 text-xs sm:text-sm flex items-start gap-2 shadow-2xs animate-shake"
+          className="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm flex items-start gap-2 shadow-2xs animate-shake"
         >
           <AlertCircle className="w-4.5 h-4.5 text-red-600 shrink-0 mt-0.5" />
           <div className="leading-relaxed font-bold">{submitError}</div>
@@ -302,202 +312,211 @@ export const OrderForm: React.FC<OrderFormProps> = ({
       )}
 
       {/* Form Fields */}
-      <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+        {/* SECTION 1: Custom Fields (if available) */}
         {customFields.length > 0 && (
-          <>
-            <div className="flex items-center gap-2 pb-1">
-              <span className="h-5 w-1 shrink-0 rounded-full bg-[#A67C3D]" />
-              <h4 className="text-sm font-black text-ink">أكمل تفاصيل الطلب</h4>
+          <div className="space-y-3 p-3.5 sm:p-4 rounded-2xl bg-bone-light/60 border border-warm-border/70">
+            {/* Header: Clear & Prominent */}
+            <div className="flex items-center gap-2 pb-1 border-b border-warm-border/50">
+              <div className="w-6 h-6 rounded-lg bg-brass/20 text-walnut flex items-center justify-center shrink-0">
+                <Sparkles className="w-3.5 h-3.5 text-walnut" />
+              </div>
+              <h4 className="text-sm sm:text-base font-black text-ink">أكمل تفاصيل الطلب</h4>
             </div>
 
-            {customFields.map((field) => (
-              <div key={field.id} className="group">
-                <label
-                  htmlFor={`custom-field-${field.id}`}
-                  className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-[#8B5E3C]"
-                >
-                  {field.field_name}
-                  {field.required && <span className="text-[#8B5E3C] font-black"> *</span>}
-                </label>
+            <div className="space-y-3 pt-1">
+              {customFields.map((field) => (
+                <div key={field.id} className="group">
+                  <label
+                    htmlFor={`custom-field-${field.id}`}
+                    className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-walnut"
+                  >
+                    {field.field_name}
+                    {field.required && <span className="text-walnut font-black"> *</span>}
+                  </label>
 
-                {field.field_type === 'select' ? (
-                  <div className="relative">
-                    <select
+                  {field.field_type === 'select' ? (
+                    <div className="relative">
+                      <select
+                        id={`custom-field-${field.id}`}
+                        required={field.required}
+                        value={customFieldValues[field.id] || ''}
+                        onFocus={handleInputFocus}
+                        onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
+                        className={`w-full h-12 sm:h-13 bg-white hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-4 pl-10 border-2 border-warm-border/80 focus:bg-white focus:border-walnut focus:ring-4 focus:ring-walnut/15 transition-all outline-none shadow-2xs appearance-none cursor-pointer`}
+                      >
+                        <option value="" disabled>
+                          {field.placeholder || `اختر ${field.field_name}`}
+                        </option>
+                        {(field.options || '')
+                          .split(/[,،]/)
+                          .map((opt) => opt.trim())
+                          .filter(Boolean)
+                          .map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                      </select>
+                      <ChevronDown className="w-5 h-5 text-ink-muted group-focus-within:text-walnut transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    </div>
+                  ) : (
+                    <input
                       id={`custom-field-${field.id}`}
+                      type="text"
                       required={field.required}
                       value={customFieldValues[field.id] || ''}
                       onFocus={handleInputFocus}
                       onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
-                      className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-4 pl-10 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs appearance-none cursor-pointer`}
-                    >
-                      <option value="" disabled>
-                        {field.placeholder || `اختر ${field.field_name}`}
-                      </option>
-                      {(field.options || '')
-                        .split(/[,،]/)
-                        .map((opt) => opt.trim())
-                        .filter(Boolean)
-                        .map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                    </select>
-                    <ChevronDown className="w-5 h-5 text-[#8A7560] group-focus-within:text-[#8B5E3C] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  </div>
-                ) : (
-                  <input
-                    id={`custom-field-${field.id}`}
-                    type="text"
-                    required={field.required}
-                    value={customFieldValues[field.id] || ''}
-                    onFocus={handleInputFocus}
-                    onChange={(e) => handleCustomFieldChange(field.id, e.target.value)}
-                    placeholder={field.placeholder || ''}
-                    className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl px-4 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs placeholder:text-[#B4A48C] placeholder:font-normal`}
-                  />
-                )}
-              </div>
-            ))}
-
-            <div className="h-px w-full bg-gradient-to-l from-[#D8C6A6] via-[#D8C6A6] to-transparent" />
-          </>
-        )}
-
-                {customFields.length > 0 ? (
-          <div className="flex items-center gap-2 pb-1">
-            <span className="h-5 w-1 shrink-0 rounded-full bg-[#8B5E3C]" />
-            <h4 className="text-sm font-black text-ink">معلومات التوصيل</h4>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2 pb-1">
-            <span className="h-5 w-1 shrink-0 rounded-full bg-[#8B5E3C]" />
-            <h4 className="text-sm font-black text-ink">يرجى إدخال معلوماتك لإكمال الطلب</h4>
-          </div>
-        )}
-
-        {/* Full Name */}
-        <div className="group">
-          <label htmlFor="cus_name" className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-[#8B5E3C]">
-            الاسم الكامل <span className="text-[#8B5E3C] font-black">*</span>
-          </label>
-          <div className="relative">
-            {/* ⚠️ لا تُغيّر text-base هنا إلى text-sm أو حجم متغيّر بالموبايل — يُفعّل تكبير الشاشة التلقائي بـ Safari/iOS */}
-            <input
-              id="cus_name"
-              name="cus_name"
-              type="text"
-              required
-              value={name}
-              onFocus={handleInputFocus}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="اكتب اسمك هنا"
-              className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-4 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs placeholder:text-[#B4A48C] placeholder:font-normal`}
-            />
-            <User className="w-5 h-5 text-[#8B5E3C] group-focus-within:text-[#6B4226] transition-colors absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          </div>
-        </div>
-
-        {/* Phone Number */}
-        <div className="group">
-          <label htmlFor="cus_num1" className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-[#8B5E3C]">
-            رقم الهاتف <span className="text-[#8B5E3C] font-black">*</span>
-          </label>
-          <div className="relative">
-            {/* ⚠️ لا تُغيّر text-base هنا إلى text-sm أو حجم متغيّر بالموبايل — يُفعّل تكبير الشاشة التلقائي بـ Safari/iOS */}
-            <input
-              id="cus_num1"
-              name="cus_num1"
-              type="tel"
-              required
-              dir="ltr"
-              maxLength={11}
-              value={phone}
-              onFocus={handleInputFocus}
-              onChange={(e) => {
-                const converted = normalizeDigits(e.target.value).slice(0, 11);
-                setPhone(converted);
-                if (phoneError) setPhoneError(null);
-              }}
-              onBlur={handlePhoneBlur}
-              placeholder="07XXXXXXXXX"
-              className={`w-full h-12 sm:h-13 text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pl-11 pr-4 border-2 transition-all outline-none font-mono shadow-xs placeholder:text-[#B4A48C] placeholder:font-sans ${
-                phoneError
-                  ? 'bg-red-50/50 border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-100'
-                  : 'bg-[#FBF6EC] hover:bg-surface border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15'
-              }`}
-            />
-            <Phone className={`w-5 h-5 transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${phoneError ? 'text-red-500' : 'text-[#8B5E3C] group-focus-within:text-[#6B4226]'}`} />
-          </div>
-          {phoneError && (
-            <p className="text-xs sm:text-sm text-red-600 mt-1.5 font-bold flex items-center gap-1.5">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{phoneError}</span>
-            </p>
-          )}
-        </div>
-
-        {/* Governorate Select */}
-        <div className="group">
-          <label htmlFor="capetel" className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-[#8B5E3C]">
-            المحافظة <span className="text-[#8B5E3C] font-black">*</span>
-          </label>
-          <div className="relative">
-            {/* ⚠️ لا تُغيّر text-base هنا إلى text-sm أو حجم متغيّر بالموبايل — يُفعّل تكبير الشاشة التلقائي بـ Safari/iOS */}
-            <select
-              id="capetel"
-              name="capetel"
-              required
-              value={governorate}
-              onFocus={handleInputFocus}
-              onChange={(e) => setGovernorate(e.target.value)}
-              className={`w-full h-12 sm:h-13 ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-11 border-2 border-[#D8C6A6]/90 hover:bg-surface focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none appearance-none cursor-pointer shadow-xs ${
-                governorate ? 'bg-surface text-ink' : 'bg-[#FBF6EC] text-[#8A7560]'
-              }`}
-            >
-              <option value="" disabled className="text-[#B4A48C]">
-                حدد المحافظة
-              </option>
-              {IRAQ_GOVERNORATES.map((gov) => (
-                <option key={gov} value={gov} className="text-ink font-bold py-1">
-                  {gov}
-                </option>
+                      placeholder={field.placeholder || ''}
+                      className={`w-full h-12 sm:h-13 bg-white hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl px-4 border-2 border-warm-border/80 focus:bg-white focus:border-walnut focus:ring-4 focus:ring-walnut/15 transition-all outline-none shadow-2xs placeholder:text-ink-muted/70 placeholder:font-normal`}
+                    />
+                  )}
+                </div>
               ))}
-            </select>
-            <MapPin className="w-5 h-5 text-[#8B5E3C] group-focus-within:text-[#6B4226] transition-colors absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <ChevronDown className="w-5 h-5 text-[#8A7560] group-focus-within:text-[#8B5E3C] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            </div>
           </div>
-        </div>
+        )}
 
-        {/* Address */}
-        <div className="group">
-          <label htmlFor="address" className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-[#8B5E3C]">
-            العنوان بالتفصيل <span className="text-[#8B5E3C] font-black">*</span>
-          </label>
-          <div className="relative">
-            {/* ⚠️ لا تُغيّر text-base هنا إلى text-sm أو حجم متغيّر بالموبايل — يُفعّل تكبير الشاشة التلقائي بـ Safari/iOS */}
-            <input
-              id="address"
-              name="address"
-              type="text"
-              required
-              value={address}
-              onFocus={handleInputFocus}
-              onChange={(e) => setAddress(e.target.value)}
-              placeholder="المدينة / المنطقة / أقرب نقطة دالة"
-              className={`w-full h-12 sm:h-13 bg-[#FBF6EC] hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-4 border-2 border-[#D8C6A6]/90 focus:bg-surface focus:border-[#8B5E3C] focus:ring-4 focus:ring-[#8B5E3C]/15 transition-all outline-none shadow-xs placeholder:text-[#B4A48C] placeholder:font-normal`}
-            />
-            <MapPin className="w-5 h-5 text-[#8B5E3C] group-focus-within:text-[#6B4226] transition-colors absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        {/* SECTION 2: Delivery Information */}
+        <div className="space-y-3.5 p-3.5 sm:p-4 rounded-2xl bg-bone-light/60 border border-warm-border/70">
+          {/* Header: Clear & Prominent */}
+          <div className="flex items-center gap-2 pb-1 border-b border-warm-border/50">
+            <div className="w-6 h-6 rounded-lg bg-walnut/15 text-walnut flex items-center justify-center shrink-0">
+              <Truck className="w-3.5 h-3.5 text-walnut" />
+            </div>
+            {customFields.length > 0 ? (
+              <h4 className="text-sm sm:text-base font-black text-ink">معلومات التوصيل</h4>
+            ) : (
+              <h4 className="text-sm sm:text-base font-black text-ink">يرجى إدخال معلوماتك لإكمال الطلب</h4>
+            )}
+          </div>
+
+          <div className="space-y-3.5 pt-1">
+            {/* Full Name */}
+            <div className="group">
+              <label htmlFor="cus_name" className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-walnut">
+                الاسم الكامل <span className="text-walnut font-black">*</span>
+              </label>
+              <div className="relative">
+                {/* ⚠️ لا تُغيّر text-base هنا إلى text-sm أو حجم متغيّر بالموبايل — يُفعّل تكبير الشاشة التلقائي بـ Safari/iOS */}
+                <input
+                  id="cus_name"
+                  name="cus_name"
+                  type="text"
+                  required
+                  value={name}
+                  onFocus={handleInputFocus}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="اكتب اسمك هنا"
+                  className={`w-full h-12 sm:h-13 bg-white hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-4 border-2 border-warm-border/80 focus:bg-white focus:border-walnut focus:ring-4 focus:ring-walnut/15 transition-all outline-none shadow-2xs placeholder:text-ink-muted/70 placeholder:font-normal`}
+                />
+                <User className="w-5 h-5 text-walnut group-focus-within:text-walnut-dark transition-colors absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              </div>
+            </div>
+
+            {/* Phone Number */}
+            <div className="group">
+              <label htmlFor="cus_num1" className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-walnut">
+                رقم الهاتف <span className="text-walnut font-black">*</span>
+              </label>
+              <div className="relative">
+                {/* ⚠️ لا تُغيّر text-base هنا إلى text-sm أو حجم متغيّر بالموبايل — يُفعّل تكبير الشاشة التلقائي بـ Safari/iOS */}
+                <input
+                  id="cus_num1"
+                  name="cus_num1"
+                  type="tel"
+                  required
+                  dir="ltr"
+                  maxLength={11}
+                  value={phone}
+                  onFocus={handleInputFocus}
+                  onChange={(e) => {
+                    const converted = normalizeDigits(e.target.value).slice(0, 11);
+                    setPhone(converted);
+                    if (phoneError) setPhoneError(null);
+                  }}
+                  onBlur={handlePhoneBlur}
+                  placeholder="07XXXXXXXXX"
+                  className={`w-full h-12 sm:h-13 text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pl-11 pr-4 border-2 transition-all outline-none font-mono shadow-2xs placeholder:text-ink-muted/70 placeholder:font-sans ${
+                    phoneError
+                      ? 'bg-red-50/50 border-red-400 focus:border-red-500 focus:ring-4 focus:ring-red-100'
+                      : 'bg-white hover:bg-surface border-warm-border/80 focus:bg-white focus:border-walnut focus:ring-4 focus:ring-walnut/15'
+                  }`}
+                />
+                <Phone className={`w-5 h-5 transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${phoneError ? 'text-red-500' : 'text-walnut group-focus-within:text-walnut-dark'}`} />
+              </div>
+              {phoneError && (
+                <p className="text-xs sm:text-sm text-red-600 mt-1.5 font-bold flex items-center gap-1.5">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{phoneError}</span>
+                </p>
+              )}
+            </div>
+
+            {/* Governorate Select */}
+            <div className="group">
+              <label htmlFor="capetel" className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-walnut">
+                المحافظة <span className="text-walnut font-black">*</span>
+              </label>
+              <div className="relative">
+                {/* ⚠️ لا تُغيّر text-base هنا إلى text-sm أو حجم متغيّر بالموبايل — يُفعّل تكبير الشاشة التلقائي بـ Safari/iOS */}
+                <select
+                  id="capetel"
+                  name="capetel"
+                  required
+                  value={governorate}
+                  onFocus={handleInputFocus}
+                  onChange={(e) => setGovernorate(e.target.value)}
+                  className={`w-full h-12 sm:h-13 ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-11 border-2 border-warm-border/80 hover:bg-surface focus:bg-white focus:border-walnut focus:ring-4 focus:ring-walnut/15 transition-all outline-none appearance-none cursor-pointer shadow-2xs ${
+                    governorate ? 'bg-white text-ink' : 'bg-white text-ink-muted'
+                  }`}
+                >
+                  <option value="" disabled className="text-ink-muted">
+                    حدد المحافظة
+                  </option>
+                  {IRAQ_GOVERNORATES.map((gov) => (
+                    <option key={gov} value={gov} className="text-ink font-bold py-1">
+                      {gov}
+                    </option>
+                  ))}
+                </select>
+                <MapPin className="w-5 h-5 text-walnut group-focus-within:text-walnut-dark transition-colors absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <ChevronDown className="w-5 h-5 text-ink-muted group-focus-within:text-walnut transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              </div>
+            </div>
+
+            {/* Address */}
+            <div className="group">
+              <label htmlFor="address" className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-walnut">
+                العنوان بالتفصيل <span className="text-walnut font-black">*</span>
+              </label>
+              <div className="relative">
+                {/* ⚠️ لا تُغيّر text-base هنا إلى text-sm أو حجم متغيّر بالموبايل — يُفعّل تكبير الشاشة التلقائي بـ Safari/iOS */}
+                <input
+                  id="address"
+                  name="address"
+                  type="text"
+                  required
+                  value={address}
+                  onFocus={handleInputFocus}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="المدينة / المنطقة / أقرب نقطة دالة"
+                  className={`w-full h-12 sm:h-13 bg-white hover:bg-surface text-ink ${INPUT_TEXT_SIZE} font-bold rounded-xl pr-11 pl-4 border-2 border-warm-border/80 focus:bg-white focus:border-walnut focus:ring-4 focus:ring-walnut/15 transition-all outline-none shadow-2xs placeholder:text-ink-muted/70 placeholder:font-normal`}
+                />
+                <MapPin className="w-5 h-5 text-walnut group-focus-within:text-walnut-dark transition-colors absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Big CTA Submit Button */}
-        <div className="pt-2.5 sm:pt-3 space-y-2.5">
+        <div className="pt-2 space-y-2.5">
           <button
             type="submit"
             id="submit-order-btn"
             disabled={isSubmitting}
-            className="w-full py-3.5 sm:py-4 px-6 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#6B4226] via-[#8B5E3C] to-[#6B4226] hover:from-[#52321C] hover:via-[#6B4226] hover:to-[#52321C] active:scale-[0.99] text-white font-black text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-md shadow-[#6B4226]/25 hover:shadow-lg hover:shadow-[#6B4226]/35 transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer animate-gentle-pulse"
+            className="w-full py-3.5 sm:py-4 px-6 rounded-xl sm:rounded-2xl bg-gradient-to-r from-walnut-dark via-walnut to-walnut-dark hover:from-ink hover:via-walnut-dark hover:to-ink active:scale-[0.99] text-white font-black text-base sm:text-lg flex items-center justify-center gap-2.5 shadow-md shadow-walnut/25 hover:shadow-lg hover:shadow-walnut/35 transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer animate-gentle-pulse"
           >
             {isSubmitting ? (
               <>
@@ -515,20 +534,20 @@ export const OrderForm: React.FC<OrderFormProps> = ({
           {/* Under-Button Quick Info: Price on Right, Free Delivery on Left */}
           <div
             id="order-bottom-summary"
-            className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-bone-light border border-warm-border/90 text-xs sm:text-sm font-bold text-[#4A3624] shadow-2xs gap-2 min-w-0"
+            className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-bone-light border border-warm-border text-xs sm:text-sm font-bold text-ink shadow-2xs gap-2 min-w-0"
           >
             {/* Total Price on the Right side */}
             <div className="flex items-baseline gap-1 text-ink shrink-0">
-              <span className="text-[#8A7560] text-xs font-semibold">المبلغ:</span>
-              <span className="text-[#6B4226] font-black text-xs sm:text-sm md:text-base">
+              <span className="text-ink-muted text-xs font-semibold">المبلغ:</span>
+              <span className="text-walnut-dark font-black text-xs sm:text-sm md:text-base">
                 {totalPrice.toLocaleString('en-US')}
               </span>
-              <span className="text-[10px] sm:text-xs font-bold text-[#6B5744]">د.ع</span>
+              <span className="text-[10px] sm:text-xs font-bold text-ink-muted">د.ع</span>
             </div>
 
             {/* Free Delivery on the Left side */}
-            <div className="flex items-center gap-1.5 text-[#6B4226] font-black shrink-0">
-              <Truck className="w-4 h-4 text-[#8B5E3C] shrink-0" />
+            <div className="flex items-center gap-1.5 text-walnut-dark font-black shrink-0">
+              <Truck className="w-4 h-4 text-walnut shrink-0" />
               <span className="text-xs sm:text-sm">التوصيل مجاني</span>
             </div>
           </div>
@@ -539,3 +558,4 @@ export const OrderForm: React.FC<OrderFormProps> = ({
 };
 
 export default OrderForm;
+

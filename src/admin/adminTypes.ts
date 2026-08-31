@@ -38,6 +38,7 @@ export interface AdminProductBundle {
   product_id: number;
   quantity: number;
   price: number;
+  title: string | null; // نص العرض المساعد
   sort_order: number;
 }
 

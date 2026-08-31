@@ -29,7 +29,7 @@ export const FunnelSteps: React.FC = () => {
         <h2 className="text-lg sm:text-xl font-extrabold text-ink mb-1">
           كيفية الطلب بخطوات سهلة وبسيطة
         </h2>
-        <p className="text-xs text-[#8A7560]">
+        <p className="text-xs text-ink-muted">
           لا حاجة لأي بطاقة بنكية أو دفع مسبق — الدفع عند الاستلام بعد المعاينة
         </p>
       </div>
@@ -40,19 +40,19 @@ export const FunnelSteps: React.FC = () => {
           return (
             <div
               key={idx}
-              className="relative p-5 rounded-2xl bg-[#F8F1E4] border border-[#E4D6BE] flex flex-col items-center text-center group hover:bg-surface hover:border-[#8B5E3C] transition-all"
+              className="relative p-5 rounded-2xl bg-bone-light border border-warm-border flex flex-col items-center text-center group hover:bg-surface hover:border-walnut transition-all"
             >
               {/* Step Number Badge */}
-              <div className="absolute -top-3 right-5 w-7 h-7 rounded-full bg-[#8B5E3C] text-white text-xs font-black flex items-center justify-center border-2 border-white shadow-2xs">
+              <div className="absolute -top-3 right-5 w-7 h-7 rounded-full bg-walnut text-white text-xs font-black flex items-center justify-center border-2 border-surface shadow-2xs">
                 {s.num}
               </div>
 
-              <div className="w-12 h-12 rounded-xl bg-surface text-[#8B5E3C] flex items-center justify-center mb-3 shadow-2xs group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-xl bg-surface text-walnut flex items-center justify-center mb-3 shadow-2xs group-hover:scale-110 transition-transform">
                 <Icon className="w-6 h-6" />
               </div>
 
               <h3 className="font-extrabold text-sm text-ink mb-1.5">{s.title}</h3>
-              <p className="text-xs text-[#6B5744] leading-relaxed">{s.desc}</p>
+              <p className="text-xs text-ink-muted leading-relaxed">{s.desc}</p>
             </div>
           );
         })}

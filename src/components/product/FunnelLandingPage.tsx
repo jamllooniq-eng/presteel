@@ -63,9 +63,9 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
     : null;
 
   return (
-    <div className="min-h-screen bg-surface text-ink font-['Cairo',sans-serif] flex flex-col selection:bg-[#8B5E3C] selection:text-white">
+    <div className="min-h-screen bg-surface text-ink font-['Cairo',sans-serif] flex flex-col selection:bg-walnut selection:text-white">
       {/* 1. High-Converting Funnel Minimal Header */}
-      <FunnelHeader onScrollToOrder={scrollToOrder} />
+      <FunnelHeader onScrollToOrder={scrollToOrder} onBackToHome={onBackToHome} />
 
       {/* Main Funnel Landing Content */}
       <main className="flex-1 min-w-0">
@@ -74,51 +74,50 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
           {/* Two-Column Section on Desktop (lg:), Sequential on Mobile/Tablet */}
           <div className="flex flex-col lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start min-w-0">
             
-            {/* Column 1 (Gallery, Title, Price & Delivery, and Description Box on desktop / below form) */}
-            <div className="lg:col-span-7 space-y-3.5 sm:space-y-4 min-w-0">
-              {/* 1. Product Image / Gallery */}
+            {/* Column 1 (Gallery, Title, Price Card, and Description Box) */}
+            <div className="lg:col-span-7 space-y-4 min-w-0">
+              {/* Product Image / Gallery */}
               <ProductGallery
                 images={product.images}
                 mainImage={product.image}
                 title={product.title}
               />
 
-              {/* 2. Product Title Directly Under Image */}
-              <div className="pt-1 min-w-0">
+              {/* 3. Product Title Directly Under Image */}
+              <div className="pt-0.5 min-w-0">
                 <h1
                   id="product-title-heading"
-                  className="text-lg sm:text-2xl md:text-3xl font-black text-ink leading-snug tracking-tight break-words"
+                  className="text-xl sm:text-2xl md:text-3xl font-black text-ink leading-snug tracking-tight break-words text-right"
                 >
                   {product.title}
                 </h1>
               </div>
 
-              {/* 3. Soft, Clear Price & Delivery Row Directly Under Title */}
+              {/* 4. Elegant Single-Line Luxury Price & Shipping Card (Directly Under Image & Title) */}
               <div
-                id="product-price-banner"
-                className="py-1 px-0.5 flex items-center justify-start gap-2.5 sm:gap-3.5 flex-wrap min-w-0"
+                id="product-price-card"
+                className="bg-white/80 backdrop-blur-xs border border-warm-border/80 rounded-xl px-4 py-3 min-w-0 shadow-2xs transition-all hover:border-walnut/20"
               >
-                {/* Price Display */}
-                <div className="flex items-baseline gap-1.5 shrink-0">
-                  <span className="text-sm sm:text-base font-bold text-[#6B5744]">
-                    السعر:
-                  </span>
-                  <span className="text-2xl sm:text-3xl font-black text-[#5C381E] tracking-tight font-display">
-                    {product.price.toLocaleString('en-US')}
-                  </span>
-                  <span className="text-sm sm:text-base font-bold text-[#7A5538]">
-                    د.ع
-                  </span>
-                </div>
+                <div className="flex items-center justify-between gap-3">
+                  {/* Clean, Soft Price Block (Without discount/strikethrough) */}
+                  <div className="flex items-baseline gap-1.5 shrink-0">
+                    <span className="text-2xl sm:text-3xl font-black text-walnut-dark tracking-tight font-display">
+                      {product.price.toLocaleString('en-US')}
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold text-ink-muted">
+                      د.ع
+                    </span>
+                  </div>
 
-                {/* Delivery Badge */}
-                <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#5C381E] bg-[#7A5538]/10 px-2.5 py-1 rounded-lg shrink-0">
-                  <Truck className="w-4 h-4 text-[#7A5538] shrink-0" />
-                  <span>شامل التوصيل</span>
+                  {/* Minimalist, Clean Shipping Badge */}
+                  <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50/90 border border-emerald-200/60 px-3 py-1.5 rounded-lg shrink-0">
+                    <Truck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>شامل التوصيل</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Description Box (Hidden on mobile here, placed below order form for clean sequential order) */}
+              {/* 5. Description Box (Hidden on mobile here, placed below order form for clean flow) */}
               <div className="hidden lg:block">
                 <ProductDetailsBox
                   title=""
@@ -175,10 +174,10 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
       />
 
       {/* Balanced, Clean & Concise Funnel Footer */}
-      <footer id="funnel-footer" className="bg-bone-light/90 border-t border-warm-border/80 pt-8 pb-28 md:pb-10 mt-12 text-[#6B5744]">
+      <footer id="funnel-footer" className="bg-bone-light/90 border-t border-warm-border pt-8 pb-28 md:pb-10 mt-12 text-ink-muted">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           {/* Top Row: Brand & Quick Trust Badges in a centered, balanced layout */}
-          <div className="flex flex-col items-center justify-center gap-5 pb-5 border-b border-warm-border/70 text-center">
+          <div className="flex flex-col items-center justify-center gap-5 pb-5 border-b border-warm-border text-center">
             {/* Brand (English Only, Centered & Stylized) */}
             <button
               type="button"
@@ -186,23 +185,23 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
               className="inline-flex flex-col items-center justify-center cursor-pointer group focus:outline-none transition-all active:scale-98 text-center"
               title="PRESTEEL - العودة للرئيسية"
             >
-              <span className="font-display text-2xl sm:text-3xl tracking-[0.18em] text-ink group-hover:text-[#8B5E3C] transition-colors uppercase">
+              <span className="font-display text-2xl sm:text-3xl font-black tracking-[0.18em] text-ink group-hover:text-walnut transition-colors uppercase">
                 PRESTEEL
               </span>
-              <span className="text-[11px] text-[#B4A48C] font-medium mt-1">تسوق موثوق ومباشر في العراق 🇮🇶</span>
+              <span className="text-[11px] text-ink-muted font-medium mt-1">تسوق موثوق ومباشر في العراق 🇮🇶</span>
             </button>
 
             {/* Concise Trust Badges */}
-            <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap justify-center text-xs text-[#4A3624]">
-              <div className="flex items-center gap-1.5 bg-surface border border-warm-border/80 px-3 py-1.5 rounded-xl shadow-2xs">
-                <Truck className="w-3.5 h-3.5 text-[#8B5E3C]" />
+            <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap justify-center text-xs text-ink">
+              <div className="flex items-center gap-1.5 bg-surface border border-warm-border px-3 py-1.5 rounded-xl shadow-2xs">
+                <Truck className="w-3.5 h-3.5 text-walnut" />
                 <span className="font-semibold text-xs">توصيل سريع</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-surface border border-warm-border/80 px-3 py-1.5 rounded-xl shadow-2xs">
+              <div className="flex items-center gap-1.5 bg-surface border border-warm-border px-3 py-1.5 rounded-xl shadow-2xs">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                 <span className="font-semibold text-xs">معاينة قبل الدفع</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-surface border border-warm-border/80 px-3 py-1.5 rounded-xl shadow-2xs">
+              <div className="flex items-center gap-1.5 bg-surface border border-warm-border px-3 py-1.5 rounded-xl shadow-2xs">
                 <Banknote className="w-3.5 h-3.5 text-amber-600" />
                 <span className="font-semibold text-xs">دفع عند الاستلام</span>
               </div>
@@ -210,44 +209,44 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
           </div>
 
           {/* Middle Row: Policy Navigation */}
-          <div className="py-3.5 flex items-center justify-center gap-2 sm:gap-4 flex-wrap text-xs text-[#8A7560] font-medium">
+          <div className="py-3.5 flex items-center justify-center gap-2 sm:gap-4 flex-wrap text-xs text-ink-muted font-medium">
             <button
               type="button"
               onClick={() => onOpenPolicy('about')}
-              className="hover:text-[#8B5E3C] transition-colors cursor-pointer py-1"
+              className="hover:text-walnut transition-colors cursor-pointer py-1"
             >
               من نحن
             </button>
-            <span className="text-gray-300 select-none">•</span>
+            <span className="text-warm-border select-none">•</span>
             <button
               type="button"
               onClick={() => onOpenPolicy('returns')}
-              className="hover:text-[#8B5E3C] transition-colors cursor-pointer py-1"
+              className="hover:text-walnut transition-colors cursor-pointer py-1"
             >
               سياسة الاسترجاع والاستبدال
             </button>
-            <span className="text-gray-300 select-none">•</span>
+            <span className="text-warm-border select-none">•</span>
             <button
               type="button"
               onClick={() => onOpenPolicy('terms')}
-              className="hover:text-[#8B5E3C] transition-colors cursor-pointer py-1"
+              className="hover:text-walnut transition-colors cursor-pointer py-1"
             >
               الشروط والأحكام
             </button>
-            <span className="text-gray-300 select-none">•</span>
+            <span className="text-warm-border select-none">•</span>
             <button
               type="button"
               onClick={() => onOpenPolicy('privacy')}
-              className="hover:text-[#8B5E3C] transition-colors cursor-pointer py-1"
+              className="hover:text-walnut transition-colors cursor-pointer py-1"
             >
               سياسة الخصوصية
             </button>
           </div>
 
           {/* Bottom Copyright & Guarantee note */}
-          <div className="pt-3 border-t border-warm-border/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#B4A48C] text-center sm:text-right">
-            <p>جميع الحقوق محفوظة © {new Date().getFullYear()} <span className="text-[#6B5744] font-semibold">برستيل</span></p>
-            <p className="flex items-center justify-center gap-1.5 text-[#8A7560] font-medium">
+          <div className="pt-3 border-t border-warm-border flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-ink-muted text-center sm:text-right">
+            <p>جميع الحقوق محفوظة © {new Date().getFullYear()} <span className="text-ink font-semibold">برستيل</span></p>
+            <p className="flex items-center justify-center gap-1.5 text-ink-muted font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
               <span>تسوق آمن ومباشر 100% في العراق</span>
             </p>

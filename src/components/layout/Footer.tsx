@@ -14,7 +14,7 @@ export const Footer: React.FC<FooterProps> = ({
   onResetToHome,
 }) => {
   return (
-    <footer id="main-footer" className="bg-surface border-t border-[#E4D6BE] pt-12 pb-24 md:pb-8 mt-16 text-ink">
+    <footer id="main-footer" className="bg-surface border-t border-warm-border pt-12 pb-24 md:pb-8 mt-16 text-ink">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* Store Info */}
@@ -25,15 +25,15 @@ export const Footer: React.FC<FooterProps> = ({
               className="flex items-center gap-2 cursor-pointer text-right group focus:outline-none transition-all"
               title="العودة للرئيسية"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#8B5E3C] text-white flex items-center justify-center transition-transform group-hover:scale-105">
+              <div className="w-8 h-8 rounded-lg bg-walnut text-white flex items-center justify-center transition-transform group-hover:scale-105">
                 <ShoppingBag className="w-4 h-4" />
               </div>
-              <span className="text-xl font-bold group-hover:text-[#8B5E3C] transition-colors">برستيل</span>
+              <span className="text-xl font-bold group-hover:text-walnut transition-colors">برستيل</span>
             </button>
-            <p className="text-xs text-[#6B5744] leading-relaxed">
+            <p className="text-xs text-ink-muted leading-relaxed">
               متجرك الموثوق في العراق لأفضل المنتجات والأجهزة المبتكرة. تجربة تسوق مباشرة، سريعة، وبدون تعقيد مع ضمان المعاينة قبل الدفع.
             </p>
-            <div className="pt-2 text-xs text-[#8A7560] font-medium">
+            <div className="pt-2 text-xs text-ink-muted/80 font-medium">
               توصيل لجميع محافظات العراق الـ 18
             </div>
           </div>
@@ -41,15 +41,15 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Quick Links */}
           <div>
             <h3 className="text-sm font-bold text-ink mb-3.5 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#8B5E3C]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-walnut"></span>
               <span>روابط سريعة</span>
             </h3>
-            <ul className="space-y-2 text-xs text-[#6B5744]">
+            <ul className="space-y-2 text-xs text-ink-muted">
               <li>
                 <button
                   type="button"
                   onClick={onResetToHome}
-                  className="hover:text-[#8B5E3C] transition-colors cursor-pointer"
+                  className="hover:text-walnut transition-colors cursor-pointer"
                 >
                   الرئيسية
                 </button>
@@ -67,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({
                       document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
                     }
                   }}
-                  className="hover:text-[#8B5E3C] transition-colors cursor-pointer"
+                  className="hover:text-walnut transition-colors cursor-pointer"
                 >
                   جميع المنتجات
                 </button>
@@ -76,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenPolicy('about')}
-                  className="hover:text-[#8B5E3C] transition-colors cursor-pointer"
+                  className="hover:text-walnut transition-colors cursor-pointer"
                 >
                   من نحن
                 </button>
@@ -87,14 +87,14 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Policies */}
           <div>
             <h3 className="text-sm font-bold text-ink mb-3.5 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#8B5E3C]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-walnut"></span>
               <span>السياسات والضمان</span>
             </h3>
-            <ul className="space-y-2 text-xs text-[#6B5744]">
+            <ul className="space-y-2 text-xs text-ink-muted">
               <li>
                 <button
                   onClick={() => onOpenPolicy('returns')}
-                  className="hover:text-[#8B5E3C] transition-colors cursor-pointer"
+                  className="hover:text-walnut transition-colors cursor-pointer"
                 >
                   الاستبدال والاسترجاع
                 </button>
@@ -102,7 +102,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onOpenPolicy('privacy')}
-                  className="hover:text-[#8B5E3C] transition-colors cursor-pointer"
+                  className="hover:text-walnut transition-colors cursor-pointer"
                 >
                   سياسة الخصوصية
                 </button>
@@ -110,7 +110,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onOpenPolicy('terms')}
-                  className="hover:text-[#8B5E3C] transition-colors cursor-pointer"
+                  className="hover:text-walnut transition-colors cursor-pointer"
                 >
                   الشروط والأحكام
                 </button>
@@ -121,24 +121,24 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Guarantees */}
           <div className="space-y-3">
             <h3 className="text-sm font-bold text-ink mb-3.5 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#8B5E3C]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-walnut"></span>
               <span>ضمانات المتجر</span>
             </h3>
-            <div className="space-y-2 text-xs text-[#6B5744]">
+            <div className="space-y-2 text-xs text-ink-muted">
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#8B5E3C] shrink-0" />
+                <Truck className="w-4 h-4 text-walnut shrink-0" />
                 <span>شحن مجاني لكل المحافظات</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#8B5E3C] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-walnut shrink-0" />
                 <span>الدفع عند الاستلام والمعاينة</span>
               </div>
               <div className="flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 text-[#8B5E3C] shrink-0" />
+                <RefreshCw className="w-4 h-4 text-walnut shrink-0" />
                 <span>استبدال فوري عند وجود عيب مصنعي</span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#8B5E3C] shrink-0" />
+                <Clock className="w-4 h-4 text-walnut shrink-0" />
                 <span>معالجة وتجهيز فوري للطلبات</span>
               </div>
             </div>
@@ -146,13 +146,13 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Bottom copyright */}
-        <div className="border-t border-[#E4D6BE] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A7560]">
+        <div className="border-t border-warm-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted/80">
           <p>
             © {new Date().getFullYear()}{' '}
             <button
               type="button"
               onClick={onResetToHome}
-              className="font-semibold text-[#4A3624] hover:text-[#8B5E3C] transition-colors cursor-pointer"
+              className="font-semibold text-ink hover:text-walnut transition-colors cursor-pointer"
             >
               برستيل (Presteel)
             </button>
@@ -160,7 +160,7 @@ export const Footer: React.FC<FooterProps> = ({
           </p>
           <p className="flex items-center gap-1">
             <span>تسوق آمن ومباشر</span>
-            <span className="text-[#8B5E3C] font-bold">100%</span>
+            <span className="text-walnut font-bold">100%</span>
           </p>
         </div>
       </div>

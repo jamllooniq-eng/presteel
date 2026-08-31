@@ -104,6 +104,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({ productId, onDone, onC
             id: b.id,
             quantity: b.quantity,
             price: b.price,
+            title: b.title || '',
             sort_order: b.sort_order,
           }))
         );
@@ -230,7 +231,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({ productId, onDone, onC
           placeholder: f.placeholder?.trim() || null,
           field_type: f.field_type,
           options: f.field_type === 'select' ? (f.options?.trim() || null) : null,
-          required: f.required,
+          required: true,
           sort_order: i,
         }));
         const { error: fieldsErr } = await supabase.from('product_fields').insert(rows);
@@ -251,6 +252,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({ productId, onDone, onC
             product_id: savedProductId,
             quantity: b.quantity,
             price: b.price,
+            title: b.title?.trim() || null,
             sort_order: i,
           }));
           const { error: bundlesErr } = await supabase.from('product_bundles').insert(bundleRows);

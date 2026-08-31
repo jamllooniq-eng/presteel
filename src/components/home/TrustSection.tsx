@@ -26,18 +26,18 @@ export const TrustSection: React.FC = () => {
   ];
 
   return (
-    <section id="trust-section" className="py-12 bg-[#F8F1E4] border-t border-b border-[#E4D6BE]">
+    <section id="trust-section" className="py-12 bg-bone-light border-t border-b border-warm-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="engraved-divider max-w-[180px] mx-auto mb-3">
             <span className="engraved-divider-line"></span>
-            <span className="text-[10px] tracking-[0.25em] text-[#A67C3D] font-bold uppercase shrink-0">Presteel</span>
+            <span className="text-[10px] tracking-[0.25em] text-brass font-bold uppercase shrink-0">Presteel</span>
             <span className="engraved-divider-line"></span>
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-2">
+          <h2 className="font-display text-2xl sm:text-3xl font-black text-ink mb-2">
             لماذا يثق بنا آلاف العملاء في العراق؟
           </h2>
-          <p className="text-xs sm:text-sm text-[#6B5744]">
+          <p className="text-xs sm:text-sm text-ink-muted">
             نضمن لك تجربة تسوق سهلة، شفافة، وآمنة من لحظة الطلب حتى الاستلام
           </p>
         </div>
@@ -48,15 +48,15 @@ export const TrustSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="bg-surface p-6 rounded-xl border border-[#E4D6BE] flex flex-col items-start text-right hover:border-[#8B5E3C]/50 transition-colors"
+                className="bg-surface p-6 rounded-2xl border border-warm-border flex flex-col items-start text-right hover:border-walnut/40 transition-colors shadow-2xs hover:shadow-xs"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#8B5E3C]/10 text-[#8B5E3C] flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-xl bg-walnut/10 text-walnut flex items-center justify-center mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-sm font-bold text-ink mb-1.5">
                   {item.title}
                 </h3>
-                <p className="text-xs text-[#8A7560] leading-relaxed">
+                <p className="text-xs text-ink-muted leading-relaxed">
                   {item.desc}
                 </p>
               </div>

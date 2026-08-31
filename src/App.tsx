@@ -374,7 +374,7 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
   // VIEW 1: Success Screen after order completion
   if (orderSuccess) {
     return (
-      <div className="min-h-screen bg-[#FBF7F0] text-ink font-['Cairo',sans-serif]">
+      <div className="min-h-screen bg-bone text-ink font-['Cairo',sans-serif]">
         <TopLoadingBar trigger={navTrigger} />
         <Suspense fallback={null}>
           <LazySuccessView
@@ -396,7 +396,7 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
   // VIEW 2.1: Temporarily Unavailable Screen
   if (isUnavailable) {
     return (
-      <div className="min-h-screen bg-[#FBF7F0] text-ink font-['Cairo',sans-serif]">
+      <div className="min-h-screen bg-bone text-ink font-['Cairo',sans-serif]">
         <TopLoadingBar trigger={navTrigger} />
         <Suspense fallback={null}>
           <LazyProductUnavailableView
@@ -417,7 +417,7 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
   // VIEW 2.2: 404 Not Found Screen (for products or pages)
   if (notFoundState.active) {
     return (
-      <div className="min-h-screen bg-[#FBF7F0] text-ink font-['Cairo',sans-serif]">
+      <div className="min-h-screen bg-bone text-ink font-['Cairo',sans-serif]">
         <TopLoadingBar trigger={navTrigger} />
         <Suspense fallback={null}>
           <LazyNotFoundView
@@ -439,7 +439,7 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
   // VIEW 3: High-Converting Funnel Landing Page (NO general store header or categories navbar)
   if (selectedProduct) {
     return (
-      <div className="min-h-screen bg-[#FBF7F0] text-ink font-['Cairo',sans-serif]">
+      <div className="min-h-screen bg-bone text-ink font-['Cairo',sans-serif]">
         <TopLoadingBar trigger={navTrigger} />
         <FunnelLandingPage
           product={selectedProduct}

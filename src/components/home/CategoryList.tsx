@@ -97,15 +97,15 @@ export const CategoryList: React.FC<CategoryListProps> = ({
             onClick={() => onSelectCategory('')}
             className={`group inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer border ${
               selectedCategory === ''
-                ? 'bg-[#8B5E3C] text-white border-[#8B5E3C] shadow-sm'
-                : 'bg-surface hover:bg-bone-light text-ink border-warm-border/90 hover:border-[#8B5E3C]/40 shadow-2xs'
+                ? 'bg-walnut text-white border-walnut shadow-sm'
+                : 'bg-surface hover:bg-bone-light text-ink border-warm-border hover:border-walnut/40 shadow-2xs'
             }`}
           >
             <div
               className={`w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
                 selectedCategory === ''
-                  ? 'bg-surface/20 text-white'
-                  : 'bg-[#F3E9D8] text-[#8B5E3C] group-hover:bg-[#8B5E3C] group-hover:text-white'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-bone-light text-walnut group-hover:bg-walnut group-hover:text-white'
               }`}
             >
               <LayoutGrid className="w-4 h-4 shrink-0" />
@@ -127,15 +127,15 @@ export const CategoryList: React.FC<CategoryListProps> = ({
                 }}
                 className={`group inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer border ${
                   isSelected
-                    ? 'bg-[#8B5E3C] text-white border-[#8B5E3C] shadow-sm'
-                    : 'bg-surface hover:bg-bone-light text-ink border-warm-border/90 hover:border-[#8B5E3C]/40 shadow-2xs'
+                    ? 'bg-walnut text-white border-walnut shadow-sm'
+                    : 'bg-surface hover:bg-bone-light text-ink border-warm-border hover:border-walnut/40 shadow-2xs'
                 }`}
               >
                 <div
                   className={`w-7 h-7 sm:w-7.5 sm:h-7.5 rounded-lg flex items-center justify-center transition-colors shrink-0 ${
                     isSelected
-                      ? 'bg-surface/20 text-white'
-                      : 'bg-[#F3E9D8] text-[#8B5E3C] group-hover:bg-[#8B5E3C] group-hover:text-white'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-bone-light text-walnut group-hover:bg-walnut group-hover:text-white'
                   }`}
                 >
                   <IconComponent className="w-4 h-4 shrink-0" />
@@ -144,7 +144,7 @@ export const CategoryList: React.FC<CategoryListProps> = ({
                 {typeof cat.count === 'number' && cat.count > 0 && (
                   <span
                     className={`text-[10px] sm:text-xs px-1.5 py-0.5 rounded-full font-medium ${
-                      isSelected ? 'bg-surface/25 text-white' : 'bg-warm-border-light text-[#8A7560]'
+                      isSelected ? 'bg-white/25 text-white' : 'bg-bone-light text-ink-muted'
                     }`}
                   >
                     {cat.count}

@@ -18,7 +18,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
       title: 'سياسة الخصوصية وسرية البيانات',
       icon: ShieldCheck,
       body: (
-        <div className="space-y-4 text-xs sm:text-sm text-[#4A3624] leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-ink-muted leading-relaxed">
           <p>
             نحن في متجر <strong>برستيل</strong> نولي خصوصية بيانات عملائنا في العراق الأهمية القصوى.
           </p>
@@ -41,7 +41,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
       title: 'الشروط والأحكام',
       icon: FileText,
       body: (
-        <div className="space-y-4 text-xs sm:text-sm text-[#4A3624] leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-ink-muted leading-relaxed">
           <h4 className="font-bold text-ink text-sm">1. نظام الطلب والدفع</h4>
           <p>
             جميع الطلبات في متجر <strong>برستيل</strong> تعتمد على نظام الدفع عند الاستلام والمعاينة (Cash on Delivery) بعد فحص المنتج والتأكد منه.
@@ -61,7 +61,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
       title: 'سياسة الاستبدال والاسترجاع والضمان',
       icon: RefreshCw,
       body: (
-        <div className="space-y-4 text-xs sm:text-sm text-[#4A3624] leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-ink-muted leading-relaxed">
           <h4 className="font-bold text-ink text-sm">1. فحص المنتج عند الاستلام</h4>
           <p>
             يحق لكل زبون فحص المنتج ومعاينته أمام مندوب التوصيل قبل دفع أي مبلغ مالي للتأكد من سلامته ومطابقته التامة.
@@ -81,7 +81,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
       title: 'عن متجر برستيل',
       icon: Info,
       body: (
-        <div className="space-y-4 text-xs sm:text-sm text-[#4A3624] leading-relaxed">
+        <div className="space-y-4 text-xs sm:text-sm text-ink-muted leading-relaxed">
           <p>
             <strong>برستيل</strong> هو متجر إلكتروني عراقي متخصص في تقديم أحدث الأجهزة الذكية، الإلكترونيات، الإكسسوارات، والمنتجات المنزلية المبتكرة.
           </p>
@@ -104,19 +104,19 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
     >
       <div
         id="policy-modal-card"
-        className="bg-surface rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 border border-[#E4D6BE] shadow-xl text-right relative"
+        className="bg-surface rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 border border-warm-border shadow-xl text-right relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute left-4 top-4 w-8 h-8 rounded-full bg-[#F8F1E4] hover:bg-gray-200 text-[#6B5744] hover:text-ink flex items-center justify-center cursor-pointer transition-colors"
+          className="absolute left-4 top-4 w-8 h-8 rounded-full bg-bone-light hover:bg-warm-border-light text-ink-muted hover:text-ink flex items-center justify-center cursor-pointer transition-colors"
           aria-label="إغلاق"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-[#E4D6BE]">
-          <div className="w-9 h-9 rounded-xl bg-[#8B5E3C]/10 text-[#8B5E3C] flex items-center justify-center">
+        <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-warm-border">
+          <div className="w-9 h-9 rounded-xl bg-walnut/10 text-walnut flex items-center justify-center">
             <Icon className="w-5 h-5" />
           </div>
           <h3 className="text-base sm:text-lg font-bold text-ink">
@@ -126,10 +126,10 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
 
         {item.body}
 
-        <div className="mt-6 pt-4 border-t border-[#E4D6BE] text-left">
+        <div className="mt-6 pt-4 border-t border-warm-border text-left">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#8B5E3C] hover:bg-[#6B4226] text-white text-xs font-bold transition-colors cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-walnut hover:bg-walnut-dark text-white text-xs font-bold transition-colors cursor-pointer"
           >
             إغلاق
           </button>

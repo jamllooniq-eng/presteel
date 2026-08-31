@@ -38,8 +38,8 @@ export const ProductFAQ: React.FC = () => {
               key={idx}
               className={`rounded-2xl border transition-all duration-200 overflow-hidden bg-surface ${
                 isOpen
-                  ? 'border-[#8B5E3C] shadow-sm shadow-[#8B5E3C]/5'
-                  : 'border-warm-border/90 hover:border-[#D8C6A6] shadow-2xs'
+                  ? 'border-walnut shadow-sm shadow-walnut/5'
+                  : 'border-warm-border hover:border-walnut/40 shadow-2xs'
               }`}
             >
               <button
@@ -52,15 +52,15 @@ export const ProductFAQ: React.FC = () => {
                   <div
                     className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                       isOpen
-                        ? 'bg-[#8B5E3C] text-white shadow-2xs'
-                        : 'bg-[#F3E9D8] text-[#8B5E3C] group-hover:bg-[#8B5E3C]/15'
+                        ? 'bg-walnut text-white shadow-2xs'
+                        : 'bg-bone-light text-walnut group-hover:bg-walnut/15'
                     }`}
                   >
                     <HelpCircle className="w-4.5 h-4.5" />
                   </div>
                   <span
                     className={`text-xs sm:text-sm font-bold transition-colors break-words min-w-0 flex-1 leading-snug ${
-                      isOpen ? 'text-[#6B4226]' : 'text-ink group-hover:text-[#8B5E3C]'
+                      isOpen ? 'text-walnut-dark' : 'text-ink group-hover:text-walnut'
                     }`}
                   >
                     {faq.q}
@@ -70,8 +70,8 @@ export const ProductFAQ: React.FC = () => {
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
                     isOpen
-                      ? 'bg-[#8B5E3C]/10 text-[#8B5E3C] rotate-180'
-                      : 'bg-warm-border-light text-[#B4A48C] group-hover:bg-gray-200/70 group-hover:text-[#6B5744]'
+                      ? 'bg-walnut/10 text-walnut rotate-180'
+                      : 'bg-bone-light text-ink-muted group-hover:bg-warm-border-light group-hover:text-ink'
                   }`}
                 >
                   <ChevronDown className="w-4 h-4" />
@@ -80,7 +80,7 @@ export const ProductFAQ: React.FC = () => {
 
               {isOpen && (
                 <div className="px-4 sm:px-5 pb-4 pt-0">
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-[#FBF6EC] border border-warm-border/90 text-xs sm:text-sm text-[#4A3624] leading-relaxed font-normal">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-bone-light border border-warm-border text-xs sm:text-sm text-ink leading-relaxed font-normal">
                     {faq.a}
                   </div>
                 </div>
