@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { RolemallProduct, OrderResult, PolicyType } from '../../types';
 import { FunnelHeader } from './FunnelHeader';
 import { FunnelSteps } from './FunnelSteps';
@@ -47,6 +47,38 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
   onOrderSuccess,
   onOpenPolicy,
 }) => {
+  const bundles = (product.bundles || []).slice().sort((a, b) => a.sort_order - b.sort_order);
+  const quantityMode = product.quantityMode || 'simple';
+
+  const [quantity, setQuantity] = useState(1);
+  const [selectedBundleId, setSelectedBundleId] = useState<number | null>(
+    quantityMode === 'bundle' && bundles.length > 0 ? bundles[0].id : null
+  );
+
+  // Sync state whenever product or its configuration changes
+  useEffect(() => {
+    setQuantity(1);
+    const updatedBundles = (product.bundles || []).slice().sort((a, b) => a.sort_order - b.sort_order);
+    const mode = product.quantityMode || 'simple';
+    setSelectedBundleId(mode === 'bundle' && updatedBundles.length > 0 ? updatedBundles[0].id : null);
+  }, [product.id, product.quantityMode]);
+
+  const selectedBundle = quantityMode === 'bundle'
+    ? bundles.find((b) => b.id === selectedBundleId) || bundles[0]
+    : null;
+
+  // Effective quantity calculated at parent level
+  const effectiveQuantity = quantityMode === 'bundle'
+    ? (selectedBundle?.quantity || 1)
+    : quantityMode === 'none'
+    ? 1
+    : quantity;
+
+  // Single Source of Truth for Total Price
+  const totalPrice = quantityMode === 'bundle'
+    ? (selectedBundle?.price ?? product.price)
+    : product.price * effectiveQuantity;
+
   const scrollToOrder = () => {
     const formElement = document.getElementById('order-form-card') || document.getElementById('order-form-container');
     if (formElement) {
@@ -96,22 +128,25 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
               {/* 4. Elegant Single-Line Luxury Price & Shipping Card (Directly Under Image & Title) */}
               <div
                 id="product-price-card"
-                className="bg-white/80 backdrop-blur-xs border border-warm-border/80 rounded-xl px-4 py-3 min-w-0 shadow-2xs transition-all hover:border-walnut/20"
+                className="bg-white border border-[#E8DFD5] rounded-2xl p-3 sm:px-5 sm:py-3.5 min-w-0 shadow-xs transition-all hover:border-walnut/30"
               >
                 <div className="flex items-center justify-between gap-3">
-                  {/* Clean, Soft Price Block (Without discount/strikethrough) */}
-                  <div className="flex items-baseline gap-1.5 shrink-0">
-                    <span className="text-2xl sm:text-3xl font-black text-walnut-dark tracking-tight font-display">
-                      {product.price.toLocaleString('en-US')}
+                  {/* Clear & Prominent Price Block with "السعر:" Label */}
+                  <div className="flex items-baseline gap-2 shrink-0">
+                    <span className="text-sm sm:text-base font-extrabold text-walnut">
+                      السعر:
                     </span>
-                    <span className="text-xs sm:text-sm font-semibold text-ink-muted">
+                    <span className="text-2xl sm:text-3xl font-black text-walnut-dark tracking-tight font-display">
+                      {totalPrice.toLocaleString('en-US')}
+                    </span>
+                    <span className="text-xs sm:text-sm font-bold text-ink-muted">
                       د.ع
                     </span>
                   </div>
 
-                  {/* Minimalist, Clean Shipping Badge */}
-                  <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50/90 border border-emerald-200/60 px-3 py-1.5 rounded-lg shrink-0">
-                    <Truck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  {/* Elegant & Harmonious Shipping Badge */}
+                  <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-walnut-dark bg-[#F7F1EB] border border-[#E5D7C8] px-3.5 py-1.5 rounded-xl shadow-2xs shrink-0">
+                    <Truck className="w-4 h-4 text-walnut shrink-0" />
                     <span>شامل التوصيل</span>
                   </div>
                 </div>
@@ -132,7 +167,14 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
               <div className="w-full min-w-0">
                 {/* Order Form Card */}
                 <OrderForm
+                  key={`order-form-${product.id}-${product.quantityMode || 'simple'}-${(product.customFields || []).length}-${(product.bundles || []).length}`}
                   product={product}
+                  quantity={quantity}
+                  onQuantityChange={setQuantity}
+                  selectedBundleId={selectedBundleId}
+                  onSelectedBundleIdChange={setSelectedBundleId}
+                  totalPrice={totalPrice}
+                  effectiveQuantity={effectiveQuantity}
                   onOrderSuccess={onOrderSuccess}
                 />
               </div>
@@ -155,11 +197,14 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
           </div>
 
           {/* Section 4: FAQ Accordion (Full Width Below Columns) */}
-          <div className="max-w-3xl mx-auto min-w-0">
+          <div className="max-w-3xl mx-auto min-w-0 mt-2">
             <div className="text-center mb-6 min-w-0">
-              <h2 className="text-lg sm:text-2xl font-extrabold text-ink break-words">
-                الأسئلة الشائعة حول الطلب والتوصيل
+              <h2 className="text-xl sm:text-2xl font-black text-ink break-words font-display tracking-tight mb-1.5">
+                الأسئلة الشائعة حول الطلب والاستلام
               </h2>
+              <p className="text-xs sm:text-sm text-ink-muted font-medium">
+                إجابات سريعة وواضحة عن كل ما يهمك قبل تثبيت الطلب
+              </p>
             </div>
             <ProductFAQ />
           </div>
@@ -169,7 +214,7 @@ export const FunnelLandingPage: React.FC<FunnelLandingPageProps> = ({
       {/* Mobile Sticky Bottom CTA */}
       <StickyBottomBar
         productTitle={product.title}
-        totalPrice={product.price}
+        totalPrice={totalPrice}
         onScrollToOrder={scrollToOrder}
       />
 

@@ -6,6 +6,7 @@ import {
   DUPLICATE_WINDOW_MS,
   generateOrderId,
 } from '../../server/checkout.server';
+import { getProductDetails } from '../../server/products.server';
 
 export const handler: Handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -60,11 +61,59 @@ export const handler: Handler = async (event) => {
       };
     }
 
-    const count = Math.max(1, Math.min(50, Math.floor(Number(body.count || 1))));
-    const unitPrice = Math.max(0, Number(body.unit_price || 0));
-    const expectedTotal = unitPrice * count;
     const itemId = String(body.item_id || '').trim();
-    const productName = String(body.product_name || 'منتج برستيل').trim();
+    if (!itemId) {
+      return {
+        statusCode: 400,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ success: false, error: 'معرّف المنتج غير موجود' }),
+      };
+    }
+
+    // 1.1 Fetch real product details from Supabase & verify availability & price
+    const productLookup = await getProductDetails(itemId);
+    if (productLookup.status !== 'found' || !productLookup.product) {
+      return {
+        statusCode: 404,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ success: false, error: 'المنتج غير موجود أو غير متاح حالياً' }),
+      };
+    }
+
+    const realProduct = productLookup.product;
+    if (realProduct.available === false) {
+      return {
+        statusCode: 400,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ success: false, error: 'عذراً، هذا المنتج غير متوفر حالياً' }),
+      };
+    }
+
+    const count = Math.max(1, Math.min(50, Math.floor(Number(body.count || 1))));
+    const quantityMode = realProduct.quantityMode || 'simple';
+
+    let expectedTotal = 0;
+    if (quantityMode === 'bundle') {
+      const bundles = realProduct.bundles || [];
+      const matchedBundle = bundles.find((b) => Number(b.quantity) === count);
+      if (!matchedBundle) {
+        return {
+          statusCode: 400,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            success: false,
+            error: 'عرض الباندل المحدد غير صالح أو غير متوفر لهذا المنتج',
+          }),
+        };
+      }
+      expectedTotal = Number(matchedBundle.price) || 0;
+    } else {
+      // quantityMode = 'simple' or 'none'
+      const realUnitPrice = Number(realProduct.price) || 0;
+      expectedTotal = realUnitPrice * count;
+    }
+
+    const productName = realProduct.title ? String(realProduct.title).trim() : String(body.product_name || 'منتج برستيل').trim();
     const notes = String(body.note || '').trim();
 
     // 2. Duplicate Check within 5 minutes (Synchronous & Fast)

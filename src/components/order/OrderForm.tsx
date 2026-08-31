@@ -8,6 +8,12 @@ import { User, Phone, MapPin, AlertCircle, Loader2, Send, Truck, ChevronDown, Sp
 
 interface OrderFormProps {
   product: RolemallProduct;
+  quantity?: number;
+  onQuantityChange?: (qty: number) => void;
+  selectedBundleId?: number | null;
+  onSelectedBundleIdChange?: (id: number) => void;
+  totalPrice?: number;
+  effectiveQuantity?: number;
   onOrderSuccess: (result: OrderResult, orderDetails: {
     product: RolemallProduct;
     quantity: number;
@@ -24,16 +30,41 @@ const INPUT_TEXT_SIZE = 'text-base';
 
 export const OrderForm: React.FC<OrderFormProps> = ({
   product,
+  quantity: controlledQuantity,
+  onQuantityChange,
+  selectedBundleId: controlledSelectedBundleId,
+  onSelectedBundleIdChange,
+  totalPrice: controlledTotalPrice,
+  effectiveQuantity: controlledEffectiveQuantity,
   onOrderSuccess,
 }) => {
   const customFields = product.customFields || [];
   const bundles = (product.bundles || []).slice().sort((a, b) => a.sort_order - b.sort_order);
   const quantityMode = product.quantityMode || 'simple';
 
-  const [quantity, setQuantity] = useState(1);
-  const [selectedBundleId, setSelectedBundleId] = useState<number | null>(
+  const [internalQuantity, setInternalQuantity] = useState(1);
+  const [internalSelectedBundleId, setInternalSelectedBundleId] = useState<number | null>(
     quantityMode === 'bundle' && bundles.length > 0 ? bundles[0].id : null
   );
+
+  const quantity = controlledQuantity !== undefined ? controlledQuantity : internalQuantity;
+  const setQuantity = (newQty: number) => {
+    if (onQuantityChange) {
+      onQuantityChange(newQty);
+    } else {
+      setInternalQuantity(newQty);
+    }
+  };
+
+  const selectedBundleId = controlledSelectedBundleId !== undefined ? controlledSelectedBundleId : internalSelectedBundleId;
+  const setSelectedBundleId = (id: number) => {
+    if (onSelectedBundleIdChange) {
+      onSelectedBundleIdChange(id);
+    } else {
+      setInternalSelectedBundleId(id);
+    }
+  };
+
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [governorate, setGovernorate] = useState<string>('');
@@ -50,16 +81,20 @@ export const OrderForm: React.FC<OrderFormProps> = ({
     : null;
 
   // الكمية الفعلية المستخدمة بالحساب: من الباندل المختار، أو 1 لو "بدون"، أو العداد العادي
-  const effectiveQuantity = quantityMode === 'bundle'
-    ? (selectedBundle?.quantity || 1)
-    : quantityMode === 'none'
-    ? 1
-    : quantity;
+  const effectiveQuantity = controlledEffectiveQuantity !== undefined
+    ? controlledEffectiveQuantity
+    : (quantityMode === 'bundle'
+      ? (selectedBundle?.quantity || 1)
+      : quantityMode === 'none'
+      ? 1
+      : quantity);
 
   // السعر الإجمالي: سعر الباندل الثابت (يشمل الخصم أصلاً)، أو السعر × الكمية بالوضعين الآخرين
-  const totalPrice = quantityMode === 'bundle'
-    ? (selectedBundle?.price ?? product.price)
-    : product.price * effectiveQuantity;
+  const totalPrice = controlledTotalPrice !== undefined
+    ? controlledTotalPrice
+    : (quantityMode === 'bundle'
+      ? (selectedBundle?.price ?? product.price)
+      : product.price * effectiveQuantity);
 
   const handleCustomFieldChange = (fieldId: number, value: string) => {
     setCustomFieldValues((prev) => ({ ...prev, [fieldId]: value }));
@@ -548,7 +583,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
             {/* Free Delivery on the Left side */}
             <div className="flex items-center gap-1.5 text-walnut-dark font-black shrink-0">
               <Truck className="w-4 h-4 text-walnut shrink-0" />
-              <span className="text-xs sm:text-sm">التوصيل مجاني</span>
+              <span className="text-xs sm:text-sm">شامل التوصيل</span>
             </div>
           </div>
         </div>

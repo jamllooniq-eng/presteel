@@ -267,21 +267,21 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
       price: product.price,
     });
 
-    // If card payload was compact (no full gallery/description), seamlessly enrich in background
-    if (!product.images || product.images.length === 0 || !product.description) {
-      fetch(`/api/product-details?id=${encodeURIComponent(String(product.id))}`)
-        .then((res) => (res.ok ? res.json() : null))
-        .then((fullProd) => {
-          if (fullProd && fullProd.id) {
-            setSelectedProduct((current) =>
-              current && String(current.id) === String(fullProd.id)
-                ? { ...current, ...fullProd }
-                : current
-            );
-          }
-        })
-        .catch(() => {});
-    }
+    // Always fetch fresh full details (custom fields, bundles, quantityMode)
+    fetch(`/api/product-details?id=${encodeURIComponent(String(product.id))}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((fullProd) => {
+        if (fullProd && fullProd.id) {
+          setSelectedProduct((current) =>
+            current && String(current.id) === String(fullProd.id)
+              ? { ...current, ...fullProd }
+              : current
+          );
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to load full product details:', err);
+      });
   };
 
   const handleBackToHome = () => {
@@ -442,6 +442,7 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
       <div className="min-h-screen bg-bone text-ink font-['Cairo',sans-serif]">
         <TopLoadingBar trigger={navTrigger} />
         <FunnelLandingPage
+          key={`funnel-prod-${selectedProduct.id}`}
           product={selectedProduct}
           allProducts={products}
           onBackToHome={handleBackToHome}

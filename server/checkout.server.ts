@@ -9,6 +9,7 @@ import { normalizeIraqiPhone } from '../src/lib/phone';
 import { IRAQ_GOVERNORATES } from '../src/lib/governorates';
 import { OrderPayload, OrderResult } from '../src/types';
 import { sendMetaCapiPurchase } from './meta.server';
+import { getProductDetails } from './products.server';
 
 // ---------------------------------------------------------------------------
 // ⚠️ ملاحظة معمارية هامة بخصوص حماية الطلبات المكررة (In-Memory Duplicate Protection)
@@ -177,11 +178,43 @@ export async function processOrder(
     return { success: false, error: 'يرجى كتابة العنوان التفصيلي (المنطقة / أقرب نقطة دالة)' };
   }
 
-  const count = Math.max(1, Math.min(50, Math.floor(Number(payload.count || 1))));
-  const unitPrice = Math.max(0, Number(payload.unit_price || 0));
-  const expectedTotal = unitPrice * count;
   const itemId = String(payload.item_id || '').trim();
-  const productName = String(payload.product_name || 'منتج برستيل').trim();
+  if (!itemId) {
+    return { success: false, error: 'معرّف المنتج غير موجود' };
+  }
+
+  // 1.1 Fetch real product details from Supabase & verify availability
+  const productLookup = await getProductDetails(itemId);
+  if (productLookup.status !== 'found' || !productLookup.product) {
+    return { success: false, error: 'المنتج غير موجود أو غير متاح حالياً' };
+  }
+
+  const realProduct = productLookup.product;
+  if (realProduct.available === false) {
+    return { success: false, error: 'عذراً، هذا المنتج غير متوفر حالياً' };
+  }
+
+  const count = Math.max(1, Math.min(50, Math.floor(Number(payload.count || 1))));
+  const quantityMode = realProduct.quantityMode || 'simple';
+
+  let expectedTotal = 0;
+  if (quantityMode === 'bundle') {
+    const bundles = realProduct.bundles || [];
+    const matchedBundle = bundles.find((b) => Number(b.quantity) === count);
+    if (!matchedBundle) {
+      return {
+        success: false,
+        error: 'عرض الباندل المحدد غير صالح أو غير متوفر لهذا المنتج',
+      };
+    }
+    expectedTotal = Number(matchedBundle.price) || 0;
+  } else {
+    // quantityMode = 'simple' or 'none'
+    const realUnitPrice = Number(realProduct.price) || 0;
+    expectedTotal = realUnitPrice * count;
+  }
+
+  const productName = realProduct.title ? String(realProduct.title).trim() : String(payload.product_name || 'منتج برستيل').trim();
   const notes = String(payload.note || '').trim();
 
   // 2. Duplicate Check within 5 minutes

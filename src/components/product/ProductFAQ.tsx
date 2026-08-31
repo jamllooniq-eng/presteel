@@ -1,26 +1,26 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown, HelpCircle, Sparkles } from 'lucide-react';
 
 export const ProductFAQ: React.FC = () => {
-  // All accordion items start closed by default
+  // First item open or clean accordion
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const faqs = [
     {
       q: 'كيف أستلم طلبي وكيف يتم الدفع؟',
-      a: 'يصلك المندوب إلى عنوانك المحدد في أي محافظة عراقية. تقوم بفحص المنتج والتأكد من سلامته التامة ومطابقته للمواصفات أولاً، ثم تدفع المبلغ للمندوب نقداً (الدفع عند الاستلام).',
+      a: 'يصلك المندوب إلى عنوانك في أي محافظة بالعراق. تفتح الشحنة وتفحص المنتج بنفسك للتأكد من جودته ومطابقته، وبعدها تدفع المبلغ للمندوب نقداً (الدفع عند الاستلام).',
     },
     {
-      q: 'هل التوصيل مجاني فعلاً لكل المحافظات؟',
-      a: 'نعم، التوصيل مجاني 100% لكافة محافظات وأقضية العراق بدون أي أجور شحن إضافية أو مبالغ مخفية.',
+      q: 'هل السعر المعروض شامل التوصيل؟',
+      a: 'نعم، السعر الظاهر أمامك هو السعر النهائي الشامل للتوصيل لكافة محافظات العراق بدون أي رسوم إضافية مخفية عند الاستلام.',
     },
     {
-      q: 'ماذا لو كان في المنتج عيب مصنعي أو غير مطابق؟',
-      a: 'نحن نوفر ضمان استبدال فوري ومباشر، بإمكانك التواصل مع خدمة العملاء وسنقوم باستبدال المنتج لك بأسرع وقت.',
+      q: 'كم يستغرق وصول الطلب إلى محافظتي؟',
+      a: 'يتم تجهيز وشحن الطلبات مباشرة بعد تأكيدها عبر واتساب، وتصلك خلال 24 إلى 48 ساعة فقط لكافة محافظات العراق.',
     },
     {
-      q: 'كم يستغرق وصول الطلب؟',
-      a: 'يتم تجهيز وشحن الطلبات فور تأكيدها، ويستغرق التوصيل خلال أقل من 48 ساعة لكافة محافظات العراق.',
+      q: 'ماذا لو كان في المنتج أي عيب أو اختلاف؟',
+      a: 'حقك مضمون دائماً. بإمكانك فحص الطلب فوراً مع المندوب قبل الدفع، كما نوفر خدمة الاستبدال المباشر في حال وجود أي مشكلة.',
     },
   ];
 
@@ -36,30 +36,30 @@ export const ProductFAQ: React.FC = () => {
           return (
             <div
               key={idx}
-              className={`rounded-2xl border transition-all duration-200 overflow-hidden bg-surface ${
+              className={`rounded-2xl border transition-all duration-200 overflow-hidden bg-white/90 ${
                 isOpen
-                  ? 'border-walnut shadow-sm shadow-walnut/5'
-                  : 'border-warm-border hover:border-walnut/40 shadow-2xs'
+                  ? 'border-walnut/60 shadow-xs ring-1 ring-walnut/10'
+                  : 'border-warm-border/90 hover:border-walnut/30 hover:bg-white shadow-2xs'
               }`}
             >
               <button
                 type="button"
                 onClick={() => toggle(idx)}
                 aria-expanded={isOpen}
-                className="w-full p-4 sm:p-4.5 text-right flex items-center justify-between gap-3 cursor-pointer transition-colors group select-none"
+                className="w-full p-4 sm:p-5 text-right flex items-center justify-between gap-3 cursor-pointer transition-colors group select-none"
               >
-                <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="flex items-center gap-3.5 min-w-0 flex-1">
                   <div
-                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all ${
                       isOpen
                         ? 'bg-walnut text-white shadow-2xs'
-                        : 'bg-bone-light text-walnut group-hover:bg-walnut/15'
+                        : 'bg-bone text-walnut group-hover:bg-walnut/10'
                     }`}
                   >
                     <HelpCircle className="w-4.5 h-4.5" />
                   </div>
                   <span
-                    className={`text-xs sm:text-sm font-bold transition-colors break-words min-w-0 flex-1 leading-snug ${
+                    className={`text-sm sm:text-base font-extrabold transition-colors break-words min-w-0 flex-1 leading-snug font-display ${
                       isOpen ? 'text-walnut-dark' : 'text-ink group-hover:text-walnut'
                     }`}
                   >
@@ -68,10 +68,10 @@ export const ProductFAQ: React.FC = () => {
                 </div>
 
                 <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 border ${
                     isOpen
-                      ? 'bg-walnut/10 text-walnut rotate-180'
-                      : 'bg-bone-light text-ink-muted group-hover:bg-warm-border-light group-hover:text-ink'
+                      ? 'bg-walnut/10 text-walnut border-walnut/20 rotate-180'
+                      : 'bg-bone text-ink-muted border-warm-border group-hover:text-ink'
                   }`}
                 >
                   <ChevronDown className="w-4 h-4" />
@@ -79,8 +79,8 @@ export const ProductFAQ: React.FC = () => {
               </button>
 
               {isOpen && (
-                <div className="px-4 sm:px-5 pb-4 pt-0">
-                  <div className="p-3.5 sm:p-4 rounded-xl bg-bone-light border border-warm-border text-xs sm:text-sm text-ink leading-relaxed font-normal">
+                <div className="px-4 sm:px-5 pb-5 pt-0">
+                  <div className="p-4 rounded-xl bg-bone-light/90 border border-warm-border/80 text-xs sm:text-sm text-ink leading-relaxed font-medium">
                     {faq.a}
                   </div>
                 </div>
@@ -92,4 +92,5 @@ export const ProductFAQ: React.FC = () => {
     </div>
   );
 };
+
 

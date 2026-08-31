@@ -118,8 +118,7 @@ async function startServer() {
       }
       const result = await getProductDetails(productId);
       if (result.status === 'found' && result.product) {
-        res.setHeader('Cache-Control', 'public, max-age=120, s-maxage=600, stale-while-revalidate=86400');
-        res.setHeader('Netlify-CDN-Cache-Control', 'public, max-age=600, stale-while-revalidate=86400');
+        res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
         res.json(result.product);
         return;
       }
