@@ -388,7 +388,7 @@ export async function processOrder(
       productId: itemId,
       quantity: count,
       totalPrice: expectedTotal,
-      notes: notes || 'بدون ملاحظات',
+      notes: notes || '',
       createdAt: baghdadTime,
     };
 
