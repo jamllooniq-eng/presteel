@@ -1,6 +1,7 @@
 export interface ParsedRoute {
-  view: 'home' | 'product' | '404' | 'unavailable';
+  view: 'home' | 'product' | 'thank-you' | '404' | 'unavailable';
   productId?: string;
+  orderId?: string;
   category?: string;
   search?: string;
   page?: number;
@@ -32,7 +33,19 @@ export function parseRoute(
     searchParams = new URLSearchParams();
   }
 
-  // 1. Product Route: /product/:id
+  // 1. Thank You Route: /thank-you/:orderId
+  const thankYouMatch = cleanPath.match(/^\/thank-you\/([^/]+)$/);
+  if (thankYouMatch) {
+    const rawOrderId = decodeURIComponent(thankYouMatch[1]).trim();
+    if (rawOrderId) {
+      return {
+        view: 'thank-you',
+        orderId: rawOrderId,
+      };
+    }
+  }
+
+  // 2. Product Route: /product/:id
   const productMatch = cleanPath.match(/^\/product\/([^/]+)$/);
   if (productMatch) {
     const rawId = decodeURIComponent(productMatch[1]).trim();
@@ -44,7 +57,7 @@ export function parseRoute(
     }
   }
 
-  // 2. Home Route: / or /index.html
+  // 3. Home Route: / or /index.html
   if (cleanPath === '' || cleanPath === '/' || cleanPath === '/index.html') {
     const category = searchParams.get('category') || undefined;
     const search = searchParams.get('q') || searchParams.get('search') || undefined;
@@ -59,7 +72,7 @@ export function parseRoute(
     };
   }
 
-  // 3. Fallback / 404 for unknown non-API paths
+  // 4. Fallback / 404 for unknown non-API paths
   return {
     view: '404',
   };

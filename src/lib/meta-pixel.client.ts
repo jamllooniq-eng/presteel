@@ -283,11 +283,31 @@ export function trackPurchase(order: {
   customerName?: string;
   phone?: string;
 }): void {
-  const usdValue = Number((order.totalPrice / currentIqdToUsdRate).toFixed(2));
-  const eventId = order.orderId;
+  if (!order.orderId || typeof window === 'undefined') return;
 
-  if (typeof window !== 'undefined' && window.fbq && isInitialized) {
+  const eventId = order.orderId;
+  const storageKey = `meta_purchase_fired_${eventId}`;
+
+  // 1. First-layer browser deduplication: avoid duplicate fbq calls in the same browser session
+  try {
+    if (sessionStorage.getItem(storageKey) === 'true') {
+      return;
+    }
+  } catch {
+    // Ignore storage restrictions
+  }
+
+  const usdValue = Number((order.totalPrice / currentIqdToUsdRate).toFixed(2));
+
+  if (window.fbq && isInitialized) {
     try {
+      // Mark as fired in sessionStorage
+      try {
+        sessionStorage.setItem(storageKey, 'true');
+      } catch {
+        // Ignore storage restrictions
+      }
+
       // Apply Advanced Matching with fn and ph if available
       if (currentPixelId && (order.customerName || order.phone)) {
         const advancedMatching: Record<string, string> = {};
@@ -328,8 +348,11 @@ export function trackPurchase(order: {
         value: usdValue,
         currency: 'USD',
         num_items: order.count,
+        order_id: eventId,
+        event_id: eventId,
       };
 
+      // Pass eventID as 4th parameter for Meta Pixel <-> Conversions API deduplication
       window.fbq(
         'track',
         'Purchase',
@@ -339,11 +362,8 @@ export function trackPurchase(order: {
 
       // Debug only — does not send another event
       console.log(
-        `[Meta Pixel] Tracked Purchase (ID: ${eventId})`,
-        {
-          ...purchaseParams,
-          event_id: eventId,
-        }
+        `[Meta Pixel] Tracked Purchase (eventID: ${eventId})`,
+        purchaseParams
       );
     } catch {
       // Ignore tracking errors

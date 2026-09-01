@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { RolemallProduct, OrderResult, PolicyType } from '../../types';
+import { RolemallProduct, OrderResult, OrderDetails, PolicyType } from '../../types';
 import { FunnelHeader } from './FunnelHeader';
 import { FunnelSteps } from './FunnelSteps';
 import { ProductGallery } from './ProductGallery';
@@ -26,15 +26,7 @@ interface FunnelLandingPageProps {
   onSelectProduct?: (product: RolemallProduct) => void;
   onOrderSuccess: (
     result: OrderResult,
-    orderDetails: {
-      product: RolemallProduct;
-      quantity: number;
-      name: string;
-      phone: string;
-      governorate: string;
-      address: string;
-      totalPrice: number;
-    }
+    orderDetails: OrderDetails
   ) => void;
   onOpenPolicy: (type: PolicyType) => void;
 }

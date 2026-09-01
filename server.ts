@@ -11,7 +11,7 @@ import { pathToFileURL } from 'url';
 import { createServer as createViteServer, ViteDevServer } from 'vite';
 import dotenv from 'dotenv';
 import { getCategories, getProducts, getProductDetails } from './server/products.server';
-import { processOrder } from './server/checkout.server';
+import { processOrder, getOrderDetails } from './server/checkout.server';
 
 dotenv.config();
 
@@ -130,6 +130,31 @@ async function startServer() {
     } catch (err: any) {
       console.error(`Error in /api/product-details:`, err);
       res.status(500).json({ error: 'Failed to fetch product details' });
+    }
+  });
+
+  // Order Details API for Thank You page
+  app.get(['/api/order-details/:orderId', '/api/order-details'], async (req: Request, res: Response) => {
+    try {
+      const orderId = req.params.orderId || (req.query.orderId as string);
+      if (!orderId) {
+        res.status(400).json({ error: 'Missing orderId parameter' });
+        return;
+      }
+      const result = await getOrderDetails(orderId);
+      if (result.status === 'found' && result.order) {
+        res.setHeader('Cache-Control', 'private, no-cache, no-store, must-revalidate');
+        res.json(result.order);
+        return;
+      }
+      if (result.status === 'not_found') {
+        res.status(404).json({ error: 'Order not found' });
+        return;
+      }
+      res.status(500).json({ error: 'Failed to fetch order details' });
+    } catch (err: any) {
+      console.error('Error in /api/order-details:', err);
+      res.status(500).json({ error: 'Failed to fetch order details' });
     }
   });
 

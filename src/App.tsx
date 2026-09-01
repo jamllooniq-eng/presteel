@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
-import { RolemallProduct, RolemallCategory, PolicyType, OrderResult, SSRRoute, SSRData } from './types';
+import { RolemallProduct, RolemallCategory, PolicyType, OrderResult, OrderDetails, SSRRoute, SSRData } from './types';
 import { parseRoute } from './routing';
 import { FunnelLandingPage } from './components/product/FunnelLandingPage';
 import { TopLoadingBar } from './components/TopLoadingBar';
@@ -48,18 +48,9 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
     return { active: false, type: 'page' };
   });
 
-  const [orderSuccess, setOrderSuccess] = useState<{
-    orderId: string;
-    orderDetails: {
-      product: RolemallProduct;
-      quantity: number;
-      name: string;
-      phone: string;
-      governorate: string;
-      address: string;
-      totalPrice: number;
-    };
-  } | null>(null);
+  const [currentOrderId, setCurrentOrderId] = useState<string | null>(() => ssrRoute?.orderId || null);
+  const [selectedOrder, setSelectedOrder] = useState<OrderDetails | null>(() => ssrData?.selectedOrder || null);
+  const [loadingOrder, setLoadingOrder] = useState<boolean>(false);
 
   const [activePolicy, setActivePolicy] = useState<PolicyType | null>(null);
 
@@ -76,7 +67,7 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
     notFoundState.active,
     notFoundState.type,
     isUnavailable,
-    orderSuccess?.orderId,
+    currentOrderId,
     selectedCategory,
     searchQuery,
     page,
@@ -87,10 +78,9 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
     initMetaPixel();
   }, []);
 
-  // Fetch Categories on client if not provided by SSR (and ONLY if not in a product view)
+  // Fetch Categories on client if not provided by SSR (and ONLY if not in a product view or thank-you view)
   useEffect(() => {
-    // If in product view, skip loading categories to save network bandwidth
-    if (selectedProduct) return;
+    if (selectedProduct || currentOrderId) return;
     if (categories.length > 0) return;
 
     async function loadCategories() {
@@ -105,7 +95,7 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
       }
     }
     loadCategories();
-  }, [categories.length, selectedProduct]);
+  }, [categories.length, selectedProduct, currentOrderId]);
 
   // Fetch Products on filter / pagination changes
   const loadProducts = useCallback(async () => {
@@ -132,8 +122,7 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
 
   // Only trigger loadProducts on client interactions (skipping initial mount if SSR supplied data or if in product view)
   useEffect(() => {
-    // If in product view, skip loading general products catalog
-    if (selectedProduct) {
+    if (selectedProduct || currentOrderId) {
       return;
     }
     if (isFirstMount.current) {
@@ -143,7 +132,36 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
       }
     }
     loadProducts();
-  }, [loadProducts, selectedProduct, products.length]);
+  }, [loadProducts, selectedProduct, currentOrderId, products.length]);
+
+  const fetchAndSetOrder = useCallback(async (orderId: string) => {
+    setLoadingOrder(true);
+    try {
+      const res = await fetch(`/api/order-details/${encodeURIComponent(orderId)}`);
+      if (res.ok) {
+        const orderData: OrderDetails = await res.json();
+        if (orderData && orderData.orderId) {
+          setSelectedOrder(orderData);
+          setCurrentOrderId(orderId);
+          setSelectedProduct(null);
+          setNotFoundState({ active: false, type: 'page' });
+          setIsUnavailable(false);
+          return;
+        }
+      }
+      setSelectedOrder(null);
+      setCurrentOrderId(orderId);
+      setSelectedProduct(null);
+      setNotFoundState({ active: false, type: 'page' });
+      setIsUnavailable(false);
+    } catch (err) {
+      console.error('Failed to fetch order details:', err);
+      setSelectedOrder(null);
+      setCurrentOrderId(orderId);
+    } finally {
+      setLoadingOrder(false);
+    }
+  }, []);
 
   // Handle client-side browser popstate & initial URL synchronization
   useEffect(() => {
@@ -152,12 +170,25 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
       const currentSearch = window.location.search;
       const parsed = parseRoute(currentPath, currentSearch);
 
-      if (parsed.view === 'product' && parsed.productId) {
+      if (parsed.view === 'thank-you' && parsed.orderId) {
+        setSelectedProduct(null);
+        setNotFoundState({ active: false, type: 'page' });
+        setIsUnavailable(false);
+        if (!selectedOrder || selectedOrder.orderId !== parsed.orderId) {
+          fetchAndSetOrder(parsed.orderId);
+        } else {
+          setCurrentOrderId(parsed.orderId);
+        }
+      } else if (parsed.view === 'product' && parsed.productId) {
+        setCurrentOrderId(null);
+        setSelectedOrder(null);
         if (!selectedProduct || String(selectedProduct.id) !== String(parsed.productId)) {
           fetchAndSetProduct(parsed.productId, false);
         }
       } else if (parsed.view === 'home') {
         setSelectedProduct(null);
+        setCurrentOrderId(null);
+        setSelectedOrder(null);
         setNotFoundState({ active: false, type: 'page' });
         setIsUnavailable(false);
         setSelectedCategory(parsed.category || '');
@@ -165,22 +196,35 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
         setPage(parsed.page || 1);
       } else if (parsed.view === '404') {
         setSelectedProduct(null);
+        setCurrentOrderId(null);
+        setSelectedOrder(null);
         setIsUnavailable(false);
         setNotFoundState({ active: true, type: 'page' });
         updatePageSEO('الصفحة غير موجودة | برستيل');
       } else if (parsed.view === 'unavailable') {
         setSelectedProduct(null);
+        setCurrentOrderId(null);
+        setSelectedOrder(null);
         setNotFoundState({ active: false, type: 'page' });
         setIsUnavailable(true);
         updatePageSEO('تعذّر تحميل المنتج مؤقتاً | برستيل');
       } else {
         setSelectedProduct(null);
+        setCurrentOrderId(null);
+        setSelectedOrder(null);
         setNotFoundState({ active: false, type: 'page' });
         setIsUnavailable(false);
       }
     };
 
     window.addEventListener('popstate', handleUrlChange);
+
+    // Initial check on mount if entering directly on client via CSR without SSR prefill
+    const initPath = window.location.pathname;
+    const initParsed = parseRoute(initPath, window.location.search);
+    if (initParsed.view === 'thank-you' && initParsed.orderId && !selectedOrder) {
+      fetchAndSetOrder(initParsed.orderId);
+    }
 
     // Also support legacy hash redirects (e.g. bookmarks with #product-123)
     if (window.location.hash.startsWith('#product-')) {
@@ -192,7 +236,7 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
     }
 
     return () => window.removeEventListener('popstate', handleUrlChange);
-  }, [selectedProduct]);
+  }, [selectedProduct, selectedOrder, fetchAndSetOrder]);
 
   const fetchAndSetProduct = async (productId: string | number, pushHistory: boolean = true) => {
     setLoadingProductDetails(true);
@@ -208,7 +252,8 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
           setSelectedProduct(prod);
           setNotFoundState({ active: false, type: 'product' });
           setIsUnavailable(false);
-          setOrderSuccess(null);
+          setCurrentOrderId(null);
+          setSelectedOrder(null);
 
           // Update Client SEO & JSON-LD
           updatePageSEO(prod.title, prod.description, prod.image);
@@ -227,6 +272,8 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
       // If explicitly 404 Not Found from supplier catalog
       if (res.status === 404) {
         setSelectedProduct(null);
+        setCurrentOrderId(null);
+        setSelectedOrder(null);
         setIsUnavailable(false);
         setNotFoundState({ active: true, type: 'product' });
         updatePageSEO('المنتج غير موجود | برستيل');
@@ -235,12 +282,16 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
 
       // If temporary 503 / timeout / network failure
       setSelectedProduct(null);
+      setCurrentOrderId(null);
+      setSelectedOrder(null);
       setNotFoundState({ active: false, type: 'product' });
       setIsUnavailable(true);
       updatePageSEO('تعذّر تحميل المنتج مؤقتاً | برستيل');
     } catch (err) {
       console.error('Failed to fetch product details:', err);
       setSelectedProduct(null);
+      setCurrentOrderId(null);
+      setSelectedOrder(null);
       setNotFoundState({ active: false, type: 'product' });
       setIsUnavailable(true);
       updatePageSEO('تعذّر تحميل المنتج مؤقتاً | برستيل');
@@ -256,7 +307,8 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
     setSelectedProduct(product);
     setNotFoundState({ active: false, type: 'product' });
     setIsUnavailable(false);
-    setOrderSuccess(null);
+    setCurrentOrderId(null);
+    setSelectedOrder(null);
 
     // Client SEO & Pixel Tracking
     updatePageSEO(product.title, product.description, product.image);
@@ -270,9 +322,10 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
 
   const handleBackToHome = () => {
     setSelectedProduct(null);
+    setCurrentOrderId(null);
+    setSelectedOrder(null);
     setNotFoundState({ active: false, type: 'page' });
     setIsUnavailable(false);
-    setOrderSuccess(null);
     if (typeof window !== 'undefined') {
       window.history.pushState(null, '', '/');
     }
@@ -283,9 +336,10 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
     setSearchQuery(q);
     setPage(1);
     setSelectedProduct(null);
+    setCurrentOrderId(null);
+    setSelectedOrder(null);
     setNotFoundState({ active: false, type: 'page' });
     setIsUnavailable(false);
-    setOrderSuccess(null);
     if (typeof window !== 'undefined') {
       const newUrl = q ? `/?q=${encodeURIComponent(q)}` : '/';
       window.history.pushState(null, '', newUrl);
@@ -297,9 +351,10 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
     setSearchQuery('');
     setPage(1);
     setSelectedProduct(null);
+    setCurrentOrderId(null);
+    setSelectedOrder(null);
     setNotFoundState({ active: false, type: 'page' });
     setIsUnavailable(false);
-    setOrderSuccess(null);
     if (typeof window !== 'undefined') {
       const newUrl = catId ? `/?category=${encodeURIComponent(catId)}` : '/';
       window.history.pushState(null, '', newUrl);
@@ -310,6 +365,8 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
     setSelectedCategory('');
     setSearchQuery('');
     setPage(1);
+    setCurrentOrderId(null);
+    setSelectedOrder(null);
     setNotFoundState({ active: false, type: 'page' });
     setIsUnavailable(false);
     if (typeof window !== 'undefined') {
@@ -319,21 +376,20 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
 
   const handleOrderSuccess = (
     result: OrderResult,
-    orderDetails: {
-      product: RolemallProduct;
-      quantity: number;
-      name: string;
-      phone: string;
-      governorate: string;
-      address: string;
-      totalPrice: number;
-    }
+    orderDetails: OrderDetails
   ) => {
-    if (result.orderId) {
-      setOrderSuccess({
-        orderId: result.orderId,
-        orderDetails,
-      });
+    const finalOrderId = result.orderId || orderDetails.orderId;
+    if (finalOrderId) {
+      const finalDetails: OrderDetails = {
+        ...orderDetails,
+        orderId: finalOrderId,
+      };
+      setSelectedOrder(finalDetails);
+      setCurrentOrderId(finalOrderId);
+      setSelectedProduct(null);
+      if (typeof window !== 'undefined') {
+        window.history.pushState(null, '', `/thank-you/${encodeURIComponent(finalOrderId)}`);
+      }
     }
   };
 
@@ -343,27 +399,28 @@ export const App: React.FC<AppProps> = ({ ssrRoute, ssrData, HomeViewSync }) => 
 
   const ActiveHomeView = HomeViewSync || LazyHomeView;
 
-  // Single composite trigger matching the exact dependencies of the scroll-to-top navigation useEffect
+  // Single composite trigger matching navigation dependencies
   const navTrigger = JSON.stringify([
     selectedProduct?.id,
     notFoundState.active,
     notFoundState.type,
     isUnavailable,
-    orderSuccess?.orderId,
+    currentOrderId,
     selectedCategory,
     searchQuery,
     page,
   ]);
 
-  // VIEW 1: Success Screen after order completion
-  if (orderSuccess) {
+  // VIEW 1: Standalone Thank You Screen (/thank-you/:orderId)
+  if (currentOrderId || ssrRoute?.view === 'thank-you') {
     return (
       <div className="min-h-screen bg-bone text-ink font-['Cairo',sans-serif]">
         <TopLoadingBar trigger={navTrigger} />
         <Suspense fallback={null}>
           <LazySuccessView
-            orderId={orderSuccess.orderId}
-            orderDetails={orderSuccess.orderDetails}
+            orderId={currentOrderId || selectedOrder?.orderId || undefined}
+            orderDetails={selectedOrder}
+            loading={loadingOrder}
             onContinueShopping={handleBackToHome}
           />
           {activePolicy && (

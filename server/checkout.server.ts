@@ -7,9 +7,10 @@
 import crypto from 'crypto';
 import { normalizeIraqiPhone } from '../src/lib/phone';
 import { IRAQ_GOVERNORATES } from '../src/lib/governorates';
-import { OrderPayload, OrderResult } from '../src/types';
+import { OrderPayload, OrderResult, OrderDetails } from '../src/types';
 import { sendMetaCapiPurchase } from './meta.server';
 import { getProductDetails } from './products.server';
+import { getSupabaseServiceClient } from './supabase.server';
 
 // ---------------------------------------------------------------------------
 // ⚠️ ملاحظة معمارية هامة بخصوص حماية الطلبات المكررة (In-Memory Duplicate Protection)
@@ -24,10 +25,86 @@ import { getProductDetails } from './products.server';
 export const recentOrders = new Map<string, number>();
 export const DUPLICATE_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
 
+// In-memory fast cache for recent orders (supports instant SSR & client lookup without waiting for DB writes)
+export const recentOrderDetails = new Map<string, { order: OrderDetails; timestamp: number }>();
+const ORDER_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+
 export function generateOrderId(): string {
-  const timestamp = Date.now().toString().slice(-8);
-  const randomHex = crypto.randomBytes(3).toString('hex').toUpperCase();
-  return `ORD-${timestamp}-${randomHex}`;
+  // Use cryptographically secure random UUID v4
+  if (typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  const randomHex = crypto.randomBytes(16).toString('hex');
+  return `${randomHex.slice(0, 8)}-${randomHex.slice(8, 12)}-${randomHex.slice(12, 16)}-${randomHex.slice(16, 20)}-${randomHex.slice(20, 32)}`;
+}
+
+export async function getOrderDetails(orderId: string): Promise<{
+  status: 'found' | 'not_found' | 'error';
+  order?: OrderDetails;
+}> {
+  if (!orderId || typeof orderId !== 'string') {
+    return { status: 'not_found' };
+  }
+
+  const cleanOrderId = orderId.trim();
+
+  // 1. Check in-memory fast cache first
+  const cached = recentOrderDetails.get(cleanOrderId);
+  if (cached && Date.now() - cached.timestamp < ORDER_CACHE_TTL_MS) {
+    return { status: 'found', order: cached.order };
+  }
+
+  // 2. Query Supabase orders table
+  try {
+    const supabase = getSupabaseServiceClient();
+    if (!supabase) {
+      return { status: 'not_found' };
+    }
+
+    const { data, error } = await supabase
+      .from('orders')
+      .select('*')
+      .or(`id.eq.${cleanOrderId},order_id.eq.${cleanOrderId}`)
+      .limit(1)
+      .maybeSingle();
+
+    if (error) {
+      console.error(`[Supabase] Error fetching order ${cleanOrderId}:`, error.message);
+      return { status: 'not_found' };
+    }
+
+    if (!data) {
+      return { status: 'not_found' };
+    }
+
+    const order: OrderDetails = {
+      orderId: data.id || data.order_id || cleanOrderId,
+      product: {
+        id: data.product_id,
+        title: data.product_title,
+        image: data.product_image || '',
+        price: Number(data.quantity) > 0 ? Math.round(Number(data.total_price) / Number(data.quantity)) : Number(data.total_price),
+      },
+      quantity: Number(data.quantity) || 1,
+      name: data.customer_name || '',
+      phone: data.customer_phone || '',
+      governorate: data.governorate || '',
+      address: data.address || '',
+      totalPrice: Number(data.total_price) || 0,
+      createdAt: data.created_at,
+    };
+
+    // Cache in memory for subsequent SSR/client visits
+    recentOrderDetails.set(cleanOrderId, {
+      order,
+      timestamp: Date.now(),
+    });
+
+    return { status: 'found', order };
+  } catch (err: any) {
+    console.error(`[Supabase] Unexpected error in getOrderDetails:`, err?.message || err);
+    return { status: 'not_found' };
+  }
 }
 
 async function wait(ms: number): Promise<void> {
@@ -245,6 +322,29 @@ export async function processOrder(
     ? payload.orderId.trim()
     : generateOrderId();
 
+  // 3.1 Store in-memory immediately for instant Thank You page SSR and client rendering
+  const orderDetailsObj: OrderDetails = {
+    orderId,
+    product: {
+      id: realProduct.id,
+      title: productName,
+      image: realProduct.image || '',
+      price: realProduct.price,
+    },
+    quantity: count,
+    name,
+    phone: normalizedPhone,
+    governorate,
+    address,
+    totalPrice: expectedTotal,
+    createdAt: new Date().toISOString(),
+  };
+
+  recentOrderDetails.set(orderId, {
+    order: orderDetailsObj,
+    timestamp: Date.now(),
+  });
+
   // 4. Baghdad Time Formatted
   const baghdadTime = new Intl.DateTimeFormat('ar-IQ', {
     timeZone: 'Asia/Baghdad',
@@ -254,6 +354,29 @@ export async function processOrder(
 
   // 5. Non-blocking Background Integrations for Render/Express
   (async () => {
+    // 5.1 Persist Order into Supabase orders table
+    const supabase = getSupabaseServiceClient();
+    if (supabase) {
+      try {
+        await supabase.from('orders').insert({
+          id: orderId,
+          order_id: orderId,
+          product_id: String(itemId),
+          product_title: productName,
+          product_image: realProduct.image || '',
+          customer_name: name,
+          customer_phone: normalizedPhone,
+          governorate,
+          address,
+          quantity: count,
+          total_price: expectedTotal,
+          notes: notes || null,
+        });
+      } catch (dbErr) {
+        console.warn('[Supabase] Failed to write order to database:', dbErr);
+      }
+    }
+
     // Google Sheets payload
     const sheetData = {
       orderId,

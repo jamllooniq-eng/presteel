@@ -1,31 +1,97 @@
-import React from 'react';
-import { RolemallProduct } from '../../types';
+import React, { useEffect } from 'react';
+import { OrderDetails } from '../../types';
 import {
   CheckCircle2,
   Truck,
   AlertTriangle,
   ShoppingBag,
   PackageCheck,
+  Loader2,
+  Home,
 } from 'lucide-react';
 import { getOptimizedImageUrl } from '../../lib/image';
+import { trackPurchase } from '../../lib/meta-pixel.client';
+import { updatePageSEO } from '../../lib/seo';
 
 interface SuccessViewProps {
   orderId?: string;
-  orderDetails: {
-    product: RolemallProduct;
-    quantity: number;
-    name: string;
-    phone: string;
-    governorate: string;
-    address: string;
-    totalPrice: number;
-  };
+  orderDetails?: OrderDetails | null;
+  loading?: boolean;
   onContinueShopping?: () => void;
 }
 
 export const SuccessView: React.FC<SuccessViewProps> = ({
+  orderId,
   orderDetails,
+  loading = false,
+  onContinueShopping,
 }) => {
+  useEffect(() => {
+    // 1. Update Page Title and Meta Tags
+    updatePageSEO('تم استلام طلبك بنجاح', 'شكراً لطلبك من متجر برستيل. تم تسجيل طلبك وسنتواصل معك قريباً لتأكيد التوصيل.');
+
+    // 2. Track Meta Purchase Client-Side (Deduplicated with orderId in sessionStorage)
+    if (orderDetails && orderDetails.orderId) {
+      const storageKey = `meta_purchase_fired_${orderDetails.orderId}`;
+      try {
+        const alreadyFired = sessionStorage.getItem(storageKey);
+        if (!alreadyFired) {
+          trackPurchase({
+            orderId: orderDetails.orderId,
+            productName: orderDetails.product.title,
+            productId: orderDetails.product.id,
+            totalPrice: orderDetails.totalPrice,
+            count: orderDetails.quantity,
+            customerName: orderDetails.name,
+            phone: orderDetails.phone,
+          });
+          sessionStorage.setItem(storageKey, 'true');
+        }
+      } catch {
+        // Ignore storage exceptions
+      }
+    }
+  }, [orderDetails]);
+
+  // Loading State
+  if (loading) {
+    return (
+      <div id="order-success-loading" className="py-16 sm:py-24 px-4 max-w-lg mx-auto text-center space-y-4">
+        <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+          <Loader2 className="w-8 h-8 animate-spin" />
+        </div>
+        <h2 className="text-xl font-bold text-ink">جاري جلب تفاصيل الطلب...</h2>
+      </div>
+    );
+  }
+
+  // Not Found / Empty Order State
+  if (!orderDetails) {
+    return (
+      <div id="order-not-found-container" className="py-12 sm:py-16 px-4 max-w-md mx-auto text-center space-y-6">
+        <div className="bg-surface border border-warm-border/90 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+          <div className="w-16 h-16 mx-auto rounded-full bg-amber-500/10 text-amber-600 flex items-center justify-center">
+            <AlertTriangle className="w-8 h-8" />
+          </div>
+          <div className="space-y-2">
+            <h1 className="text-xl sm:text-2xl font-black text-ink">لم يتم العثور على الطلب</h1>
+            <p className="text-sm text-ink-muted leading-relaxed">
+              لم نتمكن من العثور على تفاصيل الطلب المطلوب. قد يكون الرابط غير صحيح أو انتهت صلاحية الجلسة.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onContinueShopping}
+            className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-[#8B5E3C] hover:bg-[#724C30] text-white font-bold text-sm shadow-md transition-colors cursor-pointer"
+          >
+            <Home className="w-4 h-4" />
+            <span>العودة للمتجر الرئيسي</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   const { product, quantity, totalPrice, name, phone, governorate, address } = orderDetails;
 
   const imageUrl = product.image
@@ -48,20 +114,17 @@ export const SuccessView: React.FC<SuccessViewProps> = ({
             </span>
           </div>
 
-          <div>
+          <div className="space-y-1">
             <h1 className="text-2xl sm:text-3xl font-black text-emerald-700 tracking-tight">
               تم استلام طلبك بنجاح!
             </h1>
           </div>
         </div>
 
-        {/* 2. WhatsApp Confirmation Alert Banner */}
+        {/* 2. Confirmation Alert Banner */}
         <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3.5 sm:p-4 text-center">
           <p className="text-sm sm:text-base font-semibold text-ink leading-relaxed max-w-lg mx-auto">
-            سيتم التواصل معك قريباً لتأكيد الطلب، الرجاء الرد على رسالة الواتساب بكلمة{' '}
-            <strong className="text-emerald-700 font-black text-sm sm:text-base">
-              «تم»
-            </strong>
+            سيتم التواصل معك قريباً لتأكيد الطلب
           </p>
         </div>
 
@@ -136,15 +199,9 @@ export const SuccessView: React.FC<SuccessViewProps> = ({
             {/* Left side (RTL second child): Free Delivery Badge */}
             <div className="inline-flex items-center gap-1.5 text-[#8B5E3C] text-xs sm:text-sm font-bold">
               <Truck className="w-4 h-4 text-[#8B5E3C] shrink-0" />
-              <span>توصيل مجاني</span>
+              <span>شامل التوصيل</span>
             </div>
           </div>
-        </div>
-
-        {/* 4. Warning Banner */}
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-50/80 border border-amber-200/90 text-amber-950 flex items-center justify-center gap-2.5 text-xs sm:text-sm font-semibold shadow-2xs">
-          <AlertTriangle className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-amber-600 shrink-0" />
-          <span>يرجى فحص المنتج قبل الاستلام للتأكد من سلامته</span>
         </div>
 
       </div>

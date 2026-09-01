@@ -2,7 +2,7 @@ import { RolemallProduct, RolemallCategory } from './types';
 import { getOptimizedImageUrl } from './lib/image';
 
 export interface GenerateSeoOptions {
-  view: 'home' | 'product' | '404' | 'unavailable';
+  view: 'home' | 'product' | 'thank-you' | '404' | 'unavailable';
   product?: RolemallProduct | null;
   category?: RolemallCategory | null;
   categoryName?: string;
@@ -68,6 +68,9 @@ export function generateHeadTags(options: GenerateSeoOptions): string {
         },
       },
     };
+  } else if (options.view === 'thank-you') {
+    title = `تم استلام طلبك بنجاح | ${siteName}`;
+    description = 'شكراً لطلبك من متجر برستيل. تم تسجيل طلبك بنجاح وسنتواصل معك قريباً لتأكيد التوصيل.';
   } else if (options.categoryName) {
     title = `${options.categoryName} - تسوق أفضل العروض | ${siteName}`;
     description = `تسوق تشكيلة واسعة من منتجات ${options.categoryName} في العراق مع توصيل مجاني ودفع عند الاستلام من متجر برستيل.`;
@@ -90,6 +93,7 @@ export function generateHeadTags(options: GenerateSeoOptions): string {
   const tags = [
     `<title>${safeTitle}</title>`,
     `<meta name="description" content="${safeDesc}" />`,
+    ...(options.view === 'thank-you' ? ['<meta name="robots" content="noindex, nofollow" />'] : []),
     `<link rel="canonical" href="${safeCanonical}" />`,
     `<meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
     `<meta property="og:title" content="${safeTitle}" />`,

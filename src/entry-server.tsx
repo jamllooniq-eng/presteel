@@ -5,7 +5,8 @@ import { HomeView } from './components/home/HomeView';
 import { parseRoute } from './routing';
 import { generateHeadTags } from './seo';
 import { getCategories, getProducts, getProductDetails } from '../server/products.server';
-import { SSRData, SSRRoute, RolemallCategory, RolemallProduct } from './types';
+import { getOrderDetails } from '../server/checkout.server';
+import { SSRData, SSRRoute, RolemallCategory, RolemallProduct, OrderDetails } from './types';
 
 export interface RenderResult {
   html: string;
@@ -83,10 +84,19 @@ export async function render(url: string, baseUrl?: string): Promise<RenderResul
   let products: RolemallProduct[] = [];
   let hasMore = false;
   let selectedProduct: RolemallProduct | null = null;
+  let selectedOrder: OrderDetails | null = null;
   let selectedCategoryObj: RolemallCategory | undefined = undefined;
 
   try {
-    if (parsed.view === 'product' && parsed.productId) {
+    if (parsed.view === 'thank-you' && parsed.orderId) {
+      const orderRes = await getOrderDetails(parsed.orderId);
+      if (orderRes.status === 'found' && orderRes.order) {
+        selectedOrder = orderRes.order;
+      } else {
+        status = 404;
+        selectedOrder = null;
+      }
+    } else if (parsed.view === 'product' && parsed.productId) {
       // Fast single-resource fetch for Product Page (No blocking on categories or related products)
       const result = await getProductDetails(parsed.productId);
       if (result.status === 'found' && result.product) {
@@ -139,6 +149,7 @@ export async function render(url: string, baseUrl?: string): Promise<RenderResul
   const route: SSRRoute = {
     view: parsed.view,
     productId: parsed.productId,
+    orderId: parsed.orderId,
     category: parsed.category,
     search: parsed.search,
     page: parsed.page || 1,
@@ -152,6 +163,7 @@ export async function render(url: string, baseUrl?: string): Promise<RenderResul
     hasMore,
     page: parsed.page || 1,
     selectedProduct,
+    selectedOrder,
     selectedCategory: parsed.category,
     searchQuery: parsed.search,
   };
@@ -177,7 +189,15 @@ export async function render(url: string, baseUrl?: string): Promise<RenderResul
   // Minimal Client Hydration Payload - eliminates unused fields and duplicates
   let clientHydrationData: Partial<SSRData>;
 
-  if (parsed.view === 'product' && selectedProduct) {
+  if (parsed.view === 'thank-you' && parsed.orderId) {
+    clientHydrationData = {
+      route: {
+        view: 'thank-you',
+        orderId: parsed.orderId,
+      },
+      selectedOrder: selectedOrder || null,
+    };
+  } else if (parsed.view === 'product' && selectedProduct) {
     clientHydrationData = {
       route: {
         view: 'product',

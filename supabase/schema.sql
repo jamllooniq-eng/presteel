@@ -150,6 +150,48 @@ alter table public.products
   check (theme_color in ('walnut', 'ocean-blue'));
 
 -- ============================================================
+-- 7) جدول الطلبات (orders) لحفظ واسترجاع تفاصيل الطلبات
+-- ============================================================
+create table if not exists public.orders (
+  id text primary key,
+  order_id text,
+  product_id text not null,
+  product_title text not null,
+  product_image text,
+  customer_name text not null,
+  customer_phone text not null,
+  governorate text not null,
+  address text not null,
+  quantity integer not null default 1,
+  total_price numeric not null default 0,
+  notes text,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
+create index if not exists orders_id_idx on public.orders (id);
+create index if not exists orders_order_id_idx on public.orders (order_id);
+
+-- تفعيل حماية مستوى الصف (Row Level Security)
+alter table public.orders enable row level security;
+
+-- حذف أي سياسة قراءة عامة سابقة لضمان عدم إمكانية قراءة الطلبات من المتصفح عبر anon key
+drop policy if exists "public_read_orders" on public.orders;
+
+-- 1) تسجيل الطلبات من واجهة المتجر (Insert فقط)
+drop policy if exists "public_insert_orders" on public.orders;
+create policy "public_insert_orders"
+  on public.orders for insert
+  with check (true);
+
+-- 2) لوحة التحكم: صلاحيات كاملة للمستخدمين المسجلين دخول (authenticated)
+drop policy if exists "admin_all_orders" on public.orders;
+create policy "admin_all_orders"
+  on public.orders for all
+  to authenticated
+  using (true)
+  with check (true);
+
+-- ============================================================
 -- تم! بعد تنفيذ هذا الملف، لازم تسوي أيضًا:
 -- 1) Authentication → Users → Add user (إيميلك وكلمة سر) لتسجيل الدخول للوحة /admin
 -- 2) Storage → تأكد Bucket اسمه product-images وخياره Public مفعّل

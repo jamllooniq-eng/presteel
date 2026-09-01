@@ -73,6 +73,23 @@ export interface OrderPayload {
   fbp?: string;
 }
 
+export interface OrderDetails {
+  orderId: string;
+  product: {
+    id: string | number;
+    title: string;
+    image?: string;
+    price: number;
+  };
+  quantity: number;
+  name: string;
+  phone: string;
+  governorate: string;
+  address: string;
+  totalPrice: number;
+  createdAt?: string;
+}
+
 export interface OrderResult {
   success: boolean;
   orderId?: string;
@@ -84,8 +101,9 @@ export interface OrderResult {
 export type PolicyType = 'privacy' | 'terms' | 'returns' | 'about';
 
 export interface SSRRoute {
-  view: 'home' | 'product' | '404' | 'unavailable';
+  view: 'home' | 'product' | 'thank-you' | '404' | 'unavailable';
   productId?: string;
+  orderId?: string;
   category?: string;
   search?: string;
   page?: number;
@@ -98,6 +116,7 @@ export interface SSRData {
   hasMore?: boolean;
   page?: number;
   selectedProduct?: RolemallProduct | null;
+  selectedOrder?: OrderDetails | null;
   selectedCategory?: string;
   searchQuery?: string;
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { RolemallProduct, OrderResult } from '../../types';
+import { RolemallProduct, OrderResult, OrderDetails } from '../../types';
 import { IRAQ_GOVERNORATES } from '../../lib/governorates';
 import { normalizeDigits, normalizeIraqiPhone } from '../../lib/phone';
 import { QuantitySelector } from './QuantitySelector';
@@ -14,15 +14,7 @@ interface OrderFormProps {
   onSelectedBundleIdChange?: (id: number) => void;
   totalPrice?: number;
   effectiveQuantity?: number;
-  onOrderSuccess: (result: OrderResult, orderDetails: {
-    product: RolemallProduct;
-    quantity: number;
-    name: string;
-    phone: string;
-    governorate: string;
-    address: string;
-    totalPrice: number;
-  }) => void;
+  onOrderSuccess: (result: OrderResult, orderDetails: OrderDetails) => void;
 }
 
 // ⚠️ لا تُغيّر هذا لـ text-sm أو أي حجم متغيّر حسب الشاشة — حجم أقل من 16px يُفعّل تكبير الشاشة التلقائي بـ Safari على آيفون عند لمس الحقل
@@ -228,6 +220,7 @@ export const OrderForm: React.FC<OrderFormProps> = ({
       });
 
       onOrderSuccess({ ...data, orderId: finalOrderId }, {
+        orderId: finalOrderId,
         product,
         quantity: effectiveQuantity,
         name: name.trim(),
@@ -439,10 +432,10 @@ export const OrderForm: React.FC<OrderFormProps> = ({
           </div>
 
           <div className="space-y-3.5 pt-1">
-            {/* Full Name */}
+            {/* Recipient Name */}
             <div className="group">
               <label htmlFor="cus_name" className="block text-xs sm:text-sm font-black text-ink mb-1.5 transition-colors group-focus-within:text-walnut">
-                الاسم الكامل <span className="text-walnut font-black">*</span>
+                إسم المستلم <span className="text-walnut font-black">*</span>
               </label>
               <div className="relative">
                 {/* ⚠️ لا تُغيّر text-base هنا إلى text-sm أو حجم متغيّر بالموبايل — يُفعّل تكبير الشاشة التلقائي بـ Safari/iOS */}
